@@ -10,11 +10,12 @@ Product data and decisions stay in the product repository. The designer chooses 
 
 ```mermaid
 flowchart TD
-    designer["Designer"] -->|Studies| library["Design Library<br/>library/"]
+    designer["Designer"] --->|Studies| library["Design Library<br/>library/"]
     designer -->|Sets the task and scope| skill["Design Skill<br/>SKILL.md"]
-    editorial["Editorial policy<br/>editorial/"] -->|Organizes| library
+    manifesto["Design Manifesto<br/>MANIFESTO.md"] -.->|Guides| editorial["Editorial policy<br/>editorial/"]
+    editorial -->|Organizes| library
     library -->|Informs| framework["Design Framework<br/>framework/"]
-    manifesto["Design Manifesto<br/>MANIFESTO.md"] --->|Guides| framework
+    manifesto -->|Guides| framework
     framework -->|Methods and criteria| skill
     product["Product repository"] -->|Evidence and constraints| skill
     skill --> result["Deliverable"]
