@@ -6,6 +6,7 @@ A design library and AI partner that helps you sharpen your judgment and get mor
 
 
 ## Planned repository structure
+Product data and decisions stay in the product repository. The designer chooses which insights to share with the library.
 
 ```mermaid
 flowchart TD
@@ -23,5 +24,3 @@ flowchart TD
     classDef human fill:#FDE68A,stroke:#B45309,stroke-width:2px,color:#451A03
     class designer,review human
 ```
-
-Product data and decisions stay in the product repository. The designer chooses which insights to share with the library.
