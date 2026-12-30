@@ -8,7 +8,7 @@ The [Manifesto](MANIFESTO.md) reflects the author’s convictions about what goo
 
 ## Structure
 
-The [Manifesto](MANIFESTO.md) guides the Library’s editorial policy and the Framework’s design methods. The Skill applies those methods within the scope you set. Product data and decisions stay in your repository. You choose which insights to share with the library.
+Both the Library’s editorial policy and the Framework’s design methods draw on the [Manifesto](MANIFESTO.md). The Skill applies those methods within the scope you set. Product data and decisions stay in your repository. You choose which insights to share with the library.
 
 ```mermaid
 ---
