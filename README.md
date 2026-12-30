@@ -2,10 +2,10 @@
 
 A design library and AI partner that helps you sharpen your judgment and get more done. Grounded in design theory and practice, it challenges assumptions, explores alternatives, and works alongside you from discovery to implementation.
 
-[Read the Design Manifesto](MANIFESTO.md)
+[Read the design manifesto](MANIFESTO.md)
 
-<details>
-<summary>Planned repository structure</summary>
+
+## Planned repository structure
 
 ```mermaid
 flowchart TD
@@ -25,5 +25,3 @@ flowchart TD
 ```
 
 Product data and decisions stay in the product repository. The designer chooses which insights to share with the library.
-
-</details>
