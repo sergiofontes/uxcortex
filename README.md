@@ -1,12 +1,12 @@
-<img src="logo.svg" alt="uxcortex" width="400">
+<img src="assets/logo.svg" alt="uxcortex" width="400">
 
 A design library and AI partner that helps you sharpen your judgment and get more done. Grounded in design theory and practice, it challenges assumptions, explores alternatives, and works alongside you from discovery to implementation.
 
-[Read the design manifesto](MANIFESTO.md)
+[Read the Design Manifesto](MANIFESTO.md)
 
-## Planned repository structure
+## Structure
 
-The manifesto guides the library’s editorial policy and the framework’s design methods. The skill applies those methods within the scope you set. Product data and decisions stay in your repository. You choose which insights to share with the library.
+The Manifesto guides the Library’s editorial policy and the Framework’s design methods. The Skill applies those methods within the scope you set. Product data and decisions stay in your repository. You choose which insights to share with the library.
 
 ```mermaid
 flowchart TD

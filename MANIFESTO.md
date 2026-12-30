@@ -1,3 +1,5 @@
+<img src="assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Design Manifesto
 
 These principles guide what we design and how we work. When goals conflict, use them to explain which choice makes sense, for whom, and under what circumstances.
