@@ -2,10 +2,10 @@
 id: user-interviews
 type: method
 title: User Interviews
-sources: [just-enough-research-2013]
+sources: [just-enough-research-2013, design-for-cognitive-bias-2020]
 review_status: draft
 human_reviewed: false
-works: [just-enough-research]
+works: [just-enough-research, design-for-cognitive-bias]
 concepts: [research-questions, research-bias, mental-models]
 disciplines: [user-research]
 methods: [participant-recruitment]
@@ -47,3 +47,5 @@ Compare accounts across sessions through [affinity diagramming](affinity-diagram
 ### 05. Variations and limits
 
 A call from the place where the activity occurs can reveal useful context (pp. 83–84). Hall cautions that group discussion can reward socially acceptable answers. Treat a focus group suggestion as a lead to check privately (pp. 91–92).
+
+[David Dylan Thomas](../works/books/design-for-cognitive-bias.md#listen-for-the-limits-of-a-good-story) suggests asking about a nearly chosen alternative after hearing why someone made a purchase (pp. 10–12). For the outing example, try “Was there anything that almost led you somewhere else?” Let the person say no. If an alternative comes up, ask what made it attractive at the time. Keep the initial account, the later recollection and any contemporaneous evidence separate. A more detailed story can still reflect hindsight.

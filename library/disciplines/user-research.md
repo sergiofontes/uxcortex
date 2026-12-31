@@ -2,7 +2,7 @@
 id: user-research
 type: discipline
 title: User Research
-sources: [just-enough-research-2013]
+sources: [just-enough-research-2013, design-for-cognitive-bias-2020]
 review_status: draft
 human_reviewed: false
 ---
@@ -32,6 +32,8 @@ Follow three passages in [*Just Enough Research*](../works/books/just-enough-res
 | Choose a question | Chapters 2–3, pp. 34–44 | Identify a costly assumption and decide whose experience could challenge it. |
 | Understand the context | Chapter 5, pp. 77–82, 90–91 | Compare an account of a recent purchase with what someone does during a task. |
 | Evaluate and interpret | Chapters 7–8, pp. 107–118 | Follow a task from the first instruction to the observation, interpretation, and proposed change. |
+
+Then compare [David Dylan Thomas](../authors/david-dylan-thomas.md) on price displays in [*Design for Cognitive Bias*](../works/books/design-for-cognitive-bias.md#separate-invitation-comprehension-and-belief), pp. 20–22. A shopper might name both amounts correctly and still perceive a larger saving when they sit farther apart. Test perceived value separately from the ability to identify the amount due.
 
 ### 04. Design applications
 

@@ -2,8 +2,8 @@
 id: mental-models
 type: concept
 title: Mental Models
-disciplines: [user-research]
-sources: [just-enough-research-2013]
+disciplines: [user-research, interaction-design]
+sources: [just-enough-research-2013, design-for-cognitive-bias-2020]
 review_status: draft
 human_reviewed: false
 ---
@@ -30,8 +30,9 @@ A team can [diagram the activities, expectations and concerns](../methods/mental
 | --- | --- | --- |
 | [*Just Enough Research*](../works/books/just-enough-research.md) by [Erika Hall](../authors/erika-hall.md), pp. 78, 126–127 | Prior experience shapes expectations. | Hall recalls difficulty starting a rented hybrid car. Her experience illustrates a mismatch without showing how often it occurs. |
 | [Hall on modeling](../works/books/just-enough-research.md#turn-observations-into-a-model-the-team-can-question), pp. 127–130 | Compare a diagram of people’s activities with what a service supports. | A hypothetical commuter needs to revise a route when conditions change. A route planner built around ideal conditions misses that need. |
+| [*Design for Cognitive Bias*](../works/books/design-for-cognitive-bias.md) by [David Dylan Thomas](../authors/david-dylan-thomas.md), pp. 72–74 | Form controls can encode the designer’s model of a person. | A compensation survey invited self-description. The [categories used in analysis](notational-bias.md) could still lose distinctions. |
 
-Hall credits Indi Young for work on mental model diagrams ([2013 edition](../sources/just-enough-research-2013.md), pp. 127, 151). Only Hall’s account informs this entry. A useful test of a team’s diagram is whether it helps predict where someone will be surprised.
+Hall credits Indi Young for work on mental model diagrams ([2013 edition](../sources/just-enough-research-2013.md), pp. 127, 151). The account of Young’s work here comes through Hall. A useful test of a team’s diagram is whether it helps predict where someone will be surprised. Thomas’s example suggests a second check. Which assumptions in the interface belong to the team?
 
 ### 04. Examples and counterexamples
 

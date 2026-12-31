@@ -14,6 +14,8 @@ Apply the same principle to [theories, frameworks, and methods](taxonomy.md#02-w
 
 ### 02. Progressive reading
 
+Open each [work entry](templates/work.md) with a short paragraph that names the authors and summarizes the work’s subject and main point. Save examples and anecdotes for later sections.
+
 Organize notes on a work in three layers. State the central claim and its limits early so readers can decide whether to go deeper. Treat the reading times as estimates.
 
 | Layer | Reading time | What to include |

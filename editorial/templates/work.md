@@ -38,7 +38,7 @@ details, create a source record in library/sources/ instead. Remove
 these comments and unused prompts before human review.
 -->
 
-Introduce the work in a short paragraph. Name the authors, link to their profiles, and explain why a designer might want to study this work.
+Introduce the work in a short paragraph. Name the authors, link to their profiles and summarize the work’s subject and main point. Save examples and anecdotes for later sections.
 
 ### 01. Context and scope
 

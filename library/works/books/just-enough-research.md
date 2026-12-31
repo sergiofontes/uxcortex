@@ -15,7 +15,7 @@ human_reviewed: false
 
 # Just Enough Research
 
-A museum has money to improve its website. Should it build a ticketing app, publish lessons for schools, or help families plan a visit? [Erika Hall](../../authors/erika-hall.md) uses a fictional science museum to show how a team can find out which problem deserves its time (pp. 6–7, 12–14).
+[Erika Hall](../../authors/erika-hall.md) shows design teams how to test their riskiest assumptions and decide when they have enough evidence to act.
 
 ### 01. Context and scope
 
@@ -31,7 +31,7 @@ To plan a study, [choose a method by question](#choose-a-method-by-question). To
 
 *1–3 minutes*
 
-Hall argues that the cost of being wrong should guide what a team investigates. Identify a decision, ask which assumption could do the most damage, and gather evidence while the design can still change. A conversation about how a family plans a weekend might change what the museum builds. Testing a ticket form answers a narrower question about a solution already in view (pp. 12–15, 34–38).
+Hall argues that the cost of being wrong should guide what a team investigates (pp. 34–38). Her fictional science museum could build a ticketing app, publish lessons for schools, or help families plan a visit. A conversation about how a family plans a weekend might change which project the museum pursues. Testing a ticket form answers a narrower question about a solution already in view (pp. 6–7, 12–15).
 
 For Hall, a team has learned enough to start designing when it can describe the problem and see a plausible way forward. That judgment is fallible. A familiar pattern can feel convincing because it matches what everyone hoped to find. Compare interpretations and keep the remaining uncertainties visible (p. 36).
 

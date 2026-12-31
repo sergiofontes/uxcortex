@@ -3,7 +3,7 @@ id: research-bias
 type: concept
 title: Research Bias
 disciplines: [user-research]
-sources: [just-enough-research-2013]
+sources: [just-enough-research-2013, design-for-cognitive-bias-2020]
 review_status: draft
 human_reviewed: false
 ---
@@ -37,10 +37,12 @@ A museum interviewing members in its own lobby may hear enthusiastic accounts fr
 | --- | --- | --- |
 | [Hall on recruitment](../sources/just-enough-research-2013.md), pp. 28, 41–45 | Selection shapes whose experience is visible. | A screener helps find relevant experience. It cannot recover people who never see it. |
 | [Hall on group discussion](../sources/just-enough-research-2013.md), pp. 91–92 | A public answer may reflect the group’s expectations. | Hall argues against inferring private habits from group discussion. An idea raised there can still suggest a question. |
+| Yasmine Mustafa, [foreword to *Design for Cognitive Bias*](../works/books/design-for-cognitive-bias.md#start-with-the-room), PDF pp. 7–8 | Power can mute disagreement even across organizations. | Housekeepers spoke more freely apart from managers. A separate session still cannot show whose perspective was missing. |
+| [David Dylan Thomas on recall](../works/books/design-for-cognitive-bias.md#listen-for-the-limits-of-a-good-story), pp. 10–12 | A choice can change how someone remembers the options. | A [question about the alternative](../methods/user-interviews.md#05-variations-and-limits) may recover another consideration. Both accounts remain recollections. |
 
 ### 04. Examples and counterexamples
 
-The museum sample could be appropriate for a study of membership renewal. Its limits depend on the [research question](research-questions.md). If a member gives an unexpected answer, check the eligibility criteria before calling the case an outlier (p. 54).
+The museum sample could be appropriate for a study of membership renewal. Its limits depend on the [research question](research-questions.md). If a member gives an unexpected answer, check the eligibility criteria before calling the case an outlier (Hall, p. 54).
 
 ### 05. Design and implementation
 

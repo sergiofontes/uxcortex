@@ -5,8 +5,8 @@ title: The Same Metric Can Reward Opposite Experiences
 review_status: draft
 human_reviewed: false
 concepts: [research-questions]
-works: [just-enough-research]
-sources: [just-enough-research-2013]
+works: [just-enough-research, design-for-cognitive-bias]
+sources: [just-enough-research-2013, design-for-cognitive-bias-2020]
 ---
 
 # The Same Metric Can Reward Opposite Experiences
@@ -25,6 +25,9 @@ An [analytics report](../methods/web-analytics.md) captures a sequence of events
 | --- | --- | --- |
 | A visitor may browse for interest or struggle to locate information (p. 136). | Page depth needs a task-specific interpretation. | The aggregate cannot distinguish the two motivations. |
 | A split test compares the versions offered (pp. 138–142). | A better click rate can settle a narrow comparison. | The experiment may omit a better way to serve the need. |
+| [David Dylan Thomas](../works/books/design-for-cognitive-bias.md#find-the-reward-behind-the-brief) connects click targets to attention-grabbing headlines (pp. 48–50). | Rewarding the count gives teams a reason to change how they obtain it. | A higher count alone cannot distinguish a clearer headline from a misleading one. |
+
+Hall asks what a recorded action means. Thomas adds a question about [incentives](../methods/goal-alignment.md). Once a team is rewarded for that action, how might its design choices change the meaning of the count?
 
 ### 03. Design implications
 
