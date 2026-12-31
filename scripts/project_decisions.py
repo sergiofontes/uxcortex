@@ -1,0 +1,266 @@
+"""Append the history of a design question and reconcile explicit dependencies."""
+
+import json
+from datetime import date
+from graphlib import CycleError, TopologicalSorter
+
+from project_evidence import check_references, dependencies, field, last_field, references, topic_path
+from project_store import SKILL, line, require, slug
+
+KINDS = ("decision", "decision-update", "review")
+PHASES = ("discovery", "definition", "exploration", "convergence", "execution", "evaluation")
+IMPLEMENTATION = ("not-started", "in-progress", "partial", "implemented")
+CLOSED = ("retired", "superseded")
+LINKS = {"related_tasks": "tasks", "related_changes": "changes", "depends_on": "decisions"}
+LISTS = ("constraints", "assumptions", "tensions", "alternatives", "criteria", "consequences", "artifacts")
+COMMON = ("phase", "notes", "next", "related_tasks", "related_changes", "library", "artifacts")
+INQUIRY = ("context", "intent", "constraints", "assumptions", "tensions", "alternatives",
+           "criteria", "recommendation")
+CHOICE = ("choice", "who", "why", "consequences", "expected_outcome", "revisit", "implementation", "replaces")
+PROGRESS = ("implementation", "expected_outcome", "observed_outcome", "observed_in")
+ORDER = ("title", "question", "phase", "context", "intent", "constraints", "assumptions", "tensions",
+         "alternatives", "criteria", "recommendation", "choice", "who", "why", "evidence", "revisit",
+         "based_on", "replaces", "consequences", "expected_outcome", "implementation", "artifacts",
+         "observed_outcome", "observed_in", "notes", "next", "related_tasks", "related_changes",
+         "depends_on", "library")
+
+
+def validate_decision(record):
+    kind, key = line(record["kind"]), slug(record.get("id"))
+    data = {"kind": kind, "id": key}
+    allowed = set(COMMON)
+    if kind == "decision":
+        status = record.get("status", "active")
+        require(status in ("open", "active"), "A decision starts open or records an authorized choice.")
+        allowed.update(INQUIRY)
+        allowed.update(("status", "title", "question", "evidence", "based_on", "depends_on"))
+        data["status"] = status
+        if status == "active":
+            allowed.update(CHOICE)
+            legacy = {"title", "evidence", "revisit"} <= record.keys() and "question" not in record
+            require("who" in record and "why" in record and ("choice" in record or legacy),
+                    "A choice needs the selected direction, who chose it and why.")
+    elif kind == "review":
+        status = record.get("status")
+        require(status in ("active", "retired", "needs-review") and {"who", "why"} <= record.keys(),
+                "A review needs active, retired or needs-review, plus who and why.")
+        allowed.update(("status", "who", "why"))
+        if status == "active":
+            allowed.update(("based_on", "depends_on", "revisit"))
+    else:
+        allowed.update(INQUIRY)
+        allowed.update(PROGRESS)
+    extra = record.keys() - allowed - {"kind", "id"}
+    require(not extra, f"Unexpected {kind} fields {sorted(extra)}.")
+    require(record.keys() - {"kind", "id", "status"}, "Supply a decision update.")
+    for name in ORDER:
+        if name not in record:
+            continue
+        value = record[name]
+        if name in ("based_on", "observed_in"):
+            references(value)
+        elif name in LINKS or name == "library":
+            require(isinstance(value, list), f"{name} needs a list of IDs.")
+            value = [slug(item) for item in value]
+            require(len(value) == len(set(value)), f"Duplicate ID in {name}.")
+            if name == "depends_on":
+                require(key not in value, "A decision cannot depend on itself.")
+            if name == "library":
+                for entry in value:
+                    require(len(list((SKILL / "library").rglob(f"{entry}.md"))) == 1,
+                            f"Missing or ambiguous Library entry {entry}.")
+        elif name in LISTS:
+            require(isinstance(value, list) and value, f"{name} needs a nonempty list of descriptions.")
+            value = [line(item) for item in value]
+        else:
+            value = line(value)
+        data[name] = value
+    if "phase" in data:
+        require(data["phase"] in PHASES, f"Choose a design phase from {PHASES}.")
+    if "implementation" in data:
+        require(data["implementation"] in IMPLEMENTATION, f"Choose implementation from {IMPLEMENTATION}.")
+    if "replaces" in data:
+        require(slug(data["replaces"]) != key, "A decision cannot replace itself.")
+    if kind == "review":
+        data["status"] = status
+    return data
+
+
+def state(text):
+    if last_field(text, "replaced by"):
+        return "superseded"
+    # Unlabelled decisions in format 1 already represent choices.
+    return last_field(text, "status") or "active"
+
+
+def decision_path(key):
+    return f"decisions/{slug(key)}.md"
+
+
+def related(text, name):
+    raw = last_field(text, name.replace("_", " "))
+    if not raw:
+        return []
+    ids = json.loads(raw)
+    require(isinstance(ids, list), f"Invalid {name} in decision history.")
+    return [slug(key) for key in ids]
+
+
+def input_paths(project, data):
+    path = decision_path(data["id"])
+    paths = [path]
+    if "replaces" in data:
+        paths.append(decision_path(data["replaces"]))
+    for name, folder in LINKS.items():
+        paths.extend(f"{folder}/{key}.md" for key in data.get(name, []))
+    for name in ("based_on", "observed_in"):
+        paths.extend(topic_path(ref["topic"]) for ref in data.get(name, []))
+    if data.get("status") == "active":
+        current = project.read(path)
+        if "depends_on" not in data:
+            paths.extend(decision_path(key) for key in related(current, "depends_on"))
+        paths.extend(topic_path(topic) for topic, _ in dependencies(current))
+    return paths
+
+
+def describe(name, value):
+    label = name.replace("_", " ")
+    if name in LISTS:
+        return field(label, "").rstrip() + "".join(f"\n  - {item}" for item in value)
+    if name == "replaces":
+        value = f"[{value}]({value}.md)"
+    if isinstance(value, list):
+        value = json.dumps(value, ensure_ascii=False, sort_keys=True)
+    return field(label, value)
+
+
+def append(text, lines):
+    return text.rstrip() + f"\n\n## {date.today().isoformat()}\n\n" + "\n".join(lines) + "\n"
+
+
+def summary(path, text):
+    """Expose the live question or choice without including the whole deliberation."""
+    status = state(text)
+    title = text.splitlines()[0][2:]
+    question = last_field(text, "question")
+    choice = last_field(text, "choice")
+    parts = [f"[{question or title}]({path})", status.replace("-", " ").capitalize()]
+    if choice and choice != (question or title):
+        parts.append(choice)
+    if status == "needs-review":
+        # Only show reasons raised since the most recent confirmation.
+        pending = text.rsplit(field("status", "active") + "\n", 1)[-1]
+        for event in pending.split("\n## "):
+            if last_field(event, "status") == status:
+                parts.append(last_field(event, "impact") or last_field(event, "why"))
+    if status == "open":
+        impact = last_field(text.rsplit("- **Based on** ", 1)[-1], "impact")
+        if impact:
+            parts.append("Recheck — " + impact)
+    for label in ("phase", "implementation", "revisit"):
+        value = last_field(text, label)
+        if value:
+            parts.append(f"{label.capitalize()} — {value}")
+    action = last_field(text.rsplit("\n## ", 1)[-1], "next")
+    if action:
+        parts.append("Next — " + action)
+    for name, folder in LINKS.items():
+        ids = related(text, name)
+        if ids:
+            links = ", ".join(f"[{key}]({folder}/{key}.md)" for key in ids)
+            parts.append(name.replace("_", " ").capitalize() + " — " + links)
+    return "- " + " · ".join(parts)
+
+
+def record_decision(project, data):
+    key, kind = data["id"], data["kind"]
+    path = decision_path(key)
+    current = project.read(path)
+    before = state(current) if current else None
+    status = data.get("status")
+    title = data.get("title") or data.get("question") or data.get("choice")
+    if not current:
+        require(kind == "decision" and title, "Start a decision with a question or an authorized choice.")
+        if status == "open":
+            require("question" in data, "An open decision starts with a question.")
+    elif "title" in data:
+        require(current.startswith(f"# {title}\n"), "Keep the decision title stable. Reframe with question.")
+    for name, folder in LINKS.items():
+        if name != "depends_on":
+            for target in data.get(name, []):
+                require(project.read(f"{folder}/{target}.md"), f"Unknown record {folder}/{target}.")
+    for name in ("based_on", "observed_in"):
+        if name in data:
+            check_references(project, data[name])
+
+    lines = [describe(name, data[name]) for name in ORDER if name in data and name != "title"]
+    if kind == "review":
+        lines.insert(0, field("status", status))
+    if kind == "decision":
+        if not last_field(current, "status") and current.endswith("\n" + "\n".join(lines) + "\n"):
+            return
+        lines.append(field("status", status))
+    if current.endswith("\n" + "\n".join(lines) + "\n"):
+        return
+    require(before not in CLOSED, "A retired or superseded decision is closed.")
+    if kind == "decision":
+        require(before in (None, "open"), "An existing choice requires a new ID and replaces.")
+        if before == "open" and status == "active":
+            require("choice" in data, "Name the chosen alternative when resolving an open question.")
+    elif kind == "review":
+        require(before != "open" or status == "retired", "An open question can be chosen or retired.")
+    else:
+        require(before in ("active", "needs-review"), "Record a choice before tracking implementation or outcomes.")
+    if status == "active":
+        prior_refs = dependencies(current)
+        if prior_refs:
+            require("based_on" in data and prior_refs.keys() <= references(data["based_on"]).keys(),
+                    "Recheck all prior evidence before choosing or retaining a decision.")
+    if "replaces" in data:
+        prior = data["replaces"]
+        old_path = decision_path(prior)
+        old = project.read(old_path)
+        require(old and state(old) in ("active", "needs-review"), f"Decision {prior} is not current.")
+        project.pending[old_path] = append(old, [field("replaced by", f"[{key}]({key}.md)"),
+                                                 field("status", "superseded")])
+    project.pending[path] = append(current or f"# {title}", lines)
+
+
+def reconcile(project, records):
+    """Propagate changes in dependency order, including effects on unselected decisions."""
+    keys = {p.stem for p in (project.root / "decisions").glob("*.md")}
+    keys.update(records)
+    texts = {key: project.read(decision_path(key)) for key in sorted(keys)}
+    graph = {key: related(text, "depends_on") for key, text in texts.items() if state(text) not in CLOSED}
+    try:
+        order = list(TopologicalSorter(graph).static_order())
+    except CycleError as error:
+        raise ValueError("Decision dependencies form a cycle.") from error
+    for key in order:
+        require(key in texts, f"Unknown decision dependency {key}.")
+        if key not in graph:
+            continue
+        text = texts[key]
+        status = state(text)
+        record = records.get(key, {})
+        reasons = []
+        for (topic, item), prior in dependencies(text).items():
+            latest = project.evidence_changes.get((topic, item))
+            if latest and latest != prior:
+                reasons.append(f"{topic}/{item} r{prior} → r{latest}")
+        for parent in graph[key]:
+            parent_state = state(texts[parent])
+            if parent_state == "active":
+                continue
+            if record.get("status") == "active":
+                raise ValueError(f"Reassess dependency {parent} ({parent_state}) before confirming {key}.")
+            if "depends_on" in record:
+                require(parent_state not in CLOSED, f"Dependency {parent} is closed.")
+            old = project.original[decision_path(parent)]
+            if old and state(old) != parent_state:
+                reasons.append(f"{parent} ({parent_state})")
+        if reasons:
+            # A changed premise can affect an investigation without creating a choice.
+            new = "open" if status == "open" else "needs-review"
+            texts[key] = append(text, [field("status", new), field("impact", ", ".join(reasons))])
+            project.pending[decision_path(key)] = texts[key]

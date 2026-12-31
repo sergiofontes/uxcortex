@@ -35,9 +35,11 @@ uxcortex/
 │   └── project-context/
 │       ├── workflow.md
 │       ├── onboarding.md
+│       ├── decisions.md
 │       └── records.md
 ├── scripts/
 │   ├── project.py
+│   ├── project_decisions.py
 │   ├── project_evidence.py
 │   ├── project_revisions.py
 │   └── project_store.py
@@ -123,7 +125,7 @@ The first project initializes `config.json` as an empty object reserved for pers
 
 Local agents with access to the same data directory can resume each other’s work, even when each has its own copy of the skill. For example, a designer could start a project in Codex and open the same brief in Claude Code. Both agents must check for intervening edits before saving. A remote session needs access to the same storage to see those records.
 
-The identity block in each `PROJECT.md` records the storage format version separately from source versions and file revisions. A missing version means format 1. The helper reads these projects in place and writes format 2 on the next authorized update or binding change. An unsupported version stops the operation. Update each installation that shares the data before writing in a newer format.
+The identity block in each `PROJECT.md` records the storage format version separately from source versions and file revisions. A missing version means format 1. The helper reads formats 1 and 2 in place and writes format 3 on the next authorized update or binding change. Earlier decisions retain their history. An unsupported version stops the operation. Update each installation that shares the data before writing in a newer format.
 
 #### Identify the project
 
@@ -141,9 +143,23 @@ Start with an idea, an existing product or a question about work in progress. Fo
 
 During [onboarding](references/project-context/onboarding.md), the agent explores the need behind a new idea or inspects available evidence about an existing product. It checks its understanding with the designer and keeps reports, observations and hypotheses distinct. Work can begin as soon as there is enough context for the next decision or investigation.
 
-`PROJECT.md` points to open tasks, current decisions and relevant sources. Topic files summarize the current state. A task records its scope, progress, checks and next action. A decision preserves who chose what, why and when to reconsider. Link its replacement if the choice changes. A change record explains which earlier assumptions or checks need another look.
+`PROJECT.md` points to open tasks, design questions, current choices and relevant sources. Topic files summarize the current state. A task records its scope, progress, checks and next action. A change record explains which earlier assumptions or checks need another look.
 
 On resumption, read the selected project’s `PROJECT.md` and follow only the links relevant to the task. Check the current request and the revisions behind earlier findings. Past permissions apply only to the assignment that granted them.
+
+#### Design decision lifecycle
+
+Keep [one dated history per design question](references/project-context/decisions.md) in `decisions/<id>.md`. Record choices whose consequences, uncertainty, cost of reversal or effect on other work justify preserving the reasoning. The designer can request a record at any point. A question can begin with a single line, or the designer can bring an established choice.
+
+| Dimension | What it describes |
+| --- | --- |
+| Design phase | The work currently needed on this question. Infer it from the [decision at hand](#recognizing-the-design-phase) and record it when useful. |
+| Decision status | An `open` question becomes `active` when an authorized choice is made. A choice can need review, be superseded or be retired. An unanswered question can also be retired. |
+| Implementation | How far the product reflects the choice. Track `not-started`, `in-progress`, `partial` or `implemented` with relevant artifact revisions. |
+
+During investigation and exploration, preserve useful constraints, assumptions, tensions, alternatives and criteria. Keep an agent recommendation open until the person or agent with authority chooses. Append the choice, rationale, accepted consequences, expected outcome and conditions for review. During evaluation, compare observed results with the expectation. A deployed choice can remain implemented while the designer reconsiders it.
+
+Several tasks can investigate or implement a decision, and one task can involve several decisions. The decision owns its [links](references/project-context/decisions.md#connect-records) to tasks, changes, Library entries and prerequisites. Artifacts stay in their original locations. Prerequisite links form an acyclic graph. Replacing, retiring or questioning a prerequisite flags affected choices for individual review, including indirect dependents.
 
 #### Record and import updates
 
@@ -153,7 +169,7 @@ Each brief supplies content revisions for the selected records and the editable 
 
 For imports, the agent records the source, version and wording. The helper skips identical imports and checks replacements against the previous account. Each item has a stable topic and ID and a sequence of internal revisions. A correction can advance this sequence even when the source version stays the same. Topic files show the current account. The archive retains earlier versions and known recording dates.
 
-Decisions can cite specific internal revisions through `based_on`. Updating evidence flags the affected decisions as `needs-review` in the same batch. An authorized [reassessment](references/project-context/records.md#reassess-a-decision) can retain the choice as `active`, replace it with a new decision or retire it. The original reasoning and reviews stay in the decision record. Only explicit references support automatic impact detection.
+Decisions can cite specific internal revisions through `based_on`. Updating evidence flags affected choices as `needs-review` in the same batch. Affected questions stay open with a prompt to recheck the premise. An authorized [reassessment](references/project-context/decisions.md#reconsider-a-choice) can retain the choice as `active`, replace it with a new decision or retire it. The original reasoning and reviews stay in the decision record. Only explicit references support automatic impact detection.
 
 Keep private records out of commits, shared indexes, skill packages and test fixtures. A designer can authorize a [separate Library contribution](#04-evidence-and-review).
 

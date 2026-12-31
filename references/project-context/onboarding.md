@@ -74,4 +74,4 @@ Check whether the brief supports the next action. Consider these questions inter
 
 Proceed when the answers are sufficient for the task. An explicit unknown can be sufficient for an investigation. If a gap would change a consequential choice, ask about that gap or propose resolving it as the next activity. Continue independent work within scope. Leave the choice with the designer when they have retained it.
 
-With permission, [save the relevant records](records.md#save-onboarding-context). On resumption, check what changed and pick up the open decision. Revisit only the affected parts of the brief.
+With permission, [save the relevant records](records.md#save-onboarding-context). If a consequential choice is still open, [record the question](decisions.md#open-and-explore) and the next investigation. On resumption, check what changed and pick up the open decision. Revisit only the affected parts of the brief.

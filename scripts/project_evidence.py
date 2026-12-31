@@ -134,20 +134,3 @@ def check_references(project, refs):
         # Preserve the baseline even when a decision first cites a legacy topic.
         if not project.read(history_path(topic, key)):
             archive(project, topic, key, entries)
-
-
-def flag_changes(project, path, text):
-    if not project.evidence_changes or last_field(text, "status") in ("superseded", "retired"):
-        return text
-    if last_field(text, "replaced by"):
-        return text
-    reasons = []
-    for (topic, key), prior in dependencies(text).items():
-        latest = project.evidence_changes.get((topic, key))
-        if latest and latest != prior:
-            reasons.append(f"{topic}/{key} r{prior} → r{latest}")
-    if reasons:
-        text = (text.rstrip() + f"\n\n## {date.today().isoformat()}\n\n"
-                + field("status", "needs-review") + "\n" + field("impact", ", ".join(reasons)) + "\n")
-        project.pending[path] = text
-    return text

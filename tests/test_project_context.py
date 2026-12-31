@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CLI = Path("scripts/project.py")
 
 
-class ProjectContextTest(unittest.TestCase):
+class ProjectFixture(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
@@ -88,6 +88,15 @@ class ProjectContextTest(unittest.TestCase):
     def resolve(self, *args):
         return json.loads(self.cli("resolve", *args))
 
+    def evidence_ref(self, number=1):
+        return {"topic": "business", "id": "days", "revision": number}
+
+    def revised_fact(self):
+        previous = {name: self.fact[name] for name in ("source", "revision", "text")}
+        return dict(self.fact, previous=previous, revision="v2", text="Two days.")
+
+
+class ProjectContextTest(ProjectFixture):
     def test_default_home_is_lazy_and_shared_across_installations(self):
         del os.environ["UXCORTEX_HOME"]
         home = self.user / ".uxcortex"
@@ -440,13 +449,6 @@ class ProjectContextTest(unittest.TestCase):
         self.save(self.task, dict(self.task, next="Different"), error=True)
         self.assertFalse((self.project / "tasks/pick.md").exists())
 
-    def evidence_ref(self, number=1):
-        return {"topic": "business", "id": "days", "revision": number}
-
-    def revised_fact(self):
-        previous = {name: self.fact[name] for name in ("source", "revision", "text")}
-        return dict(self.fact, previous=previous, revision="v2", text="Two days.")
-
     def test_evidence_history_reassessment_and_retirement(self):
         decision = dict(self.decision, based_on=[self.evidence_ref()])
         separate = dict(self.decision, id="unrelated", title="Unrelated decision")
@@ -531,7 +533,7 @@ class ProjectContextTest(unittest.TestCase):
 
     def test_legacy_format_upgrades_only_on_write_and_future_formats_are_rejected(self):
         path = self.project / "PROJECT.md"
-        path.write_text(path.read_text().replace('  "format_version": 2,\n', ''))
+        path.write_text(path.read_text().replace('  "format_version": 3,\n', ''))
         (self.project / "history/evidence").rmdir()
         (self.project / "history").rmdir()
         topic = self.project / "context/BUSINESS.md"
@@ -541,12 +543,12 @@ class ProjectContextTest(unittest.TestCase):
         preview = self.preview(self.base_revision("--topic", "business"), self.revised_fact())
         self.assertEqual(before, self.snapshot())
         self.apply(preview, self.revised_fact())
-        self.assertIn('"format_version": 2', path.read_text())
+        self.assertIn('"format_version": 3', path.read_text())
         old = json.loads(self.cli("history", "sample", "business", "days"))[0]
         self.assertIsNone(old["recorded_on"])
         self.assertEqual(old["text"], "One day.")
         base = self.base_revision()
-        path.write_text(path.read_text().replace('"format_version": 2', '"format_version": 99'))
+        path.write_text(path.read_text().replace('"format_version": 3', '"format_version": 99'))
         before = self.snapshot()
         self.cli("brief", "sample", error=True)
         self.cli("link", "sample", "--role", "web", error=True)

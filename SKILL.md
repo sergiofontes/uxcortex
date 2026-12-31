@@ -1,6 +1,6 @@
 ---
 name: uxcortex
-description: Help a designer work on a product using the Library and Skills available in uxcortex. Use for project onboarding, identifying or resuming work from a repository, preparing a brief, importing evidence, and keeping track of tasks, decisions and changes.
+description: Help a designer work on a product using the Library and Skills available in uxcortex. Use for project onboarding, resuming work from a repository, preparing a brief, importing evidence, tracking tasks and changes, and following design decisions from open questions through implementation, evaluation and review.
 ---
 
 # uxcortex

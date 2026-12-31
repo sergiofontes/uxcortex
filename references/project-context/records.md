@@ -13,7 +13,7 @@ The first `init` creates `~/.uxcortex/config.json`, a private `index.json` and t
 
 Edit the goal and project notes in `PROJECT.md` above the generated index. The index links to topic files, active or waiting tasks, current decisions and unresolved changes. The helper creates records only as needed. Keep IDs stable. Use lowercase letters, digits and hyphens.
 
-The project header carries `format_version`. A missing version means format 1. Reads and previews leave old records in place. An authorized update or binding change writes format 2. Use compatible versions of the Helpers across agents before upgrading. Stop on an unsupported version.
+The project header carries `format_version`. A missing version means format 1. Reads and previews leave formats 1 and 2 in place. The next authorized update or binding change writes format 3. Use compatible versions of the Helpers across agents before upgrading. Stop on an unsupported version.
 
 ## Identify and link a project
 
@@ -60,8 +60,8 @@ Use the [onboarding guide](onboarding.md) to decide what matters for this assign
 | Observation | Use `observation` for behavior you inspected directly. Name the version and conditions. |
 | Hypothesis | Use `hypothesis` for a possible explanation or prediction. Attribute its origin and keep the uncertainty visible. |
 | Constraint | Use `constraint` for a confirmed limit on the work. A suspected limit can remain a report or hypothesis. |
-| Decision | Use a `decision` record only for an actual choice. Include who made it, why and when to revisit it. |
-| Open question | Use the relevant task's `question` and `next`. For a paused intake without a task, use a task with the ID `onboarding`. |
+| Design decision | [Track a meaningful choice](decisions.md) from the open question through selection, implementation and evaluation. A known choice can be recorded directly. |
+| Open question | Use the task's `question` and `next` for missing information or a pending action. For a paused intake without a task, use a task with the ID `onboarding`. |
 
 The first five kinds share the same fields. Use a stable ID per account within a topic. Cite the source and revision. For a conversation, use its actual date or turn reference. For an inference, identify who proposed it and which material prompted it. A citation on a hypothesis identifies its origin.
 
@@ -121,8 +121,9 @@ Use one record per topic and ID for evidence, and one update per task, change or
 | Kind | What an update does |
 | --- | --- |
 | `task` | Appends a dated snapshot. Use `active`, `waiting` or `done`. Include the artifact revision when checks depend on it. |
-| `decision` | Creates an active decision. Cite local evidence in `based_on` when available. To replace one, use a new ID and add `"replaces":"show-validity"`. Both files link to each other. |
-| `review` | Appends the outcome of [reassessing a decision](#reassess-a-decision) with the responsible person or agent and rationale. |
+| `decision` | [Open or extend a design question](decisions.md), select a direction on the same ID, or record an established choice directly. Use a new ID and `replaces` to change a choice. |
+| `decision-update` | Record implementation progress, artifacts, expectations or measured outcomes without changing the choice. |
+| `review` | Request a review or record the outcome of [reassessing a decision](#reassess-a-decision) with the responsible person or agent and rationale. |
 | `change` | Records the effect of a new revision or constraint. Append a `resolved` snapshot with recheck results to close an `open` change. |
 | [Topic records](#save-onboarding-context) | Store each sourced statement under `business`, `audience`, `design`, `engineering` or `research`. Keep the same kind, topic and ID when updating a source revision. |
 
@@ -146,7 +147,7 @@ Read earlier versions on demand with `python3 "<skill-root>/scripts/project.py" 
 
 Use a list of objects in `based_on` with `topic`, `id` and the **numeric internal revision**. Each must match current evidence, including evidence recorded in the same batch. Preserve the prose `evidence` field for the reasoning. Free text alone cannot trigger automatic review.
 
-When an item changes, the helper marks dependent choices `needs-review` and lists them in the brief. Use `--decision` and the relevant `--topic` options to check the rationale, current evidence and what needs retesting. Compare previous revisions when relevant. Explain the effect on the choice and respect the designer's authority.
+When an item changes, the helper marks dependent choices `needs-review` and lists them in the brief. Unanswered questions remain open with a reminder to recheck the premise. Use `--decision` and the relevant `--topic` options to check the rationale, current evidence and what needs retesting. Compare previous revisions when relevant. Follow the [decision guide](decisions.md#reconsider-a-choice) for changes to other decisions and manual review requests.
 
 - To retain the choice, record an `active` review that cites the current revisions of all prior dependencies. This can also connect an older decision to evidence for the first time.
 - To supersede it, create a new decision with `replaces`. The previous decision becomes `superseded`.

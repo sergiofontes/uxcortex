@@ -15,10 +15,8 @@ if __name__ == "__main__":
     # An installed skill can be shared or read-only.
     sys.dont_write_bytecode = True
 
-from project_evidence import (
-    TOPICS, TOPIC_KINDS, check_references, dependencies, field, flag_changes, last_field,
-    record_evidence, references, series, topic_path,
-)
+import project_decisions as decisions
+from project_evidence import TOPICS, TOPIC_KINDS, field, last_field, record_evidence, series, topic_path
 from project_revisions import INDEX_END, INDEX_START, check_plan, split_index, token, verify
 from project_store import (
     SKILL, header, home_path, line, load_index, locked, local_signal, project_path, read_file, read_header,
@@ -28,21 +26,17 @@ from project_store import (
 FOLDERS = {
     "context": ("Sources by topic", None),
     "tasks": ("Open tasks", "next"),
-    "decisions": ("Current decisions", "revisit"),
+    "decisions": ("Current decisions", None),
     "changes": ("Changes to check", "recheck"),
 }
 FIELDS = {
     **{kind: ("topic", "text", "source", "revision") for kind in TOPIC_KINDS},
     "task": ("title", "status", "scope", "progress", "checks", "next"),
-    "decision": ("title", "who", "why", "evidence", "revisit"),
-    "review": ("status", "who", "why"),
     "change": ("title", "status", "source", "revision", "impact", "recheck"),
 }
 OPTIONAL = {
     **{kind: ("previous", "correction") for kind in TOPIC_KINDS},
     "task": ("artifact", "question"),
-    "decision": ("replaces", "based_on"),
-    "review": ("based_on",),
     "change": (),
 }
 
@@ -50,19 +44,14 @@ OPTIONAL = {
 def validate(record):
     require(isinstance(record, dict), "Expected an object per record.")
     kind = line(record.get("kind"))
-    require(kind in FIELDS, "Unknown record kind. Choose from " + ", ".join(FIELDS) + ".")
+    if kind in decisions.KINDS:
+        return decisions.validate_decision(record)
+    require(kind in FIELDS, "Unknown record kind. Choose from " + ", ".join((*FIELDS, *decisions.KINDS)) + ".")
     slug(record.get("id"))
     missing = set(FIELDS[kind]) - record.keys()
     extra = record.keys() - {"kind", "id", *FIELDS[kind], *OPTIONAL[kind]}
     require(not missing and not extra, f"{kind} fields missing {sorted(missing)}, unexpected {sorted(extra)}")
-    data = {k: line(v) for k, v in record.items() if k not in ("previous", "based_on")}
-    if "based_on" in record:
-        references(record["based_on"])
-        data["based_on"] = record["based_on"]
-    if kind == "review":
-        require(data["status"] in ("active", "retired"), "Review status must be active or retired.")
-        require((data["status"] == "active") == ("based_on" in data),
-                "Supply current evidence for retention. Omit based_on for retirement.")
+    data = {k: line(v) for k, v in record.items() if k != "previous"}
     if kind in TOPIC_KINDS:
         require(data["topic"] in TOPICS, f"Choose a topic from {TOPICS}.")
         if "previous" in record:
@@ -74,8 +63,6 @@ def validate(record):
         require(data["status"] in ("active", "waiting", "done"), "Invalid task status.")
     if kind == "change":
         require(data["status"] in ("open", "resolved"), "Invalid change status.")
-    if "replaces" in data:
-        require(slug(data["replaces"]) != data["id"], "A decision cannot replace itself.")
     return data
 
 
@@ -172,46 +159,17 @@ class Project:
             record_evidence(self, data)
             return
 
-        path = f"decisions/{key}.md" if kind == "review" else f"{kind}s/{key}.md"
-        current = self.read(path)
-        heading = ""
-        if kind == "review":
-            require(current and not last_field(current, "replaced by"), "Select a current decision.")
-        else:
-            heading = f"# {data['title']}\n"
-            require(not current or current.startswith(heading), f"Title conflict in {path}.")
-        fields = [field(k, data[k]) for k in (*FIELDS[kind], *OPTIONAL[kind])
-                  if k in data and k not in ("title", "replaces", "based_on")]
-        if "based_on" in data:
-            check_references(self, data["based_on"])
-            fields.append(field("based on", json.dumps(data["based_on"], sort_keys=True)))
-        if "replaces" in data:
-            prior = data["replaces"]
-            fields.append(field("replaces", f"[{prior}]({prior}.md)"))
-        entry = "\n".join(fields) + "\n"
-        if kind == "decision":
-            if current.endswith("\n" + entry) and not last_field(current, "status"):
-                return  # Identical import of a format 1 decision.
-            entry += field("status", "active") + "\n"
-        if current.endswith("\n" + entry):
+        if kind in decisions.KINDS:
+            decisions.record_decision(self, data)
             return
-        if kind == "review":
-            require(last_field(current, "status") not in ("retired", "superseded"),
-                    "Cannot review a closed decision.")
-            if data["status"] == "active":
-                require(dependencies(current).keys() <= references(data["based_on"]).keys(),
-                        "Recheck all prior evidence before retaining a decision.")
-        if kind == "decision":
-            require(not current, f"Decision {key} exists. Use a new ID and replaces.")
-            if "replaces" in data:
-                old_path = f"decisions/{prior}.md"
-                old = self.read(old_path)
-                require(old and not last_field(old, "replaced by")
-                        and last_field(old, "status") not in ("superseded", "retired"),
-                        f"Decision {prior} is not current.")
-                self.pending[old_path] = (old.rstrip() + "\n" + field("replaced by", f"[{key}]({key}.md)")
-                                          + "\n" + field("status", "superseded") + "\n")
-        self.pending[path] = (current or heading) + f"\n## {date.today().isoformat()}\n\n{entry}"
+        path = f"{kind}s/{key}.md"
+        current = self.read(path)
+        heading = f"# {data['title']}\n"
+        require(not current or current.startswith(heading), f"Title conflict in {path}.")
+        fields = [field(k, data[k]) for k in (*FIELDS[kind], *OPTIONAL[kind]) if k in data and k != "title"]
+        entry = "\n".join(fields) + "\n"
+        if not current.endswith("\n" + entry):
+            self.pending[path] = (current or heading) + f"\n## {date.today().isoformat()}\n\n{entry}"
 
     def index(self, project):
         before, after = split_index(project)
@@ -220,23 +178,24 @@ class Project:
             names = {f"{folder}/{p.name}" for p in (self.root / folder).glob("*.md")}
             names.update(p for p in self.pending if p.startswith(folder + "/"))
             links = []
+            questions = []
             for name in sorted(names):
                 text = self.read(name)
                 require(text.startswith("# "), f"Missing title in {name}.")
                 if folder == "decisions":
-                    text = flag_changes(self, name, text)
+                    status = decisions.state(text)
+                    if status not in decisions.CLOSED:
+                        target = questions if status == "open" else links
+                        target.append(decisions.summary(name, text))
+                    continue
                 status = last_field(text, "status")
                 if folder == "tasks" and status == "done":
-                    continue
-                if folder == "decisions" and (last_field(text, "replaced by") or status in ("retired", "superseded")):
                     continue
                 if folder == "changes" and status == "resolved":
                     continue
                 title = text.splitlines()[0][2:]
                 summary = last_field(text, detail) if detail else ""
                 link = f"- [{title}]({name})"
-                if folder == "decisions" and status == "needs-review":
-                    link += " · Needs review · " + last_field(text, "impact")
                 if folder == "tasks" and status:
                     link += f" · {status.capitalize()}"
                     question = last_field(text.rsplit("\n## ", 1)[-1], "question")
@@ -245,6 +204,8 @@ class Project:
                 if summary:
                     link += f" · {detail.capitalize()} — {summary}"
                 links.append(link)
+            if questions:
+                rows.append("## Open design questions\n\n" + "\n".join(questions))
             if links:
                 rows.append(f"## {section}\n\n" + "\n".join(links))
         return before + "\n\n".join([INDEX_START, *rows, INDEX_END]) + after
@@ -286,16 +247,23 @@ class Project:
         for record in records:
             data = validate(record)
             kind = data["kind"]
-            identity = (data.get("topic") if kind in TOPIC_KINDS else
-                        ("decision" if kind == "review" else kind), data["id"])
+            group = "decision" if kind in decisions.KINDS else data.get("topic", kind)
+            identity = (group, data["id"])
             if identity in seen:
                 require(seen[identity] == data, f"Conflicting updates for {data['id']}.")
                 continue
             seen[identity] = data
             self.check_inputs(data, base["files"])
-        # Resolve references against the batch's final evidence, regardless of input order.
-        for data in sorted(seen.values(), key=lambda item: item["kind"] not in TOPIC_KINDS):
+        # Resolve links against the final batch regardless of input order.
+        choices = {key: data for (group, key), data in seen.items() if group == "decision"}
+        for (group, _), data in seen.items():
+            if group != "decision":
+                self.record(data)
+        for data in choices.values():
+            require(data.get("replaces") not in choices, "Cannot update and replace the same decision together.")
             self.record(data)
+        if choices or self.evidence_changes:
+            decisions.reconcile(self, choices)
         self.pending["PROJECT.md"] = self.index(project)
         changed = [name for name, text in self.pending.items() if text != self.original[name]]
         preview = check_plan(self, base, records, changed, apply)
@@ -315,13 +283,10 @@ class Project:
         kind = data["kind"]
         if kind in TOPIC_KINDS:
             paths = [topic_path(data["topic"])]
-        elif kind == "review":
-            paths = [f"decisions/{data['id']}.md"]
+        elif kind in decisions.KINDS:
+            paths = decisions.input_paths(self, data)
         else:
             paths = [f"{kind}s/{data['id']}.md"]
-        if "replaces" in data:
-            paths.append(f"decisions/{data['replaces']}.md")
-        paths.extend(topic_path(ref["topic"]) for ref in data.get("based_on", []))
         for path in paths:
             require(path in files or not self.read(path),
                     f"Missing original revision for {path}. Include it in the brief and reconcile.")

@@ -16,7 +16,7 @@ Choosing the project for this conversation leaves the binding unchanged. Save or
 
 Run `python3 "<skill-root>/scripts/project.py" brief <id>` for the selected project. Keep the final `Revision` value for this assignment. Expand relevant records using repeatable `--task`, `--decision`, `--change` and `--topic` options. Pass the prior value with `--base` when expanding a brief. This keeps the revisions of all records used in the work.
 
-Check source revisions, prior decisions and unresolved changes against the current request. Treat old permissions as history. If an affected decision needs review, explain what changed and [assess its impact](records.md#reassess-a-decision) before relying on it. Resume from the relevant open question without repeating what the designer has covered.
+Check source revisions, prior decisions and unresolved changes against the current request. Treat old permissions as history. If an affected decision needs review, explain what changed and [assess its impact](decisions.md#reconsider-a-choice) before relying on it. Resume from the relevant open question without repeating what the designer has covered.
 
 ## Onboard a project
 
@@ -30,6 +30,15 @@ Use the [onboarding guide](onboarding.md) when starting a project or filling a m
 ## Prepare the brief
 
 Distill the goal, audience, current situation, constraints, relevant decisions, evidence with revisions, uncertainties and next action. Keep source accounts, observations and hypotheses distinct. Include the [Manifesto](../../MANIFESTO.md) and the current limits on choosing, editing, publishing and sharing. Focus on what the assignment needs. Leave unresolved decisions open.
+
+## Track a design decision
+
+Follow the [decision guide](decisions.md) when a choice affects people, is costly to reverse, involves significant uncertainty or disagreement, or matters to other work. Respect explicit requests to record or omit a decision. Keep routine details in the task. Save only with authority to maintain local memory.
+
+1. Recover the relevant question, alternatives, evidence and prior choices. Use `--decision <id>` to read the dated history. A task describes the work. A decision explains a choice that may affect several tasks.
+2. Record an open question as soon as it is useful. Add only what is known. Infer the design phase from the work on that question. A recommendation remains open until an authorized choice is made.
+3. Record who chose what, why, the consequences and the expected outcome. Track implementation separately using artifact locations and revisions. When results arrive, compare them to the expectation and distinguish observations from interpretations.
+4. Reconsider the affected choices with the designer or within explicitly delegated authority. Preserve earlier reasoning, explain what changed and identify the next check. Recheck downstream decisions individually.
 
 ## Keep the project current
 

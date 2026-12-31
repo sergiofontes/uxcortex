@@ -1,0 +1,136 @@
+# Design decisions in Project Context
+
+Use a stable ID for a question worth revisiting. Keep the record as short as the decision allows. A question, a trade-off and the next check may be enough. A routine detail that follows the design system can stay in a task.
+
+## Read before writing
+
+Run [project.py](../../scripts/project.py) from the product directory. Read the selected project's brief, then expand it with `--decision <id>` for the decision you are updating. Include existing tasks, changes, dependencies and evidence topics you use. Extend your original reading with `--base` as you go.
+
+Use the [milestone protocol](records.md#save-a-milestone) for every example below. Each JSON array is a separate milestone. Preview against the brief revision, inspect the effects, apply the same batch using the preview revision when authorized, then read the refreshed brief. Keep one update per decision ID in each batch.
+
+Three independent questions guide the record.
+
+| Question | Field | Values |
+| --- | --- | --- |
+| What work are we doing on this question? | `phase` | `discovery`, `definition`, `exploration`, `convergence`, `execution`, `evaluation` |
+| Has someone made a choice, and is it still applicable? | `status` | `open`, `active`, `needs-review`, `superseded`, `retired` |
+| How much of the choice is in the product? | `implementation` | `not-started`, `in-progress`, `partial`, `implemented` |
+
+Infer the phase per question and record it only when helpful. Work can return to an earlier phase. An approved choice can await implementation. A shipped choice can require review. Omit unknowns and preserve the last recorded state unless new information warrants an update.
+
+## Open and explore
+
+Use `kind: decision` with `status: open` and a `question`. The question becomes the heading unless you supply a stable `title`. Reframe the question later under the same ID. Keep recommendations distinct from authorized choices.
+
+```json
+[
+  {
+    "kind": "decision", "id": "publication-confirmation", "status": "open",
+    "question": "When should we interrupt publication?",
+    "context": "Writers can move a draft into a public group.",
+    "intent": "Prevent accidental exposure while keeping routine edits quick.",
+    "assumptions": ["Writers notice the selected audience."],
+    "next": "Check what deleting a post can undo."
+  }
+]
+```
+
+Add dated entries as the investigation advances. Describe the cost of each alternative and why an option might be rejected. Cite relevant Library IDs and local evidence when available.
+
+```json
+[
+  {
+    "kind": "decision", "id": "publication-confirmation", "status": "open",
+    "phase": "exploration",
+    "constraints": ["Deleting a post cannot recall a delivered notification."],
+    "tensions": ["Speed of editing versus the cost of unintended exposure."],
+    "alternatives": [
+      "Always confirm. Frequent interruptions may become routine.",
+      "Confirm only when visibility expands. The product must detect the change.",
+      "Offer undo. Notifications may already have reached other people."
+    ],
+    "criteria": ["Correct audience predictions", "Time spent on routine edits"],
+    "recommendation": "Try confirmation when visibility expands.",
+    "library": ["speed-or-deliberation", "review-before-commitment"],
+    "next": "Ask the designer which risk to prioritize."
+  }
+]
+```
+
+## Record the choice
+
+Use the same ID, `status: active`, `choice`, `who` and `why`. Identify the agent when it chose within delegated authority. Include the relevant trade-offs and when to reconsider. Repeat current `based_on` references for previously cited evidence. A new record can start directly with a choice. Earlier records that use `title` for the selected direction remain readable.
+
+```json
+[
+  {
+    "kind": "decision", "id": "publication-confirmation", "status": "active",
+    "choice": "Confirm only when the audience expands.",
+    "who": "Designer", "why": "Undo cannot reverse exposure to a new audience.",
+    "consequences": ["Maintain a comparison of old and new visibility."],
+    "expected_outcome": "Writers predict the audience correctly without extra steps for routine edits.",
+    "revisit": "Writers dismiss the prompt or visibility rules change.",
+    "implementation": "not-started"
+  }
+]
+```
+
+## Follow implementation and results
+
+Append `decision-update` entries after a choice. Keep artifact references local, with a version or revision. Describe discrepancies across platforms, checks and outstanding work. Use `expected_outcome` for a prediction and `observed_outcome` for results. The optional `observed_in` field cites specific [evidence revisions](records.md#reassess-a-decision) for the observation. The original basis of the choice stays intact.
+
+```json
+[
+  {
+    "kind": "decision-update", "id": "publication-confirmation",
+    "phase": "execution", "implementation": "partial",
+    "artifacts": ["Web release 4.2, publish dialog", "Mobile prototype v3"],
+    "notes": "The web flow shipped. Mobile is still a prototype."
+  }
+]
+```
+
+```json
+[
+  {
+    "kind": "decision-update", "id": "publication-confirmation",
+    "phase": "evaluation",
+    "observed_outcome": "Two of five writers missed the new audience on the web. Routine edits had no extra step.",
+    "next": "Check whether the audience label is visible before the prompt."
+  }
+]
+```
+
+## Connect records
+
+Use lists of stable IDs. Each supplied list records the current set. Omitting a field preserves the previous links. Use an empty list to explicitly remove obsolete links. All prior entries remain in the decision file.
+
+| Field | Use |
+| --- | --- |
+| `related_tasks` | Tasks investigating or executing the decision. Multiple decisions can share a task. |
+| `related_changes` | Change records explaining a new constraint or why checks need repeating. |
+| `depends_on` | Decisions this direction relies on. Set during inquiry, choice or an active review. Dependencies must be active before confirming a choice. Cycles and missing links stop the batch. |
+| `library` | IDs of bundled Library entries. Keep project details out of shared entries. |
+
+Use `based_on` for local evidence that supports a choice. Use objects with `topic`, `id` and numeric internal `revision`. The helper checks each revision. When a source changes, check the new version before confirming the direction. Use `artifacts` for a list of textual locators, including design files, repository paths, pull requests or releases. A reference grants no access to the original.
+
+## Reconsider a choice
+
+A changed premise can affect several decisions. Changing cited evidence or putting a prerequisite under review, replacing it or retiring it flags dependent choices for review. The helper follows these links across decisions. Inspect the preview for downstream effects. Unanswered questions stay open. Check the reason and resolve prerequisites before confirming dependent choices.
+
+To request reconsideration based on results, a changed audience or a designer's request, append a review. While investigating again, use `decision-update` with new assumptions, alternatives, criteria or a recommendation. The chosen direction and its implementation remain visible until explicitly changed.
+
+```json
+[
+  {
+    "kind": "review", "id": "publication-confirmation", "status": "needs-review",
+    "who": "Designer", "why": "Some writers still missed the audience change."
+  }
+]
+```
+
+- **Retain** the direction with an `active` review, `who`, `why` and current revisions for all previously cited evidence. Update `depends_on` if a prerequisite was replaced and `revisit` if the conditions have changed. Reassess downstream choices individually.
+- **Replace** it with an authorized active decision under a new ID and `replaces` pointing to the earlier ID. Both files link to each other. The earlier choice becomes `superseded`.
+- **Retire** an obsolete question or choice with a `retired` review, `who` and `why`. Retired and superseded records remain accessible with `--decision` and leave the current index.
+
+Use `notes` and `next` for relevant context and follow-up. Keep the choice with the designer whenever they have retained it.

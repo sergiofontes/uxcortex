@@ -20,7 +20,7 @@ Designers install [uxcortex](SKILL.md) as a single Agent Skill. The **AI Agent**
 | [Editorial Policy](editorial/guidelines.md) | Defines how contributors credit sources, connect related ideas, and verify Library entries. |
 | [Library](library/disciplines/user-research.md) | Helps designers and agents weigh [competing priorities](library/tensions/speed-or-deliberation.md) and find [patterns](library/patterns/review-before-commitment.md) and [methods](library/methods/usability-testing.md) that fit the task. |
 | **Project Repository** | Holds the code, components, tests, and original evidence that Project Context references. |
-| [Project Context](ARCHITECTURE.md#03-local-project-memory) | Links the brief and past decisions to supporting evidence and records when to reconsider them. |
+| [Project Context](ARCHITECTURE.md#03-local-project-memory) | Links the brief to tasks and evidence. Tracks [design decisions](references/project-context/decisions.md) from open questions through implementation, evaluation and review. |
 | [Skills](references/catalog.md) | Give the agent instructions and stopping points for specific tasks. Each workflow can be developed and reviewed independently. |
 | [AI Agent](ARCHITECTURE.md#02-task-and-autonomy) | Combines the selected workflow with the Library and Project Context within the scope the designer sets. |
 | [Review](ARCHITECTURE.md#04-evidence-and-review) | The designer, the agent, or both assess the deliverable. Decisions stay local. Sharing a lesson with the Library requires the designer’s permission. |

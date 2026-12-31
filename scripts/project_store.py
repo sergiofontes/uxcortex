@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 SKILL = Path(__file__).resolve().parents[1]
-FORMAT_VERSION = 2
+FORMAT_VERSION = 3
 
 
 def require(condition, message):
@@ -184,7 +184,7 @@ def read_header(stream, project_id):
             fields = json.loads("".join(lines))
             require(isinstance(fields, dict) and "name" not in fields, "Invalid project metadata.")
             version = fields.pop("format_version", 1)
-            require(type(version) is int and version in (1, FORMAT_VERSION),
+            require(type(version) is int and version in (1, 2, FORMAT_VERSION),
                     "Unsupported Project Context format. Use a compatible uxcortex installation.")
             return validate_identity({"name": title[2:], **fields}, project_id)
         lines.append(row)
