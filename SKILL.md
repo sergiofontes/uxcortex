@@ -1,6 +1,6 @@
 ---
 name: uxcortex
-description: Help a designer reason about product design decisions, challenge assumptions, compare alternatives, recommend a direction or choose within delegated authority. Use for design questions, project onboarding, resuming work from a repository, preparing briefs and tracking evidence, tasks, changes and decisions through evaluation.
+description: Help a designer identify the phase of a design decision, challenge assumptions, compare alternatives, recommend a direction or choose within delegated authority. Use for product design questions, project onboarding, resuming work from a repository, preparing briefs and tracking evidence, tasks, changes and decisions through evaluation.
 ---
 
 # uxcortex
@@ -10,7 +10,7 @@ Start with the designer's goal, the task at hand and the authority they have del
 ## Select the relevant Skills
 
 - For a concept or method lookup, consult the [Manifesto](MANIFESTO.md) or relevant [Library](library/disciplines/user-research.md) entries directly.
-- When a request calls for design judgment, use [Design Reasoning](references/design-reasoning/workflow.md) to decide how to help before selecting a specialized Skill. Revisit it when a new finding calls a decision into question.
+- When a request calls for design judgment, use [Design Reasoning](references/design-reasoning/workflow.md) to recognize the phase of each question and decide how to help before selecting a specialized Skill. Revisit it when a new finding calls a decision into question.
 - Use the [Skills catalog](references/catalog.md) for task-specific work, including project identification, onboarding, resumption and authorized updates. Open only the applicable workflows and supporting material. If no specialized workflow fits, explain what you can do with the available material.
 
 ## Shared boundaries

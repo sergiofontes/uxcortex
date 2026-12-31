@@ -16,7 +16,9 @@ Three independent questions guide the record.
 | Has someone made a choice, and is it still applicable? | `status` | `open`, `active`, `needs-review`, `superseded`, `retired` |
 | How much of the choice is in the product? | `implementation` | `not-started`, `in-progress`, `partial`, `implemented` |
 
-Infer the phase per question and record it only when helpful. Work can return to an earlier phase. An approved choice can await implementation. A shipped choice can require review. Omit unknowns and preserve the last recorded state unless new information warrants an update.
+[Infer the phase](../design-reasoning/design-phases.md) for each question from the work at hand. On resumption, the brief shows the last phase recorded for that question. Reassess it against the current request and evidence. An approved choice can await implementation. A shipped choice can return to exploration.
+
+When saving an authorized update, include `phase` only when useful. Use the phase of the work being recorded and put a future investigation or action in `next`. Omit an uncertain phase. A change of phase alone leaves the decision status and implementation intact.
 
 ## Open and explore
 

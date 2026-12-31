@@ -69,6 +69,24 @@ class DecisionTest(ProjectFixture):
         self.assertNotIn("Needs review", self.brief())
         self.assertIn("Four visitors", self.path.read_text())
 
+    def test_questions_in_one_task_can_change_phase_independently(self):
+        self.save(self.task, dict(self.choice, phase="execution", implementation="implemented",
+                                  related_tasks=["pick"]),
+                  dict(self.question, id="flexible", question="When is a flexible ticket valid?",
+                       phase="definition", related_tasks=["pick"]))
+        flexible = self.project / "decisions/flexible.md"
+        previous = flexible.read_bytes()
+        self.save(dict(kind="decision-update", id="date", phase="evaluation",
+                       next="Explore a different date format."))
+        self.assertEqual(flexible.read_bytes(), previous)
+        brief = self.brief()
+        date = next(line for line in brief.splitlines() if "decisions/date.md" in line)
+        for value in ("Active", "Phase — evaluation", "Implementation — implemented", "tasks/pick.md"):
+            self.assertIn(value, date)
+        other = next(line for line in brief.splitlines() if "decisions/flexible.md" in line)
+        for value in ("Open", "Phase — definition", "tasks/pick.md"):
+            self.assertIn(value, other)
+
     def test_retire_unanswered_question_without_a_choice(self):
         self.save(self.question)
         self.save(dict(self.review, status="retired", why="The product no longer sells tickets."))

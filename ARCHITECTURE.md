@@ -34,6 +34,7 @@ uxcortex/
 │   ├── catalog.md
 │   ├── design-reasoning/
 │   │   ├── workflow.md
+│   │   ├── design-phases.md
 │   │   ├── interventions.md
 │   │   └── autonomy.md
 │   └── project-context/
@@ -61,13 +62,13 @@ The host controls tool and file access. An agent that can read Markdown can cons
 
 ### 02. Task and autonomy
 
-Each design brief links to the [Manifesto](MANIFESTO.md). For each open decision, the design phase helps the agent judge what kind of help would be useful. The designer decides how much authority to delegate at any phase.
+Each design brief links to the [Manifesto](MANIFESTO.md). The phase of each design question helps the agent judge what kind of help would be useful. The designer decides how much authority to delegate at any phase.
 
 #### Recognizing the design phase
 
 When design judgment is needed, the agent uses [`design-reasoning`](references/design-reasoning/workflow.md) to identify the open decision, infer the design phase and [choose how to help](#choosing-how-to-help) before selecting a specialized workflow. New evidence or constraints can bring the agent back to that decision. A standalone design question needs no project memory.
 
-Use the designer’s intent, the work so far, and the available evidence to recognize which question needs attention.
+The [design phase guide](references/design-reasoning/design-phases.md) connects the designer’s intent, evidence and prior choices to the next useful intervention. The agent can start in any phase. The same prototype can support exploration of different interactions, convergence on a direction or evaluation of an expected outcome.
 
 | Phase | Open question | How the agent can help |
 | --- | --- | --- |
@@ -78,7 +79,7 @@ Use the designer’s intent, the work so far, and the available evidence to reco
 | Execution | How should the chosen direction work in practice? | Implement the design, resolve details within scope, and flag conflicts with earlier decisions. |
 | Evaluation | What happened when people used it? | Compare observations with expectations, identify remaining uncertainties, and revisit assumptions. |
 
-Different decisions can be in different phases at the same time. While implementing a price card, the agent might discover that the total depends on a fee the team assumed was fixed. That finding reopens the question of which price the shopper needs to see before choosing a plan.
+Different decisions can be in different phases at the same time. While implementing a price card, the agent might discover that the total depends on a fee the team assumed was fixed. It can continue checking the layout while helping the designer define which price shoppers need before choosing a plan. On resumption, the agent checks each recorded phase against the current evidence and request.
 
 #### Decisions and actions
 
@@ -203,3 +204,10 @@ A designer, an agent, or both can review a deliverable. Record what was inspecte
 The planned design review workflow will consult the Manifesto and cite a principle when it helps explain a finding or a trade-off. For example, if a form clears every field after one invalid entry, [principle 10](MANIFESTO.md#10-design-should-forgive-mistakes) supports keeping valid answers so the person can correct just the error.
 
 Project decisions stay local. A designer may delegate the selection of reusable insights. Sharing one requires separate authorization and a draft that stands on its own without private material. Only a person can [mark a Library entry as reviewed](editorial/review-policy.md#01-responsibility-for-review).
+
+### Planned work
+
+| Review item | Next step |
+| --- | --- |
+| 4 | Define a common contract for Skills. |
+| 5 | Improve how agents find and apply knowledge from the Library. |
