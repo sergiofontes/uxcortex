@@ -16,11 +16,30 @@ The Library, editorial policies, and [Git exclusion for local projects](.gitigno
 | Project Context · `projects/<id>/` | A local brief, relevant constraints, open work, and the history of one project. A project can start with a conversation. |
 | Product repository | The product’s code, components, tokens, tests, and existing documentation. Keep original artifacts with the product. |
 | Design Skills · `skills/<name>/SKILL.md` | Instructions for a particular task, including the inputs, permitted actions, expected result, and stopping conditions. |
-| AI Agent | The host that selects and combines skills, uses the available tools, and checks the result against the designer’s request. |
+| AI Agent | The host that identifies the decision at hand, selects and combines skills, uses the available tools, and checks the result against the designer’s request. |
 
 ### 02. Task and autonomy
 
-Each design brief links to the [Design Manifesto](MANIFESTO.md) so any skill can consult it.
+Each design brief links to the [Design Manifesto](MANIFESTO.md) so any skill can consult it. For each open decision, the design phase helps the agent judge what kind of help would be useful. The designer decides how much authority to delegate at any phase.
+
+#### Recognizing the design phase
+
+The planned `design-reasoning` skill (`skills/design-reasoning/SKILL.md`) will help the agent identify the open decision, infer the design phase, and [choose how to help](#choosing-how-to-help) within the delegated scope. The agent will use it before selecting specialized skills and whenever new evidence or constraints call an earlier decision into question.
+
+Use the designer’s intent, the work so far, and the available evidence to recognize which question needs attention.
+
+| Phase | Open question | How the agent can help |
+| --- | --- | --- |
+| Discovery | What are people trying to do, and what gets in their way? | Surface assumptions, identify gaps in the evidence, and suggest what to investigate. |
+| Definition | Which problem should we address? | Reframe the problem, clarify constraints, and propose criteria for success. |
+| Exploration | What else could meet the need? | Develop distinct alternatives and show what each could teach us. |
+| Convergence | Which direction best serves the goal? | Compare alternatives against the same criteria and explain who benefits and who bears the costs. |
+| Execution | How should the chosen direction work in practice? | Implement the design, resolve details within scope, and flag conflicts with earlier decisions. |
+| Evaluation | What happened when people used it? | Compare observations with expectations, identify remaining uncertainties, and revisit assumptions. |
+
+Different decisions can be in different phases at the same time. While implementing a price card, the agent might discover that the total depends on a fee the team assumed was fixed. That finding reopens the question of which price the shopper needs to see before choosing a plan.
+
+#### Decisions and actions
 
 The designer sets the goal and delegates decisions and actions separately. In a partnership, the designer retains the choice of direction. With delegated curation, the agent can select a direction using the agreed criteria. Permission to choose, edit, publish, and share a lesson can vary independently.
 
@@ -31,7 +50,15 @@ The designer sets the goal and delegates decisions and actions separately. In a 
 | “Choose the clearest option.” | Explain the trade-off and the strongest objection. Reject both if neither meets the requirements. | After recording the choice in the response. |
 | “Choose, implement, and review the card locally.” | Select a direction, reuse the product’s components, test the change, and recheck any fixes. | At the verified local change, with outstanding questions identified. |
 
-The agent can draw on design critique, curation, interface design, design engineering, usability review, and accessibility review as needed. A study question may require only a source and a concept. For a longer assignment, carry the goal, delegated scope, decisions, artifact revision, evidence, and open questions between steps. Recheck affected findings when the artifact changes.
+#### Choosing how to help
+
+At any phase, use the project evidence and relevant Library entries to identify competing priorities. Ask the designer a focused question when the answer could change the direction and the available evidence leaves it open. When the designer retains the choice, explain the alternatives and recommend a direction if useful. When the choice is delegated, apply the agreed criteria, explain the trade-off, and say what would change the decision.
+
+For example, a request to remove a confirmation before publishing raises a [tension between speed and deliberation](library/tensions/speed-or-deliberation.md). In a critique, the agent might ask, “If a writer posts to the wrong audience, what can deleting the post undo?” With authority to choose and implement, the agent could remove confirmations for routine edits, keep a [review step](library/patterns/review-before-commitment.md) only when the audience expands, and check that writers can return to editing without losing work.
+
+A future Library entry could document Rodrigo Silva’s *Design Automatizado* as a reference for questioning assumptions. The `design-reasoning` skill would guide the agent in deciding when to draw on that approach.
+
+The agent can combine design critique, curation, interface design, design engineering, usability review, and accessibility review as needed. A study question may require only a source and a concept. For a longer assignment, carry the goal, delegated scope, decisions, artifact revision, evidence, and open questions between steps. Recheck affected findings when the artifact changes.
 
 ### 03. Local project memory
 
