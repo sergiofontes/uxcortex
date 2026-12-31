@@ -8,7 +8,7 @@ The [Manifesto](MANIFESTO.md) reflects the author’s convictions about what goo
 
 ## Structure
 
-The [Manifesto](MANIFESTO.md) guides the [editorial policy](editorial/guidelines.md) that organizes the Library. You can [explore it directly](library/disciplines/user-research.md). In the [planned architecture](ARCHITECTURE.md), an AI agent follows the same principles and combines specialized skills with Library references and local project context. You decide which choices to make yourself and when to delegate curation, implementation, or review.
+You can [explore the Library](library/disciplines/user-research.md) directly. Its [editorial policy](editorial/guidelines.md) draws on the [Manifesto](MANIFESTO.md) to guide how we organize and review entries. In the [planned architecture](ARCHITECTURE.md), an AI agent follows the same principles and combines specialized skills with Library references and local project context. You decide when to delegate curation, implementation, or review.
 
 ```mermaid
 ---
@@ -45,5 +45,6 @@ flowchart TD
 
     classDef human fill:#000000,stroke:#000000,stroke-width:2px,color:#FFFFFF
     class designer,review human
+    style agent fill:#9B111E,stroke:#9B111E,stroke-width:2px,color:#FFFFFF
     style manifesto stroke-width:2px
 ```
