@@ -4,7 +4,7 @@
 
 You can use the [Design Library](library/disciplines/user-research.md) on its own. The [diagram](README.md#structure) also shows how an AI agent could use it to help with a single question or carry out a design task from exploration through implementation and review.
 
-The Library, editorial policies, and [Git exclusion for local projects](.gitignore) are in place. The skills, automatic memory updates, and imports described below are planned.
+The Library, editorial policies, and [project-context skill](skills/project-context/SKILL.md) are available in this checkout. The other design skills described below are planned.
 
 ### 01. Responsibilities
 
@@ -13,7 +13,7 @@ The Library, editorial policies, and [Git exclusion for local projects](.gitigno
 | [Design Manifesto](MANIFESTO.md) | Principles for making trade-offs and questioning decisions. |
 | [Editorial policy](editorial/guidelines.md) | How to organize, attribute, link, and review shared knowledge. |
 | Design Library · `library/` | Reusable knowledge, including theories, frameworks, and methods. Each method has one entry that designers and skills can consult. |
-| Project Context · `projects/<id>/` | A local brief, relevant constraints, open work, and the history of one project. A project can start with a conversation. |
+| [Project Context](skills/project-context/SKILL.md) · `projects/<id>/` | A local brief, relevant constraints, open work, and the history of one project. A project can start with a conversation. |
 | Product repository | The product’s code, components, tokens, tests, and existing documentation. Keep original artifacts with the product. |
 | Design Skills · `skills/<name>/SKILL.md` | Instructions for a particular task, including the inputs, permitted actions, expected result, and stopping conditions. |
 | AI Agent | The host that identifies the decision at hand, selects and combines skills, uses the available tools, and checks the result against the designer’s request. |
@@ -62,7 +62,11 @@ The agent can combine design critique, curation, interface design, design engine
 
 ### 03. Local project memory
 
-Use one directory per project in the uxcortex checkout. Create records as needed. Each checkout has its own local history.
+Start with an idea, an existing product or a question about work in progress. For example, “Our museum already sells tickets online. Help me understand why visitors leave before they buy. Keep track of our decisions and what we still need to test.”
+
+An agent that reads [AGENTS.md](AGENTS.md) can use the [project-context skill](skills/project-context/SKILL.md) to create one directory per project in this checkout, prepare a brief, and record authorized updates. The agent can also work from the conversation alone.
+
+During [onboarding](skills/project-context/references/onboarding.md), the agent explores the need behind a new idea or inspects available evidence about an existing product. It checks its understanding with the designer and keeps reports, observations and hypotheses distinct. Work can begin as soon as there is enough context for the next decision or investigation.
 
 ```text
 projects/<id>/
@@ -80,7 +84,22 @@ projects/<id>/
 
 `PROJECT.md` points to active tasks, current decisions, and the sources of relevant facts. Topic files summarize the current state. A task records its scope, progress, checks, and next action. A decision preserves who chose what, why, and when to reconsider. Link its replacement if the choice changes. A change record explains which earlier assumptions or checks need another look.
 
-The planned project context skill will prepare a brief for the selected project and record authorized updates from other skills. On resumption, check the current request and the sources that matter to it. Past permissions apply only to the assignment that granted them. Future imports should identify the source and revision, skip duplicates, and surface conflicts with local edits before updating a fact.
+#### Start and resume a project
+
+The agent uses a [local helper](skills/project-context/scripts/project.py) that you can also run with Python 3.9 or later from the checkout root. These commands create a project and read its brief.
+
+```sh
+python3 skills/project-context/scripts/project.py init museum --name "Museum" --goal "Help visitors choose a ticket date."
+python3 skills/project-context/scripts/project.py brief museum
+```
+
+The helper creates topic files as needed. Add `--task <id>` or `--topic research` to the brief command to include the latest task update or relevant evidence. On resumption, check the current request and the sources that matter to it. Past permissions apply only to the assignment that granted them.
+
+#### Record and import updates
+
+At a milestone, the agent can save tasks, decisions, changes and [context records](skills/project-context/references/records.md#save-onboarding-context) together. If onboarding pauses, the open task keeps the question and next action visible in the project index. The `update` command previews a batch by default. With `--apply`, it writes the records and refreshes the index.
+
+For imports, the agent extracts relevant information from the supplied source and records its revision. The helper skips identical records. A replacement must identify the previous source, revision and wording on file. If local edits conflict, the batch stops for reconciliation. Each checkout keeps its own history.
 
 Git ignores `/projects/` by default. Keep local records out of commits, shared indexes, skill packages, and test fixtures. Avoid force-adding them. Git ignore rules do not control what an AI host can read or transmit.
 
