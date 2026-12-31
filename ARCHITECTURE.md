@@ -2,9 +2,9 @@
 
 # Architecture
 
-You can use the [Design Library](library/disciplines/user-research.md) on its own. The [diagram](README.md#structure) also shows how an AI agent could use it to help with a single question or carry out a design task from exploration through implementation and review.
+In the proposed architecture, designers install **uxcortex as a single [Agent Skill](https://agentskills.io/specification)** and keep their project memory in **`~/.uxcortex/`**. They can [use the Library](library/disciplines/user-research.md) directly or ask a compatible agent to draw on it throughout the [design process](README.md#structure).
 
-The Library, editorial policies, and [project-context skill](skills/project-context/SKILL.md) are available in this checkout. The other design skills described below are planned.
+**Today**, this checkout includes the Library, editorial policies and a standalone [project-context skill](skills/project-context/SKILL.md). The [current helper](#using-the-current-checkout) stores records in `projects/<id>/` inside the checkout. The single package, shared memory location and automatic project identification are planned.
 
 ### 01. Responsibilities
 
@@ -12,19 +12,44 @@ The Library, editorial policies, and [project-context skill](skills/project-cont
 | --- | --- |
 | [Design Manifesto](MANIFESTO.md) | Principles for making trade-offs and questioning decisions. |
 | [Editorial policy](editorial/guidelines.md) | How to organize, attribute, link, and review shared knowledge. |
-| Design Library · `library/` | Reusable knowledge, including theories, frameworks, and methods. Each method has one entry that designers and skills can consult. |
-| [Project Context](skills/project-context/SKILL.md) · `projects/<id>/` | A local brief, relevant constraints, open work, and the history of one project. A project can start with a conversation. |
+| Design Library · `library/` | Reusable knowledge, including theories, frameworks, and methods. Each method has one entry that designers and agents can consult. |
+| uxcortex · `SKILL.md` | The single entry point that directs the agent to the instructions and references needed for the request. |
+| Design Skills · `references/` | Internal instructions for specific tasks, including inputs, permitted actions, expected results and stopping conditions. |
+| Local helpers · `scripts/` | Resolve project identities, prepare briefs, check records for conflicts and write authorized updates. |
+| [Project Context](#03-local-project-memory) · `~/.uxcortex/projects/<id>/` | A local brief, relevant constraints, open work and the history of one project. A project can start with a conversation. |
 | Product repository | The product’s code, components, tokens, tests, and existing documentation. Keep original artifacts with the product. |
-| Design Skills · `skills/<name>/SKILL.md` | Instructions for a particular task, including the inputs, permitted actions, expected result, and stopping conditions. |
-| AI Agent | The host that identifies the decision at hand, selects and combines skills, uses the available tools, and checks the result against the designer’s request. |
+| AI Agent | The host that interprets the request, follows the skill’s instructions, uses the available tools and checks the result. |
+
+#### One portable Agent Skill
+
+Each host discovers the `uxcortex` skill in a directory it supports. The **uxcortex Core** consists of the instructions, knowledge and scripts bundled inside that skill. The package has the same layout wherever it is installed.
+
+```text
+uxcortex/
+├── SKILL.md
+├── MANIFESTO.md
+├── library/
+├── editorial/
+├── references/
+│   ├── project-context/
+│   └── design-reasoning/
+├── scripts/
+└── assets/
+```
+
+The agent reads `SKILL.md` first and loads specialized instructions on demand. A study question may need only a concept and a source. Resuming a project calls for the project context instructions and the local helper. Each workflow can be developed and reviewed independently while the designer invokes only `uxcortex`.
+
+Resolve bundled resources relative to the installed skill. Keep host-specific setup outside the core so the same package can serve Codex, Claude Code, Antigravity and other compatible agents. The product repository needs no uxcortex files.
+
+The host controls tool and file access. An agent that can read Markdown can consult the Library. To manage persistent records through the helper, it also needs Python and access to the selected memory directory. If storage is unavailable, work from the conversation and tell the designer which updates remain unsaved.
 
 ### 02. Task and autonomy
 
-Each design brief links to the [Design Manifesto](MANIFESTO.md) so any skill can consult it. For each open decision, the design phase helps the agent judge what kind of help would be useful. The designer decides how much authority to delegate at any phase.
+Each design brief links to the [Design Manifesto](MANIFESTO.md). For each open decision, the design phase helps the agent judge what kind of help would be useful. The designer decides how much authority to delegate at any phase.
 
 #### Recognizing the design phase
 
-The planned `design-reasoning` skill (`skills/design-reasoning/SKILL.md`) will help the agent identify the open decision, infer the design phase, and [choose how to help](#choosing-how-to-help) within the delegated scope. The agent will use it before selecting specialized skills and whenever new evidence or constraints call an earlier decision into question.
+The planned `design-reasoning` instructions will help the agent identify the open decision, infer the design phase, and [choose how to help](#choosing-how-to-help) within the delegated scope. The agent will consult them before selecting a specialized workflow and whenever new evidence or constraints call an earlier decision into question.
 
 Use the designer’s intent, the work so far, and the available evidence to recognize which question needs attention.
 
@@ -56,57 +81,81 @@ At any phase, use the project evidence and relevant Library entries to identify 
 
 For example, a request to remove a confirmation before publishing raises a [tension between speed and deliberation](library/tensions/speed-or-deliberation.md). In a critique, the agent might ask, “If a writer posts to the wrong audience, what can deleting the post undo?” With authority to choose and implement, the agent could remove confirmations for routine edits, keep a [review step](library/patterns/review-before-commitment.md) only when the audience expands, and check that writers can return to editing without losing work.
 
-A future Library entry could document Rodrigo Silva’s *Design Automatizado* as a reference for questioning assumptions. The `design-reasoning` skill would guide the agent in deciding when to draw on that approach.
+A future Library entry could document Rodrigo Silva’s *Design Automatizado* as a reference for questioning assumptions. The `design-reasoning` instructions would guide the agent in deciding when to draw on that approach.
 
-The agent can combine design critique, curation, interface design, design engineering, usability review, and accessibility review as needed. A study question may require only a source and a concept. For a longer assignment, carry the goal, delegated scope, decisions, artifact revision, evidence, and open questions between steps. Recheck affected findings when the artifact changes.
+The agent can combine design critique, curation, interface design, design engineering, usability review, and accessibility review as needed. For a longer assignment, carry the goal, delegated scope, decisions, artifact revision, evidence, and open questions between steps. Recheck affected findings when the artifact changes.
 
 ### 03. Local project memory
 
-Start with an idea, an existing product or a question about work in progress. For example, “Our museum already sells tickets online. Help me understand why visitors leave before they buy. Keep track of our decisions and what we still need to test.”
-
-An agent that reads [AGENTS.md](AGENTS.md) can use the [project-context skill](skills/project-context/SKILL.md) to create one directory per project in this checkout, prepare a brief, and record authorized updates. The agent can also work from the conversation alone.
-
-During [onboarding](skills/project-context/references/onboarding.md), the agent explores the need behind a new idea or inspects available evidence about an existing product. It checks its understanding with the designer and keeps reports, observations and hypotheses distinct. Work can begin as soon as there is enough context for the next decision or investigation.
+**uxcortex Home** is the designer’s personal data directory. The proposed default is `~/.uxcortex/`. The optional `UXCORTEX_HOME` environment variable selects a different directory. Resolve this location independently of the installed skill and the current working directory. Updating, reinstalling or removing the skill leaves the designer’s data intact.
 
 ```text
-projects/<id>/
-├── PROJECT.md
-├── context/
-│   ├── BUSINESS.md
-│   ├── AUDIENCE.md
-│   ├── DESIGN.md
-│   ├── ENGINEERING.md
-│   └── RESEARCH.md
-├── tasks/
-├── decisions/
-└── changes/
+~/.uxcortex/
+├── config.json
+├── index.json
+└── projects/
+    └── <id>/
+        ├── PROJECT.md
+        ├── context/
+        │   ├── BUSINESS.md
+        │   ├── AUDIENCE.md
+        │   ├── DESIGN.md
+        │   ├── ENGINEERING.md
+        │   └── RESEARCH.md
+        ├── tasks/
+        ├── decisions/
+        └── changes/
 ```
 
-`PROJECT.md` points to active tasks, current decisions, and the sources of relevant facts. Topic files summarize the current state. A task records its scope, progress, checks, and next action. A decision preserves who chose what, why, and when to reconsider. Link its replacement if the choice changes. A change record explains which earlier assumptions or checks need another look.
+`config.json` holds personal preferences. Each `PROJECT.md` is the source of truth for the project’s stable ID, display name, aliases and repository links. The helper can rebuild the private `index.json` from those fields. It contains only the metadata needed to find a project. Briefs, evidence summaries and decisions stay in the project directory.
+
+Local agents with access to the same data directory can resume each other’s work, even when each has its own copy of the skill. For example, a designer could start a project in Codex and open the same brief in Claude Code. Both agents must check for intervening edits before saving. A remote session needs access to the same storage to see those records.
+
+#### Identify the project
+
+A design project can exist before it has code, span several repositories or cover a specific directory in a monorepo. Each link records the repository’s role, local path and, when available, a normalized Git remote without credentials. An optional path scope identifies the relevant part of a shared repository.
+
+1. Start with an explicit ID, name or alias from the designer, or the project already established in the conversation.
+2. Use the working directory, repository root and relevant path scope to check the match or find a candidate. Prefer the most specific matching scope. A matching remote can help identify a moved repository or another checkout.
+3. Return only relevant matches. If signals conflict or several projects fit, ask the designer before loading private records. If no match exists, offer to link an existing project or start onboarding.
+
+Identifying a project grants no additional access to its repositories. The current request and the host’s permissions determine what the agent may read, change or share.
 
 #### Start and resume a project
 
-The agent uses a [local helper](skills/project-context/scripts/project.py) that you can also run with Python 3.9 or later from the checkout root. These commands create a project and read its brief.
+Start with an idea, an existing product or a question about work in progress. For example, “Our museum already sells tickets online. Help me understand why visitors leave before they buy. Keep track of our decisions and what we still need to test.”
+
+During [onboarding](skills/project-context/references/onboarding.md), the agent explores the need behind a new idea or inspects available evidence about an existing product. It checks its understanding with the designer and keeps reports, observations and hypotheses distinct. Work can begin as soon as there is enough context for the next decision or investigation.
+
+`PROJECT.md` points to open tasks, current decisions and relevant sources. Topic files summarize the current state. A task records its scope, progress, checks and next action. A decision preserves who chose what, why and when to reconsider. Link its replacement if the choice changes. A change record explains which earlier assumptions or checks need another look.
+
+On resumption, read the selected project’s `PROJECT.md` and follow only the links relevant to the task. Check the current request and the revisions behind earlier findings. Past permissions apply only to the assignment that granted them.
+
+#### Record and import updates
+
+At a milestone, the agent can save tasks, decisions, changes and [context records](skills/project-context/references/records.md#save-onboarding-context) together. If onboarding pauses, the open task keeps the question and next action visible in `PROJECT.md`.
+
+For imports, the agent extracts relevant information from the supplied source and records its revision. The helper skips identical records. A replacement must identify the previous source, revision and wording on file. If local edits conflict, the batch stops for reconciliation.
+
+Keep private records out of commits, shared indexes, skill packages and test fixtures. A designer can authorize a [separate Library contribution](#04-evidence-and-review).
+
+#### Using the current checkout
+
+Today, [AGENTS.md](AGENTS.md) points to the standalone [project-context skill](skills/project-context/SKILL.md). Run its [helper](skills/project-context/scripts/project.py) with Python 3.9 or later from the checkout root. These commands create and read `projects/museum/PROJECT.md` in this checkout.
 
 ```sh
 python3 skills/project-context/scripts/project.py init museum --name "Museum" --goal "Help visitors choose a ticket date."
 python3 skills/project-context/scripts/project.py brief museum
 ```
 
-The helper creates topic files as needed. Add `--task <id>` or `--topic research` to the brief command to include the latest task update or relevant evidence. On resumption, check the current request and the sources that matter to it. Past permissions apply only to the assignment that granted them.
+The helper creates topic files as needed. Add `--task <id>` or `--topic research` to the brief command to include the latest task update or relevant evidence. The [update command](skills/project-context/references/records.md#save-a-milestone) previews a batch by default. With `--apply`, it writes the records and refreshes `PROJECT.md`.
 
-#### Record and import updates
-
-At a milestone, the agent can save tasks, decisions, changes and [context records](skills/project-context/references/records.md#save-onboarding-context) together. If onboarding pauses, the open task keeps the question and next action visible in the project index. The `update` command previews a batch by default. With `--apply`, it writes the records and refreshes the index.
-
-For imports, the agent extracts relevant information from the supplied source and records its revision. The helper skips identical records. A replacement must identify the previous source, revision and wording on file. If local edits conflict, the batch stops for reconciliation. Each checkout keeps its own history.
-
-Git ignores `/projects/` by default. Keep local records out of commits, shared indexes, skill packages, and test fixtures. Avoid force-adding them. Git ignore rules do not control what an AI host can read or transmit.
+Each checkout still keeps its own history. [Git ignores `/projects/`](.gitignore) by default. Avoid force-adding it. Git ignore rules do not control what an AI host can read or transmit.
 
 ### 04. Evidence and review
 
 A designer, an agent, or both can review a deliverable. Record what was inspected, what was tested, and what remains uncertain. For example, a screenshot can show two price labels. A browser can reveal whether either label disappears at a narrower width. Finding out which price a shopper expects to pay requires [observing the task](library/methods/usability-testing.md).
 
-The planned design review skill will consult the Manifesto and cite a principle when it helps explain a finding or a trade-off. For example, if a form clears every field after one invalid entry, [principle 10](MANIFESTO.md#10-design-should-forgive-mistakes) supports keeping valid answers so the person can correct just the error.
+The planned design review workflow will consult the Manifesto and cite a principle when it helps explain a finding or a trade-off. For example, if a form clears every field after one invalid entry, [principle 10](MANIFESTO.md#10-design-should-forgive-mistakes) supports keeping valid answers so the person can correct just the error.
 
 Project decisions stay local. A designer may delegate the selection of reusable insights. Sharing one requires separate authorization and a draft that stands on its own without private material. Only a person can [mark a Library entry as reviewed](editorial/review-policy.md#01-responsibility-for-review).
