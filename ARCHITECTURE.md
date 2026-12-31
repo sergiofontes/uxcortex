@@ -20,6 +20,8 @@ The Library, editorial policies, and [Git exclusion for local projects](.gitigno
 
 ### 02. Task and autonomy
 
+Each design brief links to the [Design Manifesto](MANIFESTO.md) so any skill can consult it.
+
 The designer sets the goal and delegates decisions and actions separately. In a partnership, the designer retains the choice of direction. With delegated curation, the agent can select a direction using the agreed criteria. Permission to choose, edit, publish, and share a lesson can vary independently.
 
 | Request | What the agent should do | Where to stop |
@@ -58,5 +60,7 @@ Git ignores `/projects/` by default. Keep local records out of commits, shared i
 ### 04. Evidence and review
 
 A designer, an agent, or both can review a deliverable. Record what was inspected, what was tested, and what remains uncertain. For example, a screenshot can show two price labels. A browser can reveal whether either label disappears at a narrower width. Finding out which price a shopper expects to pay requires [observing the task](library/methods/usability-testing.md).
+
+The planned design review skill will consult the Manifesto and cite a principle when it helps explain a finding or a trade-off. For example, if a form clears every field after one invalid entry, [principle 10](MANIFESTO.md#10-design-should-forgive-mistakes) supports keeping valid answers so the person can correct just the error.
 
 Project decisions stay local. A designer may delegate the selection of reusable insights. Sharing one requires separate authorization and a draft that stands on its own without private material. Only a person can [mark a Library entry as reviewed](editorial/review-policy.md#01-responsibility-for-review).
