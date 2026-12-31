@@ -4,7 +4,7 @@ A design library and AI partner that helps you sharpen your judgment and get mor
 
 ## Manifesto
 
-The [Manifesto](MANIFESTO.md) reflects the author’s convictions about what good design should do for people. Its eleven principles guide what we design, how we work, and what we prioritize when goals conflict. [Read it](MANIFESTO.md)
+The [Manifesto](MANIFESTO.md) reflects convictions about what good design should do for people. Its eleven principles guide what we design, how we work, and what we prioritize when goals conflict. [Read it](MANIFESTO.md)
 
 ## Structure
 
@@ -16,7 +16,7 @@ In the [planned architecture](ARCHITECTURE.md), the **AI Agent** combines knowle
 | --- | --- |
 | **Designer** | Sets the goal and specifies what the agent may decide and what it may do. |
 | [Design Manifesto](MANIFESTO.md) | Gives designers and agents shared principles for weighing trade-offs. |
-| [Editorial policy](editorial/guidelines.md) | Defines how contributors credit sources, connect related ideas, and verify Library entries. |
+| [Editorial Policy](editorial/guidelines.md) | Defines how contributors credit sources, connect related ideas, and verify Library entries. |
 | [Design Library](library/disciplines/user-research.md) | Helps designers and agents weigh [competing priorities](library/tensions/speed-or-deliberation.md) and find [patterns](library/patterns/review-before-commitment.md) and [methods](library/methods/usability-testing.md) that fit the task. |
 | **Product repository** | Holds the code, components, tests, and original evidence that Project Context references. |
 | [Project Context](ARCHITECTURE.md#03-local-project-memory) | Links the brief and past decisions to supporting evidence and records when to reconsider them. |
