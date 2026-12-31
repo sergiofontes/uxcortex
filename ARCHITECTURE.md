@@ -4,7 +4,7 @@
 
 Designers install **[uxcortex](SKILL.md) as a single [Agent Skill](https://agentskills.io/specification)**. The agent selects specialized **[Skills](references/catalog.md)** by task. Each one has its own workflow and supporting material. Designers can also consult the [Library](library/disciplines/user-research.md) directly.
 
-The first workflow, [Project Context](references/project-context/workflow.md), helps designers start and resume work. It stores project memory in **`~/.uxcortex/`**, independently of the installed skill and the Project Repositories.
+[Design Reasoning](references/design-reasoning/workflow.md) guides how the agent helps with each design decision, on its own or alongside other Skills. [Project Context](references/project-context/workflow.md) helps designers start and resume work. It stores project memory in **`~/.uxcortex/`**, independently of the installed skill and the Project Repositories.
 
 ### 01. Responsibilities
 
@@ -32,6 +32,10 @@ uxcortex/
 ├── editorial/
 ├── references/
 │   ├── catalog.md
+│   ├── design-reasoning/
+│   │   ├── workflow.md
+│   │   ├── interventions.md
+│   │   └── autonomy.md
 │   └── project-context/
 │       ├── workflow.md
 │       ├── onboarding.md
@@ -61,7 +65,7 @@ Each design brief links to the [Manifesto](MANIFESTO.md). For each open decision
 
 #### Recognizing the design phase
 
-The planned `design-reasoning` instructions will help the agent identify the open decision, infer the design phase, and [choose how to help](#choosing-how-to-help) within the delegated scope. The agent will consult them before selecting a specialized workflow and whenever new evidence or constraints call an earlier decision into question.
+When design judgment is needed, the agent uses [`design-reasoning`](references/design-reasoning/workflow.md) to identify the open decision, infer the design phase and [choose how to help](#choosing-how-to-help) before selecting a specialized workflow. New evidence or constraints can bring the agent back to that decision. A standalone design question needs no project memory.
 
 Use the designer’s intent, the work so far, and the available evidence to recognize which question needs attention.
 
@@ -78,7 +82,7 @@ Different decisions can be in different phases at the same time. While implement
 
 #### Decisions and actions
 
-The designer sets the goal and delegates decisions and actions separately. In a partnership, the designer retains the choice of direction. With delegated curation, the agent can select a direction using the agreed criteria. Permission to choose, edit, publish, and share a lesson can vary independently.
+The designer sets the goal and delegates decisions and actions separately. [Autonomy](references/design-reasoning/autonomy.md) can vary within an assignment. In facilitation, collaboration and consultation, the designer retains the choice of direction. Delegated curation lets the agent choose using agreed criteria. Delegated execution lets it implement a chosen direction and resolve details within scope. Saving to Project Context, publishing and sharing a lesson each require their own authorization.
 
 | Request | What the agent should do | Where to stop |
 | --- | --- | --- |
@@ -89,13 +93,15 @@ The designer sets the goal and delegates decisions and actions separately. In a 
 
 #### Choosing how to help
 
-At any phase, use the project evidence and relevant Library entries to identify competing priorities. Ask the designer a focused question when the answer could change the direction and the available evidence leaves it open. When the designer retains the choice, explain the alternatives and recommend a direction if useful. When the choice is delegated, apply the agreed criteria, explain the trade-off, and say what would change the decision.
+The agent selects [interventions](references/design-reasoning/interventions.md) independently of autonomy. It can challenge a premise during delegated work by checking the evidence and considering alternatives. Ask a focused question when reflection is the goal or when the designer’s answer would change the work and an authorized investigation cannot resolve the gap.
+
+Within the delegated scope, weigh the evidence, impact, cost of reversal and clarity of the criteria. Resolve routine details directly. For consequential choices, explain the trade-off and what would change the conclusion. If a decision needs the designer, continue independent work and revisit the affected checks once the choice is settled.
 
 For example, a request to remove a confirmation before publishing raises a [tension between speed and deliberation](library/tensions/speed-or-deliberation.md). In a critique, the agent might ask, “If a writer posts to the wrong audience, what can deleting the post undo?” With authority to choose and implement, the agent could remove confirmations for routine edits, keep a [review step](library/patterns/review-before-commitment.md) only when the audience expands, and check that writers can return to editing without losing work.
 
-A future Library entry could document Rodrigo Silva’s *Design Automatizado* as a reference for questioning assumptions. The `design-reasoning` instructions would guide the agent in deciding when to draw on that approach.
+A future Library entry could document Rodrigo Silva’s *Design Automatizado* as a reference for questioning assumptions.
 
-The agent can combine design critique, curation, interface design, design engineering, usability review, and accessibility review as needed. For a longer assignment, carry the goal, delegated scope, decisions, artifact revision, evidence, and open questions between steps. Recheck affected findings when the artifact changes.
+Across Skills, carry the goal, delegated scope, decisions, artifact revision, evidence and open questions between steps. This working brief can stay in the conversation. When the designer authorizes a [decision record](#design-decision-lifecycle), `project-context` preserves the choice or open question and its rationale.
 
 ### 03. Local project memory
 

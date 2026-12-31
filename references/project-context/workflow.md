@@ -33,6 +33,8 @@ Distill the goal, audience, current situation, constraints, relevant decisions, 
 
 ## Track a design decision
 
+When the task calls for judgment about the choice, use [Design Reasoning](../design-reasoning/workflow.md) with the relevant brief and current delegation. Retrieving or recording an established choice alone requires no new deliberation.
+
 Follow the [decision guide](decisions.md) when a choice affects people, is costly to reverse, involves significant uncertainty or disagreement, or matters to other work. Respect explicit requests to record or omit a decision. Keep routine details in the task. Save only with authority to maintain local memory.
 
 1. Recover the relevant question, alternatives, evidence and prior choices. Use `--decision <id>` to read the dated history. A task describes the work. A decision explains a choice that may affect several tasks.

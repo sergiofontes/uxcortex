@@ -11,7 +11,7 @@ The [Manifesto](MANIFESTO.md) reflects convictions about what good design should
 
 The **Library** connects design concepts, methods, and patterns to their sources. Designers can consult it directly and reuse that knowledge across projects. The **Manifesto** guides design decisions and shapes the **Editorial Policy** for writing and reviewing Library entries.
 
-Designers install [uxcortex](SKILL.md) as a single Agent Skill. The **AI Agent** uses the [Skills catalog](references/catalog.md) to find instructions for the task. The first workflow, `project-context`, helps the designer start or resume work. It saves **Project Context** in `~/.uxcortex/` so agents with access to the same directory can retrieve the brief, constraints and decisions from any linked repository.
+Designers install [uxcortex](SKILL.md) as a single Agent Skill. The **AI Agent** uses the [Skills catalog](references/catalog.md) to select workflows for the task. [Design Reasoning](references/design-reasoning/workflow.md) guides when to question an assumption, recommend a direction or act on the Designer’s behalf. [Project Context](references/project-context/workflow.md) keeps the brief, evidence and decisions in `~/.uxcortex/` so agents with access to the same directory can resume work from any linked repository.
 
 | Part | How it works with the others |
 | --- | --- |
