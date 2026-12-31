@@ -21,6 +21,7 @@ A shopper comparing products on a phone may see several amounts on a single card
 
 - **[Research questions](../concepts/research-questions.md)** identify the gap in knowledge. Asking how shoppers usually compare prices calls for different evidence from asking whether a particular card is clear.
 - **[Mental models](../concepts/mental-models.md)** help explain what shoppers expect each amount to mean. A participant who notices both amounts may still apply a discount twice.
+- **[Research bias](../concepts/research-bias.md)** can make a design look clearer than it is. Frequent customers may already know which price applies.
 
 ### 03. Suggested reading order
 
@@ -33,6 +34,8 @@ Follow three passages in [*Just Enough Research*](../works/books/just-enough-res
 | Evaluate and interpret | Chapters 7–8, pp. 107–118 | Follow a task from the first instruction to the observation, interpretation, and proposed change. |
 
 ### 04. Design applications
+
+[Choose a method by question](../works/books/just-enough-research.md#choose-a-method-by-question) or use the [four Ds of design ethnography](../frameworks/four-ds-of-design-ethnography.md) to plan a field study. If a shopper misreads a price, compare the [reported experience](../methods/user-interviews.md), the [observed task](../methods/usability-testing.md) and the [recorded transaction](../methods/web-analytics.md). Each answers a different question.
 
 The [mobile catalog exercise](../works/books/just-enough-research.md#05-design-application) changes the weight of the current price. That comparison makes sense if people overlook the amount. When shoppers see both prices and misread the offer, changing the wording may be more useful. For people who hear the content read aloud, check which label accompanies each amount and in what order.
 

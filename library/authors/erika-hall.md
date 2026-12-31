@@ -35,7 +35,7 @@ One way to read her argument is to ask who can contradict the team. A staff memb
 ### 04. Contributions and methods
 
 1. **Frame the problem.** Hall translates a gap in knowledge into a concrete outcome a team can describe, identify, or evaluate (pp. 37–40).
-2. **Make the reasoning visible.** She shows how to group observations and compare a service with people’s [mental models](../concepts/mental-models.md). She credits Indi Young’s work on diagramming those models (pp. 115–118, 127–129, 151).
+2. **Make the reasoning visible.** Hall’s [four Ds of design ethnography](../frameworks/four-ds-of-design-ethnography.md) connect fieldwork to analysis and storytelling (pp. 83–84). She shows how to [group observations](../methods/affinity-diagramming.md) and compare a service with people’s [mental models](../concepts/mental-models.md). She credits Indi Young’s work on diagramming those models (pp. 115–118, 127–129, 151).
 3. **Apply the idea.** Before redesigning a ticket confirmation, trace what the buyer needs to do next. If the buyer distributes tickets to friends, test whether recipients can retrieve their own copies. This proposed exercise extends the task diagram on p. 132.
 
 ### 05. Influence and criticism

@@ -4,7 +4,7 @@ type: work
 format: book
 title: Just Enough Research
 authors: [erika-hall]
-concepts: [research-questions, mental-models]
+concepts: [research-questions, mental-models, research-bias]
 disciplines: [user-research]
 sources: [just-enough-research-2013]
 source_access: full
@@ -24,6 +24,8 @@ A museum has money to improve its website. Should it build a ticketing app, publ
 Hall writes for people who make design decisions under pressure, often without a dedicated researcher. She draws on client work at Mule Design Studio and selects techniques she has found useful in practice (pp. 3–4, 8–9).
 
 These notes cover all nine chapters and the conclusion of the [2013 A Book Apart edition](../../sources/just-enough-research-2013.md). Page references follow the printed pagination. References to other authors reflect Hall’s account of their work.
+
+To plan a study, [choose a method by question](#choose-a-method-by-question). To organize the results, [trace a finding back to its evidence](#trace-a-finding-back-to-its-evidence).
 
 ### 02. Essence
 
@@ -52,6 +54,8 @@ Hall opens with the Segway. A vehicle might be impressive in a demonstration and
 
 Hall uses this story to make a case for studying everyday arrangements. Her explanation of the Segway’s reception is an argument about fit. The opening gives readers no comparison that would isolate the relative effects of price, social perception, and practical constraints. Its value for a designer lies in the questions it suggests asking before committing to a product.
 
+Hall describes research as systematic inquiry. She draws on Jane Fulton Suri’s account of how observations, prototypes and experiments can inform design intuition (pp. 5–6). A statement of preference alone gives little reason to expect a purchase. A formal lab may impress a sponsor while obscuring ordinary conditions of use. The test of the study is what the team can learn from it and how that bears on the decision (pp. 7–9).
+
 An insurance client gave Mule a more immediate version of the problem. The client wanted ideas for future services and denied the team access to its agents and salespeople out of concern that current practices would constrain imagination. Published material helped Mule learn about insurance. It left gaps in what the team could say about that particular company (p. 4). Hall later offers a way to judge borrowed evidence. Compare the original question, sample, sponsor, and date with the conditions of the present decision (p. 50).
 
 #### Choose the question before the method
@@ -75,11 +79,15 @@ Hall’s process moves from a defined gap in knowledge through method selection,
 
 The plan names a lead and assigns responsibilities. A moderator can attend to a participant while another person takes notes. People who will later write copy or build the interface can bring different questions to the same material. Hall sees participation as a way to help the team remember and use what it learns. She still gives one person responsibility for the quality of the work (pp. 10–11, 16–17, 40–41).
 
+When someone objects to the cost or delay, identify what the team risks building twice and agree on one decision the research can still change. Hall advises freelancers to budget for inquiry, agencies to use scoping conversations, established teams to learn from support requests and startups to make founders’ assumptions explicit. For short development cycles she draws on Jeff Patton’s approach to ongoing recruitment and analysis (pp. 18–27).
+
 A small study puts particular pressure on recruitment. For a cycling app, enthusiasm for bicycles says little about recent riding experience. For a phone study, unfamiliarity with the device can obscure difficulties specific to the app. Hall recommends screening for relevant behavior, equipment, and domain knowledge. Her museum screener places museum visits alongside other outings so prospective participants have less reason to guess which answer will qualify them (pp. 41–44).
 
 The same care applies to the conditions of participation. A museum invitation can make a guest reluctant to criticize the host. A manager watching an employee can affect what the employee feels free to say. Hall suggests describing the general purpose without steering the answer, disclosing observers and recording arrangements, and giving staff privacy. A detail that would affect willingness to participate belongs in the consent conversation (pp. 28–31, 65–67).
 
 Hall also identifies situations where a team should consider bringing in a trained researcher. Sensitive topics, specialized audiences, and difficult organizational politics can demand skills the team lacks. The time available for careful analysis matters as much as the time available for interviews (pp. 32–34).
+
+Two checks precede the first session. Ask whether the project itself could harm people even if the study runs well. Then consider how [research bias](../../concepts/research-bias.md) might enter through the study design, sample, interviewer, sponsor, social pressure or presence of an observer (pp. 28–31).
 
 #### Check whether the organization can deliver
 
@@ -91,9 +99,13 @@ The results have two uses. First, write a short account of the goals, scope, con
 
 In chapter 5, Hall turns from internal work to the lives of the people the service is meant to reach. She looks at physical surroundings, prior expectations, habits, and relationships. A parent who discovers an event may need to coordinate with another adult before committing. Studying the person who buys the ticket in isolation could hide the work that precedes the sale (pp. 76–79).
 
+An assumption about someone’s device, family or abilities can become an exclusion built into the interface (p. 79). For example, a ticket that can only be retrieved through the purchaser’s phone creates a problem for someone arriving separately. This is an application of Hall’s argument to the handoff in figure 8.5 (p. 132).
+
 A useful interview separates the team’s question from what it asks aloud. The team may want to know how families choose activities. A participant can more readily describe what happened last Saturday, who suggested an outing, and when plans changed. Hall recommends a flexible guide, room for silence, and follow-up questions that recover specifics. The interviewer can then check whether the account supports the explanation the team had in mind (pp. 47, 80–89).
 
 A visit adds another kind of evidence. Hall describes seeing how players arranged their games at home and hearing the words they used for the gaming experience. A routine arrangement may seem too ordinary to mention in an interview. At the end of a visit she recommends checking the account with the participant. A disagreement gives the team a reason to look again at what it inferred (pp. 90–91).
+
+The [four Ds of design ethnography](../../frameworks/four-ds-of-design-ethnography.md) connect close attention to everyday activity with systematic analysis and stories a team can use (pp. 82–84). Hall objects to using focus groups to infer private routines. The presence of peers can change what people are willing to describe. An idea raised there still needs checking in the situation that matters (pp. 91–93).
 
 #### Compare the alternatives people actually have
 
@@ -128,7 +140,7 @@ The museum could count memberships, newsletter sign-ups, and ticket purchases. E
 
 Hall describes split testing as a way to compare variations against a chosen outcome. She asks readers to consider the amount and mix of traffic, the size of a change worth detecting, and unusual events that might shape the result. A newspaper mention, for example, could bring a different audience during the test (pp. 138–140).
 
-The chapter ends with a limit on incremental improvement. Repeated refinements may exhaust what the current design can achieve while leaving a different approach unexplored (fig. 9.1, p. 142). That brings the book back to the opening question. A team that learns to sell more tickets through a particular flow still has to ask whose problem the flow solves and what else the museum could offer (pp. 141–143).
+The chapter ends with a choice between [optimization and exploration](../../tensions/optimization-or-exploration.md). Repeated refinements may exhaust what the current design can achieve while leaving a different approach unexplored (fig. 9.1, p. 142). That brings the book back to the opening question. A team that learns to sell more tickets through a particular flow still has to ask whose problem the flow solves and what else the museum could offer (pp. 141–143).
 
 #### Weigh the evidence
 
@@ -142,6 +154,51 @@ The chapter ends with a limit on incremental improvement. Repeated refinements m
 ### 04. Deep dive
 
 *As needed*
+
+#### Choose a method by question
+
+This guide expands Hall’s method selection diagram (fig. 3.1, p. 39) with procedures from later chapters. Start with the decision. The linked entries explain preparation, steps, records, interpretation and limits. A row can offer several routes.
+
+| What do we need to learn? | How to proceed | What to bring back | Printed pages |
+| --- | --- | --- | --- |
+| Which assumption is expensive to get wrong? | [Plan the study](../../methods/research-planning.md) and [review existing evidence](../../methods/literature-review.md). | A question, evidence gaps and a decision deadline. | 12–18, 34–41, 50 |
+| Whose experience matters? | [Recruit and screen participants](../../methods/participant-recruitment.md). | Selection criteria, coverage and missing perspectives. | 41–45 |
+| Which problems already reach the organization? | [Analyze support requests](../../methods/support-request-analysis.md) and [interview stakeholders](../../methods/stakeholder-interviews.md). | Customer goals, affected roles and disagreements. | 24–25, 56–70 |
+| Can the organization deliver the change? | [Reconcile requirements](../../methods/requirements-synthesis.md) and [map the workflow](../../methods/workflow-mapping.md). | Scope, success criteria, handoffs and risks. | 69–75 |
+| What happens in daily life? | [Interview people](../../methods/user-interviews.md) or [observe the activity in context](../../methods/contextual-inquiry.md). | Accounts, actions, workarounds and language. | 47, 76–93 |
+| What would people give up to switch? | [Audit alternatives](../../methods/competitive-audit.md), [assess the brand](../../methods/brand-audit.md) and [compare strategic options with SWOT](../../methods/swot-analysis.md). | Competing promises, constraints and opportunities to test. | 94–101 |
+| Where might a design fail? | [Inspect it against heuristics](../../methods/heuristic-evaluation.md) or [observe task attempts](../../methods/usability-testing.md). | Predicted issues or observed barriers, clearly distinguished. | 47–49, 102–114 |
+| Which findings should affect a decision? | [Group observations](../../methods/affinity-diagramming.md) and [synthesize and report](../../methods/research-synthesis.md). | Traceable themes, alternative explanations and recommendations. | 45–46, 51–55, 115–119 |
+| Whose situation should a proposal address? | [Build personas](../../methods/persona-creation.md) and [write scenarios](../../methods/scenario-writing.md). | Distinct goals, situations and testable tasks. | 119–126 |
+| Where does the service miss a need? | [Diagram mental models and gaps](../../methods/mental-model-diagramming.md) or [analyze a task](../../methods/task-analysis.md). | A conceptual map or a path with dependencies and interruptions. | 126–132 |
+| Which behavior changed? | [Inspect web analytics](../../methods/web-analytics.md) or [compare variants in an A/B test](../../methods/ab-testing.md). | A baseline, comparison, uncertainty and next decision. | 133–142 |
+
+#### Trace a finding back to its evidence
+
+Hall describes organizing files, analyzing observations and sharing a concise account of the work (pp. 45–46, 51–55, 115–118). The following record structure is an editorial adaptation for a study. Keep participant records in an authorized private location. The Library contains reusable guidance and published or hypothetical examples.
+
+| Record | What to capture | How it connects |
+| --- | --- | --- |
+| Study | Decision, assumption, question, audience, approach, responsibilities, time and resources. | A study can have several sessions or documentary sources. |
+| Session | Study reference, participant code, date, setting, observer roles, permissions, task and artifact version. | A session can yield several observations. Keep a locator for each one. |
+| Observation | Action or exact words, evidence type, source location and relevant circumstances. | Keep the original detail available even when it fits several themes. |
+| Theme | Related observations, recurring pattern, exceptions and differences between groups. | Check how many distinct people contributed before interpreting repetition. |
+| Insight | Interpretation, supporting and conflicting evidence, competing explanation and limits. | One pattern can support several explanations. |
+| Recommendation | Proposed change, expected effect, priority, unresolved risk and next check. | Link back to the insight and record the result of any later check separately. |
+
+When reading observations, look for **goals, priorities, tasks, triggers, barriers, habits, relationships, tools and surroundings** (pp. 53–54). Only fill in what the evidence supports. A prior study may answer a new question when conditions still apply (p. 51). Recheck permission before reusing the material.
+
+For example, Hall’s diagram groups an interrupted conversation and a report of forgotten plans under competing demands (fig. 8.1, p. 117). A reminder is one proposed response (p. 118). The diagram also shows family members coordinating by phone. Asking when they last agreed on a date would help distinguish forgetting from a plan that was never settled.
+
+#### Questions the examples leave open
+
+These interpretations extend Hall’s examples. Each includes a proposed check and a reason to reconsider.
+
+- [Interviews can change the work they describe](../../insights/interviews-can-change-work.md). Was the approval route already in place when the study began?
+- [A missed plan may be a coordination problem](../../insights/coordination-before-reminders.md). What had the family actually agreed to?
+- [A transaction can end before the task does](../../insights/task-boundaries.md). Could every ticket holder get in?
+- [A rare failure can expose a missing test condition](../../insights/rare-barriers.md). Who attempted the affected route?
+- [The same metric can reward opposite experiences](../../insights/metric-interpretation.md). Was the visitor exploring or lost?
 
 #### Can a small study make a team too confident?
 

@@ -30,7 +30,7 @@ Work backward from the decision. Identify the assumption that makes the proposed
 | Interview prompt | “Tell me about the last outing you considered but skipped.” |
 | Evidence that could change the decision | The family remembered the date but could not agree on a time. |
 
-The example adapts the museum scenario in [Hall’s 2013 book](../sources/just-enough-research-2013.md), pp. 116–118. The alternative explanation is hypothetical.
+The example adapts the museum scenario in [Hall’s 2013 book](../sources/just-enough-research-2013.md), pp. 116–118. The [coordination explanation](../insights/coordination-before-reminders.md) is hypothetical.
 
 ### 03. Perspectives and evidence
 

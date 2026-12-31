@@ -22,7 +22,7 @@ Imagine a visitor who saves a museum event to a calendar and arrives expecting a
 
 People bring experience from similar situations to a new task. A familiar label can prompt a useful prediction or carry an assumption into a setting where it fails. A [research question](research-questions.md) about that prediction can reveal more than a count of successful clicks.
 
-A team can map the activities, expectations, and concerns it hears across interviews. That diagram is a shared interpretation. Keep the observations behind it available so the team can revise the model when someone takes a different route.
+A team can [diagram the activities, expectations and concerns](../methods/mental-model-diagramming.md) it hears across interviews. That diagram is a shared interpretation. Keep the observations behind it available so the team can revise the model when someone takes a different route.
 
 ### 03. Perspectives and evidence
 
