@@ -1,0 +1,7 @@
+# Design Skills
+
+Choose by task. Each entry points to an internal workflow with its own instructions, supporting material and stopping conditions. The designer invokes `uxcortex` for all of them.
+
+| When the designer needs to… | Open | Expected result |
+| --- | --- | --- |
+| Start from an idea, onboard an existing product, identify or link a repository, resume work, prepare a brief, import evidence or save a milestone | [Project Context](project-context/workflow.md) | A brief for the current task, an open question or next action, and any authorized local updates. |

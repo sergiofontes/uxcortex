@@ -3,15 +3,22 @@
 
 import argparse
 import json
-import os
-import re
 import sys
 import tempfile
 from datetime import date
 from difflib import unified_diff
+from io import StringIO
 from pathlib import Path
 
-PROJECTS = Path(__file__).resolve().parents[3] / "projects"
+if __name__ == "__main__":
+    # An installed skill can be shared or read-only.
+    sys.dont_write_bytecode = True
+
+from project_store import (
+    SKILL, header, home_path, line, load_index, locked, project_path, read_file, read_header,
+    rebuild_index, regular_file, repository_link, require, resolve, save_index, slug, write_file,
+)
+
 TOPICS = ("business", "audience", "design", "engineering", "research")
 TOPIC_KINDS = {
     "fact": "Verified fact",
@@ -40,24 +47,6 @@ OPTIONAL = {
     "decision": ("replaces",),
     "change": (),
 }
-
-
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
-
-
-def slug(value):
-    require(isinstance(value, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value),
-            "Use lowercase letters, digits and single hyphens for IDs.")
-    return value
-
-
-def line(value):
-    require(isinstance(value, str) and value.strip() and value.splitlines() == [value]
-            and "\x00" not in value and "<!--" not in value,
-            "Expected one nonempty line of text without HTML comments.")
-    return value.strip()
 
 
 def validate(record):
@@ -124,47 +113,72 @@ def update_topic(text, data):
     return text.replace(old, new, 1)
 
 
-def read_file(path):
-    require(not path.is_symlink(), f"Refusing a symlink at {path.name}.")
-    if not path.exists():
-        return ""
-    require(path.is_file() and path.stat().st_nlink == 1, f"Expected a regular file at {path.name}.")
-    return path.read_text(encoding="utf-8")
-
-
-def write_file(path, text):
-    tmp = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False)
-    try:
-        with tmp:
-            tmp.write(text)
-        os.replace(tmp.name, path)
-    finally:
-        Path(tmp.name).unlink(missing_ok=True)
-
-
 class Project:
     """Prepare the entire batch in memory before changing any project files."""
 
     def __init__(self, project_id):
-        self.root = PROJECTS / slug(project_id)
+        self.home = home_path()
+        self.root = project_path(self.home, project_id)
         self.original = {}
         self.pending = {}
-        for directory in (PROJECTS, self.root, *(self.root / d for d in FOLDERS)):
-            require(not directory.is_symlink(), f"Refusing a symlink at {directory.name}.")
+        for folder in FOLDERS:
+            require(not (self.root / folder).is_symlink(), f"Refusing a symlink at {folder}.")
 
     def read(self, name):
         if name not in self.original:
             self.original[name] = read_file(self.root / name)
         return self.pending.get(name, self.original[name])
 
-    def initialize(self, name, goal):
-        require(not self.root.exists(), "Project already exists. Use brief to resume it.")
-        self.root.mkdir(mode=0o700, parents=True)
-        for folder in FOLDERS:
-            (self.root / folder).mkdir()
-        text = (f"# {name}\n\n{goal}\n\n[Design Manifesto](../../MANIFESTO.md)\n\n"
-                f"## Project notes\n\n{INDEX_START}\n{INDEX_END}\n")
-        write_file(self.root / "PROJECT.md", self.index(text))
+    def initialize(self, name, goal, aliases):
+        identity = {"id": self.root.name, "name": name, "aliases": [line(a) for a in aliases],
+                    "repositories": []}
+        self.home.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with locked(self.home):
+            index = load_index(self.home)
+            require(not self.root.exists() and self.root.name not in index,
+                    "Project already exists. Use brief to resume it.")
+            config = self.home / "config.json"
+            if not regular_file(config):
+                write_file(config, "{}\n")
+            self.root.parent.mkdir(mode=0o700, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=self.root.parent, prefix=".new-") as staging:
+                draft = Path(staging) / self.root.name
+                draft.mkdir(mode=0o700)
+                for folder in FOLDERS:
+                    (draft / folder).mkdir(mode=0o700)
+                text = header(identity) + f"\n{goal}\n\n## Project notes\n\n{INDEX_START}\n\n{INDEX_END}\n"
+                write_file(draft / "PROJECT.md", text)
+                save_index(self.home, {**index, self.root.name: identity})
+                try:
+                    draft.rename(self.root)
+                except OSError:
+                    save_index(self.home, index)
+                    raise
+
+    def link(self, link):
+        with locked(self.home), locked(self.root):
+            index = load_index(self.home)
+            path = self.root / "PROJECT.md"
+            original = read_file(path)
+            stream = StringIO(original)
+            identity = read_header(stream, self.root.name)
+            require(index.get(self.root.name) == identity, "Project identity changed. Run reindex.")
+            links = identity["repositories"]
+            if link in links:
+                return
+            require(not any((r["path"], r.get("scope")) == (link["path"], link.get("scope"))
+                            for r in links), "Repository link changed. Check PROJECT.md and reindex.")
+            links.append(link)
+            index[self.root.name] = identity
+            updated = header(identity) + stream.read()
+            require(read_file(path) == original, "Concurrent edit in PROJECT.md. Retry.")
+            write_file(path, updated)
+            try:
+                save_index(self.home, index)
+            except (OSError, UnicodeError):
+                if read_file(path) == updated:
+                    write_file(path, original)
+                raise
 
     def record(self, data):
         kind, key = data["kind"], data["id"]
@@ -232,7 +246,10 @@ class Project:
 
     def brief(self, project, task, topics):
         # Read the saved index without loading unrelated topics or archived work.
-        parts = [project]
+        stream = StringIO(project)
+        identity = read_header(stream, self.root.name)
+        manifesto = (SKILL / "MANIFESTO.md").as_uri()
+        parts = [f"# {identity['name']}\n" + stream.read(), f"[Design Manifesto]({manifesto})"]
         if task:
             text = self.read(f"tasks/{slug(task)}.md")
             require(text, "Unknown task.")
@@ -245,6 +262,7 @@ class Project:
         return "\n\n".join(parts)
 
     def update(self, project, records, apply):
+        read_header(StringIO(project), self.root.name)
         require(isinstance(records, list) and records, "Supply a nonempty JSON array on stdin.")
         seen = {}
         for record in records:
@@ -267,15 +285,11 @@ class Project:
                                     fromfile=name, tofile=name, lineterm="", n=0)
                 print("\n".join(diff))
             return
-        lock = self.root / ".updating"
-        lock.mkdir()
-        try:
+        with locked(self.root):
             # Two previews can be based on different versions of the same files.
             for name, original in self.original.items():
                 require(read_file(self.root / name) == original, f"Concurrent edit in {name}. Retry.")
             self.commit(changed)
-        finally:
-            lock.rmdir()
         print("Updated " + ", ".join(changed))
 
     def commit(self, changed):
@@ -305,6 +319,16 @@ def main():
     init.add_argument("id")
     init.add_argument("--name")
     init.add_argument("--goal", required=True)
+    init.add_argument("--alias", action="append", default=[])
+    find = commands.add_parser("resolve", help="Match a name or working directory without reading briefs.")
+    find.add_argument("project", nargs="?")
+    find.add_argument("--path", default=".")
+    link = commands.add_parser("link", help="Associate a project with a local directory or Git repository.")
+    link.add_argument("id")
+    link.add_argument("path", nargs="?", default=".")
+    link.add_argument("--role", required=True)
+    link.add_argument("--scope")
+    commands.add_parser("reindex", help="Rebuild the private index from project identities.")
     brief = commands.add_parser("brief", help="Read a project and optionally expand a task or topic.")
     brief.add_argument("id")
     brief.add_argument("--task")
@@ -314,10 +338,22 @@ def main():
     update.add_argument("--apply", action="store_true", help="Write the authorized records.")
     args = parser.parse_args()
     try:
+        if args.command == "resolve":
+            print(json.dumps(resolve(home_path(), args.project, args.path), ensure_ascii=False))
+            return
+        if args.command == "reindex":
+            rebuild_index(home_path())
+            print("Rebuilt the private project index.")
+            return
         project = Project(args.id)
         if args.command == "init":
-            project.initialize(line(args.name or args.id), line(args.goal))
-            print(f"Created projects/{args.id}/PROJECT.md")
+            project.initialize(line(args.name or args.id), line(args.goal), args.alias)
+            print(f"Created {project.root / 'PROJECT.md'}")
+            return
+        if args.command == "link":
+            require(project.root.is_dir(), "Unknown project. Start with init.")
+            project.link(repository_link(args.path, args.role, args.scope))
+            print(f"Linked repository to {args.id}.")
             return
         text = project.read("PROJECT.md")
         require(text, "Unknown project. Start with init.")

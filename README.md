@@ -2,27 +2,27 @@
 
 A design library and AI partner that helps you sharpen your judgment and get more done. Grounded in design theory and practice, it challenges assumptions, explores alternatives, and works alongside you from discovery to implementation.
 
-## Manifesto
+## Design Manifesto
 
-The [Manifesto](MANIFESTO.md) reflects convictions about what good design should do for people. Its eleven principles guide what we design, how we work, and what we prioritize when goals conflict. [Read it](MANIFESTO.md)
+The [Design Manifesto](MANIFESTO.md) reflects convictions about what good design should do for people. Its eleven principles guide what we design, how we work, and what we prioritize when goals conflict. [Read it](MANIFESTO.md)
 
 ## Structure
 
-The **Design Library** connects design concepts, methods, and patterns to their sources. Designers can consult it directly and reuse that knowledge across projects. The **Design Manifesto** guides design decisions and shapes the **Editorial Policy** for writing and reviewing Library entries.
+The **Design Library** connects design concepts, methods, and patterns to their sources. Designers can consult it directly and reuse that knowledge across projects. The **Design Manifesto** guides design decisions and shapes the **Editorial Policy** for writing and reviewing Design Library entries.
 
-In the [planned architecture](ARCHITECTURE.md), the **AI Agent** combines knowledge from the Library with **Project Context**, a local record of one project’s goals, constraints, and decisions. The agent identifies the current design phase and selects **Design Skills** based on the task and the authority the designer has delegated.
+Designers install [uxcortex](SKILL.md) as a single Agent Skill. The **AI Agent** uses a [catalog of Design Skills](references/catalog.md) to find instructions for the task. The first workflow, `project-context`, helps the designer start or resume work. It saves **Project Context** in `~/.uxcortex/` so agents with access to the same directory can retrieve the brief, constraints and decisions from any linked repository.
 
 | Part | How it works with the others |
 | --- | --- |
 | **Designer** | Sets the goal and specifies what the agent may decide and what it may do. |
 | [Design Manifesto](MANIFESTO.md) | Gives designers and agents shared principles for weighing trade-offs. |
-| [Editorial Policy](editorial/guidelines.md) | Defines how contributors credit sources, connect related ideas, and verify Library entries. |
+| [Editorial Policy](editorial/guidelines.md) | Defines how contributors credit sources, connect related ideas, and verify Design Library entries. |
 | [Design Library](library/disciplines/user-research.md) | Helps designers and agents weigh [competing priorities](library/tensions/speed-or-deliberation.md) and find [patterns](library/patterns/review-before-commitment.md) and [methods](library/methods/usability-testing.md) that fit the task. |
 | **Product repository** | Holds the code, components, tests, and original evidence that Project Context references. |
 | [Project Context](ARCHITECTURE.md#03-local-project-memory) | Links the brief and past decisions to supporting evidence and records when to reconsider them. |
-| [Design Skills](ARCHITECTURE.md#recognizing-the-design-phase) | Define task instructions and stopping points. The planned `design-reasoning` skill helps the agent decide when to ask, recommend, or act. |
-| [AI Agent](ARCHITECTURE.md#02-task-and-autonomy) | Uses skills to challenge assumptions, compare options, or implement a solution, then checks the result against the brief. |
-| [Review](ARCHITECTURE.md#04-evidence-and-review) | The designer, the agent, or both assess the deliverable. Decisions stay local. Sharing a lesson with the Library requires the designer’s permission. |
+| [Design Skills](references/catalog.md) | Give the agent instructions and stopping points for specific tasks. Each workflow can be developed and reviewed independently. |
+| [AI Agent](ARCHITECTURE.md#02-task-and-autonomy) | Combines the selected workflow with the Design Library and Project Context within the scope the designer sets. |
+| [Review](ARCHITECTURE.md#04-evidence-and-review) | The designer, the agent, or both assess the deliverable. Decisions stay local. Sharing a lesson with the Design Library requires the designer’s permission. |
 
 ```mermaid
 ---
@@ -37,7 +37,7 @@ config:
 ---
 flowchart TD
     accTitle: How designers and AI agents use uxcortex
-    accDescr: The designer consults the Library and sets the agent's scope. The agent combines design principles, Library references, skills, and project context to produce work for review.
+    accDescr: The designer consults the Design Library and sets the agent's scope. The agent uses the Design Manifesto, Design Library, Design Skills and Project Context to produce work for review.
     subgraph topLevel[" "]
         designer["Designer"]
         manifesto["Design Manifesto"]
@@ -47,7 +47,7 @@ flowchart TD
 
     designer --->|Consults| library["Design Library"]
     designer -->|Scope and autonomy| agent["AI Agent"]
-    manifesto -.->|Guides| editorial["Editorial policy"]
+    manifesto -.->|Guides| editorial["Editorial Policy"]
     editorial -->|Organizes| library
     manifesto -.->|Principles| agent
     library -->|References| agent
@@ -64,4 +64,15 @@ flowchart TD
     class designer,review human
     style agent fill:#9B111E,stroke:#9B111E,stroke-width:2px,color:#FFFFFF
     style manifesto stroke-width:2px
+```
+
+## Installation
+
+Place the `uxcortex/` folder in a personal skills directory supported by your agent, with [SKILL.md](SKILL.md) at its root. Compatible agents can share one installation or use separate copies. The [Project Context helper](ARCHITECTURE.md#using-project-context) uses Python 3.9 or later and initializes local storage when you create your first project.
+
+To package a committed version from the repository root, run
+
+```sh
+git archive --prefix=uxcortex/ --output=../uxcortex.zip HEAD \
+  SKILL.md MANIFESTO.md ARCHITECTURE.md README.md LICENSE agents assets editorial library references scripts
 ```

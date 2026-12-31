@@ -1,6 +1,6 @@
 <img src="../assets/logo_symbol.svg" alt="uxcortex" width="100">
 
-# Editorial Guidelines
+# Editorial Policy
 
 These five principles apply the [Design Manifesto](../MANIFESTO.md) to the way we write and revise the Design Library. Every entry should help readers understand an idea, trace it to its sources, and judge when it applies.
 
@@ -40,4 +40,4 @@ For example, should a form flag an error when someone leaves a field or wait unt
 
 [Design is never finished](../MANIFESTO.md#11-design-is-never-finished). When your judgment changes, add a dated note that preserves your earlier position. Link to the evidence that changed your mind and explain what would make you reconsider.
 
-Use [local project memory](../ARCHITECTURE.md#03-local-project-memory) for the brief, tasks, decisions, and changes that explain one project. Keep original artifacts and evidence with the product. A designer can select a lesson or delegate that choice to an agent. Before sharing it, confirm that sharing is authorized, remove private details, and explain the conditions under which the lesson might apply elsewhere.
+Use [Project Context](../ARCHITECTURE.md#03-local-project-memory) for the brief, tasks, decisions, and changes that explain one project. Keep original artifacts and evidence with the product. A designer can select a lesson or delegate that choice to an agent. Before sharing it, confirm that sharing is authorized, remove private details, and explain the conditions under which the lesson might apply elsewhere.

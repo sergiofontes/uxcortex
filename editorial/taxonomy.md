@@ -2,7 +2,7 @@
 
 # Editorial Taxonomy
 
-The [Editorial Guidelines](guidelines.md) explain how to write and revise the Design Library. This taxonomy helps you decide where an idea belongs, what to record, and how readers can reach it from different disciplines.
+The [Editorial Policy](guidelines.md) explains how to write and revise the Design Library. This taxonomy helps you decide where an idea belongs, what to record, and how readers can reach it from different disciplines.
 
 ### 01. Entry types
 
@@ -36,7 +36,7 @@ Classify the specific formulation you consulted. A [**theory**](templates/theory
 
 For example, the [mental models](../library/concepts/mental-models.md) entry defines an idea. The [usability testing](../library/methods/usability-testing.md) entry explains how to observe someone attempting a task. The notes on [*Just Enough Research*](../library/works/books/just-enough-research.md) explain how Erika Hall uses both in her argument.
 
-Keep a method’s published variants together and identify the sources for each. Record project-specific choices in [local project memory](../ARCHITECTURE.md#03-local-project-memory). Skills can consult the same Library entry as the designer. Instructions for an agent belong with the skill.
+Keep a method’s published variants together and identify the sources for each. Record project-specific choices in [Project Context](../ARCHITECTURE.md#03-local-project-memory). Skills can consult the same Library entry as the designer. Instructions for an agent belong with the skill.
 
 ### 03. Identity and relationships
 

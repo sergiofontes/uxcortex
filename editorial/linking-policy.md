@@ -2,7 +2,7 @@
 
 # Linking Policy
 
-Readers can reach the same idea through a discipline, an author, or a work. Follow the [Editorial Guidelines](guidelines.md#01-atomic-knowledge) by keeping one entry for each concept. Record each relationship once so readers can follow it in either direction.
+Readers can reach the same idea through a discipline, an author, or a work. Follow the [Editorial Policy](guidelines.md#01-atomic-knowledge) by keeping one entry for each concept. Record each relationship once so readers can follow it in either direction.
 
 ### 01. Stable identifiers
 

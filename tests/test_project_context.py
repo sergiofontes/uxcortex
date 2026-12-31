@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -11,18 +12,28 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = Path("skills/project-context/scripts/project.py")
+CLI = Path("scripts/project.py")
 
 
 class ProjectContextTest(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.checkout = Path(directory.name)
+        self.base = Path(directory.name).resolve()
+        self.checkout = self.base / "uxcortex"
+        self.user = self.base / "user"
+        self.home = self.base / "private memory"
+        self.cwd = self.base / "product"
+        self.cwd.mkdir()
+        self.user.mkdir()
+        environment = patch.dict(os.environ, {"HOME": str(self.user), "USERPROFILE": str(self.user),
+                                              "UXCORTEX_HOME": str(self.home)})
+        environment.start()
+        self.addCleanup(environment.stop)
         self.script = self.checkout / CLI
-        self.script.parent.mkdir(parents=True)
-        shutil.copyfile(ROOT / CLI, self.script)
-        self.project = self.checkout / "projects" / "sample"
+        shutil.copytree(ROOT / "scripts", self.script.parent)
+        shutil.copyfile(ROOT / "MANIFESTO.md", self.checkout / "MANIFESTO.md")
+        self.project = self.home / "projects" / "sample"
         self.cli("init", "sample", "--goal", "Choose a date.")
         self.fact = dict(kind="fact", topic="business", id="days", text="One day.",
                          source="Ticket guide", revision="v1")
@@ -33,7 +44,7 @@ class ProjectContextTest(unittest.TestCase):
                              why="Set expectations", evidence="Guide v1", revisit="Flexible dates")
 
     def cli(self, *args, data=None, error=False):
-        result = subprocess.run([sys.executable, str(self.script), *args], cwd=self.checkout.parent,
+        result = subprocess.run([sys.executable, "-B", str(self.script), *args], cwd=self.cwd,
                                 input=json.dumps(data) if data is not None else "",
                                 text=True, capture_output=True)
         if error:
@@ -49,8 +60,133 @@ class ProjectContextTest(unittest.TestCase):
     def snapshot(self):
         return {p.relative_to(self.project): p.read_bytes() for p in self.project.rglob("*") if p.is_file()}
 
+    def resolve(self, *args):
+        return json.loads(self.cli("resolve", *args))
+
+    def test_default_home_is_lazy_and_shared_across_installations(self):
+        del os.environ["UXCORTEX_HOME"]
+        home = self.user / ".uxcortex"
+        self.assertEqual(self.resolve("sample"), {"status": "unmatched", "matches": []})
+        self.cli("brief", "sample", error=True)
+        self.cli("update", "sample", data=[self.fact], error=True)
+        self.assertFalse(home.exists())
+        self.cli("init", "shared", "--goal", "Continue in a different agent.")
+        self.cli("update", "shared", "--apply", data=[self.task])
+        self.assertTrue((home / "projects/shared/PROJECT.md").is_file())
+        self.assertEqual(json.loads((home / "config.json").read_text()), {})
+        second = self.base / "another agent" / "uxcortex"
+        shutil.copytree(self.checkout, second)
+        self.script = second / CLI
+        self.cwd = self.user
+        brief = self.cli("brief", "shared", "--task", "pick")
+        self.assertIn(self.task["next"], brief)
+        self.assertIn((second / "MANIFESTO.md").as_uri(), brief)
+        self.assertNotIn(str(self.checkout), brief)
+        self.assertFalse((second / "projects").exists())
+        self.assertFalse((self.checkout / "projects").exists())
+
+    def test_index_has_only_identity_and_lookup_does_not_read_briefs(self):
+        config = self.home / "config.json"
+        config.write_text('{"language": "pt"}')
+        self.cli("init", "museum", "--name", "Museu de Arte", "--alias", "Exposições",
+                 "--alias", "Gallery", "--goal", "Confidential brief.")
+        self.save(self.task, self.fact)
+        self.assertEqual(config.read_text(), '{"language": "pt"}')
+        index = self.home / "index.json"
+        expected = json.loads(index.read_text())
+        self.assertEqual(expected["museum"], {"name": "Museu de Arte", "id": "museum",
+                                              "aliases": ["Exposições", "Gallery"], "repositories": []})
+        self.assertNotIn(self.fact["text"], index.read_text())
+        self.assertNotIn(self.task["next"], index.read_text())
+        index.unlink()
+        self.assertIn("reindex", self.cli("resolve", "sample", error=True))
+        self.cli("reindex")
+        self.assertEqual(json.loads(index.read_text()), expected)
+        (self.home / "projects/museum/PROJECT.md").rename(self.base / "stored.md")
+        for query in ("MUSEUM", "Museu de Arte", "exposições", "gallery"):
+            self.assertEqual(self.resolve(query),
+                             {"status": "match", "matches": [{"id": "museum", "name": "Museu de Arte"}]})
+        self.assertEqual(self.resolve(), {"status": "unmatched", "matches": []})
+        original = index.read_bytes()
+        self.cli("reindex", error=True)
+        self.assertEqual(original, index.read_bytes())
+
+    def test_conflicting_signals_and_ambiguous_names_require_a_choice(self):
+        for project in ("alpha", "beta"):
+            self.cli("init", project, "--alias", "Tickets", "--goal", "Private")
+        self.assertEqual(self.resolve("tickets")["status"], "ambiguous")
+        self.cli("link", "sample", "--role", "web")
+        self.assertEqual(self.resolve("unknown")["status"], "conflict")
+        conflict = self.resolve("alpha")
+        self.assertEqual(conflict["status"], "conflict")
+        self.assertEqual({p["id"] for p in conflict["matches"]}, {"alpha", "sample"})
+        self.cli("link", "beta", "--role", "web")
+        self.assertEqual(self.resolve()["status"], "ambiguous")
+        self.assertEqual(list(self.cwd.iterdir()), [])
+
+    def test_monorepo_and_multiple_repositories(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.cwd, check=True)
+        nested = self.cwd / "apps/store/src"
+        nested.mkdir(parents=True)
+        sibling = self.cwd / "apps/storefront"
+        sibling.mkdir()
+        self.cli("init", "store", "--goal", "Store only.")
+        self.cli("link", "sample", "--role", "platform")
+        self.cli("link", "store", str(nested), "--role", "web", "--scope", "apps/store")
+        self.cli("link", "store", "--role", "web", "--scope", "apps/store")
+        other = self.base / "mobile"
+        other.mkdir()
+        self.cli("link", "store", str(other), "--role", "iOS")
+        links = json.loads((self.home / "index.json").read_text())["store"]["repositories"]
+        self.assertEqual(len(links), 2)
+        for path, expected in ((nested, "store"), (sibling, "sample"), (other, "store")):
+            result = self.resolve("--path", str(path))
+            self.assertEqual(result, {"status": "match", "matches": [{"id": expected, "name": expected}]})
+        (self.cwd / "outside").symlink_to(other, target_is_directory=True)
+        for scope in ("../mobile", str(nested), "outside"):
+            self.cli("link", "sample", "--role", "web", "--scope", scope, error=True)
+
+    def test_remote_match_is_provisional_and_credential_free(self):
+        second = self.base / "copy"
+        second.mkdir()
+        for folder, remote in ((self.cwd, "https://secret:password@Example.org/org/site.git?token=secret#fragment"),
+                               (second, "git@example.org:org/site.git")):
+            subprocess.run(["git", "init", "-q"], cwd=folder, check=True)
+            subprocess.run(["git", "remote", "add", "origin", remote], cwd=folder, check=True)
+        self.cli("link", "sample", "--role", "app")
+        for path in (self.project / "PROJECT.md", self.home / "index.json"):
+            content = path.read_text()
+            self.assertIn('"remote": "example.org/org/site"', content)
+            for value in ("password", "secret", "token=", "fragment"):
+                self.assertNotIn(value, content)
+        self.assertEqual(self.resolve("--path", str(second))["status"], "candidate")
+        self.cli("link", "sample", str(second), "--role", "app")
+        self.assertEqual(self.resolve("--path", str(second))["status"], "match")
+        subprocess.run(["git", "remote", "set-url", "origin", "git@example.org:org/other.git"],
+                       cwd=second, check=True)
+        self.assertEqual(self.resolve("--path", str(second))["status"], "conflict")
+
+    def test_unsafe_home_and_redirected_index(self):
+        index = self.home / "index.json"
+        outside = self.base / "index"
+        index.rename(outside)
+        index.symlink_to(outside)
+        before = outside.read_bytes()
+        self.cli("reindex", error=True)
+        self.cli("init", "unsafe", "--goal", "No", error=True)
+        self.assertEqual(outside.read_bytes(), before)
+        redirected = self.base / "redirect"
+        redirected.symlink_to(self.home, target_is_directory=True)
+        for override in ("relative", str(self.checkout / "records"), str(redirected)):
+            os.environ["UXCORTEX_HOME"] = override
+            self.cli("init", "unsafe", "--goal", "No", error=True)
+        self.assertFalse((self.cwd / "relative").exists())
+        self.assertFalse((self.checkout / "records").exists())
+
     def test_conversation_and_local_only(self):
-        self.assertIn("../../MANIFESTO.md", self.cli("brief", "sample"))
+        self.assertIn((self.checkout / "MANIFESTO.md").as_uri(), self.cli("brief", "sample"))
+        self.assertFalse((self.checkout / "projects").exists())
+        self.assertEqual(list(self.cwd.iterdir()), [])
         for folder in ("context", "tasks", "decisions", "changes"):
             self.assertTrue((self.project / folder).is_dir())
         self.cli("init", "sample", "--goal", "Different", error=True)
@@ -185,7 +321,8 @@ class ProjectContextTest(unittest.TestCase):
         before = self.snapshot()
         spec = importlib.util.spec_from_file_location("local_project", self.script)
         helper = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(helper)
+        with patch.object(sys, "path", [str(self.script.parent), *sys.path]):
+            spec.loader.exec_module(helper)
         project = helper.Project("sample")
         replacement = dict(self.decision, title="Show a range", id="range", replaces="date")
         real_write = helper.write_file

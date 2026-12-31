@@ -20,7 +20,7 @@ when adding a later reflection.
 
 Uncomment optional fields as needed. List concept IDs in concepts, reading
 note IDs in works, and bibliographic record IDs in sources. Keep the
-project history in projects/<id>/. Share only a reflection cleared
+project history in ~/.uxcortex/projects/<id>/. Share only a reflection cleared
 for the Library. Replace the prompts and remove these comments before
 human review.
 -->

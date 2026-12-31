@@ -1,15 +1,31 @@
-# Local record guide
+# Project Context records
 
-Run [project.py](../scripts/project.py) with Python 3.9 or later. It uses the standard library and stores Markdown under `projects/<id>/` relative to its checkout. No product repository is required. The examples below are fictional.
+Run [project.py](../../scripts/project.py) with Python 3.9 or later. It uses the standard library. Replace `<skill-root>` with the absolute directory containing the installed `SKILL.md`. The examples use fictional projects.
 
 ## Start and read
 
 ```sh
-python3 skills/project-context/scripts/project.py init museum --name "Museum tickets" --goal "Help visitors choose an admission date."
-python3 skills/project-context/scripts/project.py brief museum
+python3 "<skill-root>/scripts/project.py" init museum --name "Museum tickets" --alias Tickets --goal "Help visitors choose an admission date."
+python3 "<skill-root>/scripts/project.py" brief museum
 ```
 
-Edit the goal and project notes in `PROJECT.md` above the generated index. The index links to topic files, active or waiting tasks, current decisions and unresolved changes. The script creates records only as needed. Keep IDs stable. Use lowercase letters, digits and hyphens.
+The first `init` creates `~/.uxcortex/config.json`, a private `index.json` and the project under `projects/<id>/` in that home. An absolute `UXCORTEX_HOME` overrides the default for all commands. Use the same home across agents. Keep it outside the installed skill and product repositories.
+
+Edit the goal and project notes in `PROJECT.md` above the generated index. The index links to topic files, active or waiting tasks, current decisions and unresolved changes. The helper creates records only as needed. Keep IDs stable. Use lowercase letters, digits and hyphens.
+
+## Identify and link a project
+
+```sh
+python3 "<skill-root>/scripts/project.py" resolve "Tickets"
+python3 "<skill-root>/scripts/project.py" link museum . --role storefront --scope apps/tickets
+python3 "<skill-root>/scripts/project.py" resolve --path apps/tickets
+```
+
+Run `resolve` from the product directory, with an optional ID, display name or alias. It returns matching IDs and names only. Follow the [selection rules](workflow.md#find-the-starting-point) before reading a brief. A Git remote alone suggests a candidate. Confirm with the designer before saving a link to another checkout.
+
+Use `link` only for an authorized association. It records the Git root and role, plus the normalized origin when available. Without Git it records the supplied directory. Omit `--scope` for the whole repository or supply a directory relative to its root. Repeat for other repositories. The helper leaves the product untouched.
+
+The heading and first JSON block in each `PROJECT.md` hold the display name, stable ID, aliases and repository links. To correct a name, add an alias or remove an obsolete link, edit those fields with permission, preserve the ID and run `python3 "<skill-root>/scripts/project.py" reindex`. This explicitly rebuilds the private lookup index from the project headers, excluding briefs and evidence. Use it to repair a missing index as well.
 
 ## Choose the relevant context
 
@@ -58,7 +74,7 @@ Use `waiting` when the next move belongs to someone else and `active` when work 
 Send a JSON array to `update` on standard input. Running it without `--apply` previews the Markdown diff. Add `--apply` to the same command for an authorized write. A validation error or conflict stops the entire batch before any record is written. Use a quoted heredoc to keep the shell from interpreting values.
 
 ```sh
-python3 skills/project-context/scripts/project.py update museum <<'JSON'
+python3 "<skill-root>/scripts/project.py" update museum <<'JSON'
 [
   {"kind":"fact","topic":"business","id":"validity","text":"A ticket covers one calendar day.","source":"Admission guide, section 2","revision":"v1"},
   {"kind":"task","id":"date-picker","title":"Compare date pickers","status":"waiting","scope":"Compare two options. The designer chooses.","progress":"Compared a calendar and a list.","artifact":"Prototype v2","checks":"Inspected keyboard order. No visitor sessions yet.","question":"Do visitors know the exact day?","next":"Ask the designer to choose a prototype to test."},
@@ -68,7 +84,7 @@ python3 skills/project-context/scripts/project.py update museum <<'JSON'
 JSON
 ```
 
-After applying that batch, resume with `python3 skills/project-context/scripts/project.py brief museum --task date-picker --topic business`. The brief shows the latest task entry. Its Markdown file preserves older updates. Read the decision and change files for the full reasoning.
+After applying that batch, resume with `python3 "<skill-root>/scripts/project.py" brief museum --task date-picker --topic business`. The brief shows the latest task entry. Its Markdown file preserves older updates. Read the decision and change files for the full reasoning.
 
 ## Update rules
 

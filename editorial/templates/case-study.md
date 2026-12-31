@@ -23,7 +23,7 @@ and methods the team actually used.
 
 For a published case, credit the authors and cite their account. For your
 own project, confirm permission to share the lessons. Keep the original
-artifacts with the product and the decision history in projects/<id>/.
+artifacts with the product and the decision history in ~/.uxcortex/projects/<id>/.
 Replace the prompts and remove these comments before human review.
 -->
 
