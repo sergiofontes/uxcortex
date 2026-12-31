@@ -8,6 +8,8 @@ human_reviewed: false
 # patterns: []
 # examples: []
 # sources: []
+# frameworks: []
+# methods: []
 ---
 
 # Case study title
@@ -16,12 +18,13 @@ human_reviewed: false
 Copy this template to library/case-studies/<id>.md. Replace case-study-title
 with a unique English ID in kebab-case. Match the title to the main heading.
 Uncomment optional fields as needed. Link to examples for individual
-details and use sources for bibliographic records.
+details and use sources for bibliographic records. List the frameworks
+and methods the team actually used.
 
 For a published case, credit the authors and cite their account. For your
-own project, share only the lessons the designer selected for the Library.
-Keep product data, internal artifacts, and decision records in the project’s
-repository. Replace the prompts and remove these comments before human review.
+own project, confirm permission to share the lessons. Keep the original
+artifacts with the product and the decision history in projects/<id>/.
+Replace the prompts and remove these comments before human review.
 -->
 
 Summarize the problem, the choice that shaped the outcome, and what the available evidence lets you conclude. Identify whose account you are drawing on and your role, if any.

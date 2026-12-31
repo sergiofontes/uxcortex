@@ -50,7 +50,7 @@ Choose a starting point and explain what each additional work brings to the disc
 ### 04. Contributions and methods
 
 1. **Identify the contribution.** What did the author introduce, adapt, or help popularize? Credit collaborators where the work was shared.
-2. **Explain the method.** Describe how the author approached the problem and link to the published framework or a documented example.
+2. **Explain the approach.** Link to the relevant theory, framework, or method. Distinguish the author’s contribution from the work they cite or teach.
 3. **Apply the idea.** Choose a design decision and show how the method could inform it. Explain any changes you would make for this context.
 
 ### 05. Influence and criticism

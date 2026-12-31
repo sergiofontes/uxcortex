@@ -10,6 +10,8 @@ Start every entry with `review_status: draft` and `human_reviewed: false`. This 
 
 Automated checks can flag missing fields, duplicate IDs, and broken links. AI can suggest corrections or point out a claim that needs evidence. Only a person who has checked the entry against its sources can mark it as reviewed.
 
+This policy covers Library entries. A designer can delegate [curation or review of a deliverable](../ARCHITECTURE.md#02-task-and-autonomy) to an agent. A project decision or a successful automated check leaves the Library review fields unchanged.
+
 ### 02. What to check
 
 Read the entry alongside the material it cites. Use the questions that apply to the [entry type](taxonomy.md#01-entry-types).
@@ -18,10 +20,11 @@ Read the entry alongside the material it cites. Use the questions that apply to 
 | --- | --- |
 | Purpose | Does the entry answer a clear question? Does it add something distinct to the Library? |
 | Attribution | Does the entry credit every author, identify what was consulted, and disclose any gaps in access? Can you find the passage behind each attribution? |
+| Theories, frameworks, and methods | Does the entry distinguish an explanation, an organizing model, and a procedure? Can readers tell which version the source describes and where an adaptation begins? |
 | Evidence | Do quotations and paraphrases preserve the original meaning? Can readers distinguish [claims, evidence, interpretation, and application](source-policy.md#04-claims-evidence-and-interpretation)? |
 | Context | Where does the idea apply? Does the entry explain relevant limitations and represent [competing perspectives](guidelines.md#04-critical-plurality) fairly? |
 | Relationships | Do the [required fields](taxonomy.md#03-identity-and-relationships) match the entry type? Does each ID resolve to the intended entry? Do the [links and section references](linking-policy.md#05-keeping-links-intact) work? |
-| Product insights | Has the designer selected the lesson for sharing and kept product data and decisions in the project’s repository? |
+| Project insights | Is sharing authorized? Can a reader understand the lesson and its limits without access to private artifacts, local records, or participant data? |
 
 ### 03. Review decisions
 

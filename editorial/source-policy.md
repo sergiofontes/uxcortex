@@ -12,6 +12,8 @@ In `citation`, credit all authors in the published order. Include the title, edi
 
 Keep reading notes in `library/works/`. In entries that [support these relationships](linking-policy.md#02-relationship-ownership), list bibliographic IDs in `sources` and reading note IDs in `works`. When citing several passages from the same edition, reuse the source ID and give the precise location beside each claim.
 
+Distinguish the origin of a theory, framework, or method from the account you read. For example, cite Erika Hall for the [usability testing procedure](../library/methods/usability-testing.md) she describes. A claim about who first developed the method would need its own evidence.
+
 ### 02. Scope of access
 
 Choose the `source_access` value that describes how much of the work you consulted and whether you encountered it directly.
@@ -48,6 +50,8 @@ The citation identifies the edition the publisher describes. Set `edition_consul
 ### 04. Claims, evidence, and interpretation
 
 Place a citation close to the claim it supports. Use quotation marks for exact wording and credit paraphrases as well. Explain what the evidence shows, where your interpretation begins, and why a proposed application might fit a particular context.
+
+Keep a project’s source references and revisions in [local project memory](../ARCHITECTURE.md#03-local-project-memory). When a lesson is cleared for sharing, cite the evidence readers can consult and label any illustrative details you invent. If the supporting evidence is private, disclose that limit and leave unverified claims open.
 
 In this fictional example, you read an entire review of a book on form design. The book itself was unavailable. Use `full` for the review’s own record and `secondary-source` for the book. Cite the reviewer when discussing the book.
 

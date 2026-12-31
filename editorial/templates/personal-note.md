@@ -19,9 +19,10 @@ Replace YYYY-MM-DD with the date of the reflection. Keep the original date
 when adding a later reflection.
 
 Uncomment optional fields as needed. List concept IDs in concepts, reading
-note IDs in works, and bibliographic record IDs in sources. Keep product
-data and decisions in the project’s repository. Replace the prompts and
-remove these comments before human review.
+note IDs in works, and bibliographic record IDs in sources. Keep the
+project history in projects/<id>/. Share only a reflection cleared
+for the Library. Replace the prompts and remove these comments before
+human review.
 -->
 
 Write in the first person. Describe the idea you’re reconsidering and the moment that prompted you to revisit it.

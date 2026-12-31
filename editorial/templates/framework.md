@@ -9,12 +9,14 @@ human_reviewed: false
 # works: []
 # concepts: []
 # disciplines: []
+# theories: []
+# methods: []
 ---
 
 # Framework name
 
 <!--
-Use this entry for a model or method as its authors published it.
+Use this entry for a model that organizes a problem or decision.
 Copy this template to library/frameworks/<id>.md. Replace framework-name
 with a unique English ID in kebab-case. Match the title to the main heading.
 
@@ -22,7 +24,9 @@ List author IDs in published order and bibliographic record IDs in sources.
 Uncomment optional fields as needed. Cite the version and relevant page,
 section, or timestamp for the formulation you describe.
 
-Keep your own adaptations in framework/methods/ and link back to this entry.
+Use theories for the explanations behind the framework and methods for
+procedures it calls for. Link to their entries instead of repeating them.
+Keep the choices made for a specific project in its local decision history.
 Replace the prompts and remove these comments before human review.
 -->
 
@@ -32,7 +36,7 @@ Introduce the framework, credit its authors, and identify the publication or ver
 
 > What question did the authors develop this framework to answer?
 
-Describe the original setting, intended audience, and kinds of decisions the framework supports. Which problems fall outside its scope?
+Describe the original setting, intended audience, and kinds of decisions the framework supports. Identify any theory the authors draw on. Which problems fall outside its scope?
 
 ### 02. Prerequisites and inputs
 
@@ -42,11 +46,11 @@ Identify the information, participants, and prior decisions the authors assume a
 
 Preserve the authors’ terminology. Describe how the parts relate and whether the authors specify an order, allow iteration, or offer several ways to begin.
 
-| Component or step | Purpose | How to use it |
+| Dimension or stage | Purpose | How to use it |
 | --- | --- | --- |
 | Give the published name. | What question does it address? | Describe the action or distinction the authors ask readers to make. |
 
-<!-- Add a row for each part. For a model with several dimensions, explain their relationships without inventing a sequence of steps. -->
+<!-- Add a row for each part. Distinguish methods the authors prescribe from those you suggest for a particular application. -->
 
 ### 04. Outputs and criteria
 

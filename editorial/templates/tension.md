@@ -8,6 +8,9 @@ human_reviewed: false
 # works: []
 # concepts: []
 # disciplines: []
+# theories: []
+# frameworks: []
+# methods: []
 ---
 
 # Tension title
@@ -17,9 +20,10 @@ Use this entry when a disagreement or trade-off deserves its own analysis.
 Copy this template to library/tensions/<id>.md. Replace tension-title
 with a unique English ID in kebab-case. Match the title to the main heading.
 
-List bibliographic record IDs in sources. Uncomment works, concepts, and
-disciplines as needed. When this entry links to a work or concept, let the
-Library derive the backlink. Cite each position where you describe it.
+List bibliographic record IDs in sources. Uncomment optional fields for
+the ideas and approaches in the comparison and the disciplines they concern.
+When this entry links to a work or concept, let the Library derive
+the backlink. Cite each position where you describe it.
 Replace the prompts and remove these comments before human review.
 -->
 

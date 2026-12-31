@@ -19,7 +19,8 @@ to the main heading.
 
 Uncomment concepts, patterns, and sources as needed and list their entry
 IDs. Credit the artifact’s creator and cite the version or location you
-examined. Use only material the designer has selected for the Library.
+examined. Use material cleared for sharing. Label any fictional example
+and keep private artifacts and local project links out of the entry.
 Replace the prompts and remove these comments before human review.
 -->
 

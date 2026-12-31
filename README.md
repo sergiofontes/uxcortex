@@ -1,6 +1,6 @@
 <img src="assets/logo.svg" alt="uxcortex" width="400">
 
-A design library and AI partner that helps you sharpen your judgment and get more done. Grounded in design theory and practice, it challenges assumptions, explores alternatives, and works alongside you from discovery to implementation.
+A design library for designers and AI agents. Start with a [research question](library/concepts/research-questions.md), trace an idea to its source, or try a [usability test](library/methods/usability-testing.md).
 
 ## Manifesto
 
@@ -8,7 +8,7 @@ The [Manifesto](MANIFESTO.md) reflects the author’s convictions about what goo
 
 ## Structure
 
-Both the Library’s editorial policy and the Framework’s design methods draw on the [Manifesto](MANIFESTO.md). The Skill applies those methods within the scope you set. Product data and decisions stay in your repository. You choose which insights to share with the library.
+The [Manifesto](MANIFESTO.md) guides the [editorial policy](editorial/guidelines.md) that organizes the Library. You can [explore it directly](library/disciplines/user-research.md). In the [planned architecture](ARCHITECTURE.md), an AI agent follows the same principles and combines specialized skills with Library references and local project context. You decide which choices to make yourself and when to delegate curation, implementation, or review.
 
 ```mermaid
 ---
@@ -29,16 +29,19 @@ flowchart TD
     style topLevel fill:none,stroke:none
 
     designer --->|Studies| library["Design Library"]
-    designer -->|Sets the task and scope| skill["Design Skill"]
+    designer -->|Sets scope and autonomy| agent["AI Agent"]
     manifesto -.->|Guides| editorial["Editorial policy"]
     editorial -->|Organizes| library
-    library -->|Informs| framework["Design Framework"]
-    manifesto -->|Guides| framework
-    framework -->|Methods and criteria| skill
-    product["Product repository"] -->|Evidence and constraints| skill
-    skill --> result["Deliverable"]
+    manifesto -.-> agent
+    library -->|Knowledge and methods| agent
+    product["Product repository"] -->|Code and evidence| context["Project Context"]
+    context <-->|Brief and decisions| agent
+    agent -->|Selects and combines| skills["Design Skills"]
+    skills --> result["Deliverable"]
     result --> review["Designer review"]
-    review -->|Selected insights| library
+    result --> aiReview["AI review"]
+    aiReview -.->|Findings| agent
+    review -.->|Approved lessons| library
 
     classDef human fill:#000000,stroke:#000000,stroke-width:2px,color:#FFFFFF
     class designer,review human

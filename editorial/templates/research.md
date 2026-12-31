@@ -8,6 +8,7 @@ human_reviewed: false
 # works: []
 # concepts: []
 # disciplines: []
+# methods: []
 ---
 
 # Research question
@@ -19,7 +20,9 @@ Copy this template to library/research/<id>.md. Replace research-question
 with a unique English ID in kebab-case. Match the title to the main heading.
 
 List the bibliographic IDs of the material you consulted in sources.
-Uncomment optional fields as needed. Use works for links to reading notes.
+Uncomment optional fields as needed. Use works for links to reading notes
+and methods for the procedures used in the studies. Keep individual
+project findings and private participant records out of this synthesis.
 Identify any findings you know only through a secondary source.
 Replace the prompts and remove these comments before human review.
 -->

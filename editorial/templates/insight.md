@@ -22,8 +22,8 @@ a unique English ID in kebab-case. Match the title to the main heading.
 Uncomment optional fields as needed and list the corresponding entry IDs.
 Use works for reading notes and sources for bibliographic records.
 
-For insights drawn from a project, share only the lesson the designer
-selected. Keep product data and decisions in the project’s repository.
+For a project insight, confirm permission to share the lesson. Keep
+private details, decision records, and links to local files out of the entry.
 Replace the prompts and remove these comments before human review.
 -->
 

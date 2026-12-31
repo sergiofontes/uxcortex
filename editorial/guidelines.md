@@ -10,6 +10,8 @@ Give each concept one entry organized around a central question. Before creating
 
 For example, the layout and visual design indexes should both point to the same entry on grids. If a related idea needs its own argument, give it a separate entry and link the two.
 
+Apply the same principle to [theories, frameworks, and methods](taxonomy.md#02-when-to-create-a-separate-entry). Describe a method once, in language a designer can use directly. Other entries and skills can link to it and explain why it fits a particular question.
+
 ### 02. Progressive reading
 
 Organize notes on a work in three layers. State the central claim and its limits early so readers can decide whether to go deeper. Treat the reading times as estimates.
@@ -36,4 +38,4 @@ For example, should a form flag an error when someone leaves a field or wait unt
 
 [Design is never finished](../MANIFESTO.md#11-design-is-never-finished). When your judgment changes, add a dated note that preserves your earlier position. Link to the evidence that changed your mind and explain what would make you reconsider.
 
-Keep product data and decisions in the project’s repository. As the designer, choose which insights to share with the Library and describe the conditions under which they might apply elsewhere.
+Use [local project memory](../ARCHITECTURE.md#03-local-project-memory) for the brief, tasks, decisions, and changes that explain one project. Keep original artifacts and evidence with the product. A designer can select a lesson or delegate that choice to an agent. Before sharing it, confirm that sharing is authorized, remove private details, and explain the conditions under which the lesson might apply elsewhere.

@@ -16,16 +16,23 @@ The entry that explains a relationship records it in its front matter. The [Edit
 
 | Field | Target type | Entry types that can declare the relationship |
 | --- | --- | --- |
-| `authors` | `author` | `work`, `framework` |
-| `disciplines` | `discipline` | `author`, `work`, `concept`, `research`, `framework`, `tension`, `pattern` |
-| `concepts` | `concept` | `work`, `insight`, `research`, `framework`, `tension`, `pattern`, `example`, `case-study`, `personal-note` |
+| `authors` | `author` | `work`, `theory`, `framework`, `method` |
+| `disciplines` | `discipline` | `author`, `work`, `concept`, `theory`, `framework`, `method`, `research`, `tension`, `pattern` |
+| `concepts` | `concept` | `work`, `theory`, `framework`, `method`, `insight`, `research`, `tension`, `pattern`, `example`, `case-study`, `personal-note` |
 | `sources` | `source` | All types except `source` |
-| `works` | `work` | `insight`, `research`, `framework`, `tension`, `personal-note` |
+| `works` | `work` | `theory`, `framework`, `method`, `insight`, `research`, `tension`, `personal-note` |
+| `theories` | `theory` | `framework`, `method`, `tension` |
+| `frameworks` | `framework` | `tension`, `case-study` |
+| `methods` | `method` | `framework`, `method`, `research`, `tension`, `case-study` |
 | `related_tensions` | `tension` | `work`, `concept`, `insight`, `pattern` |
 | `patterns` | `pattern` | `example`, `case-study` |
 | `examples` | `example` | `case-study` |
 
 Sometimes either entry can describe the relationship. If a tension compares two concepts, list them in the tension’s `concepts` field. A backlink lets readers find the comparison from either concept without copying the tension ID into both `related_tensions` lists.
+
+Use `theories` for explanations a framework or method draws on. A framework lists the methods it calls for. A compound method lists the methods or techniques it uses. Keep the order of operations in the text and avoid circular dependencies. A case study records what the team applied, a research synthesis identifies the methods used in its studies, and a tension lists the approaches it compares.
+
+For example, [usability testing](../library/methods/usability-testing.md) lists `just-enough-research` in `works` and `just-enough-research-2013` in `sources`. The book links to the method in its prose. Its author credit stays with the book.
 
 ### 03. Indexes and backlinks
 
@@ -48,6 +55,8 @@ concepts: [grids]
 Link the words that tell readers what they’ll find. Use paths relative to the file you’re editing. From `library/works/books/graphic-design-the-new-basics.md`, write `[layout grids](../../concepts/grids.md)` to take readers to the concept. A passing mention in the text does not add an entry to an index.
 
 Use `works` to connect an entry to the Library’s reading notes and `sources` to identify the bibliographic records for the material you consulted. In the text, cite the relevant page, section, or timestamp so readers can [check the original claim](guidelines.md#03-intellectual-traceability).
+
+Keep Library links usable across checkouts. Project records and skill instructions can point to Library entries. Leave local project IDs, file paths, and private evidence out of shared entries, indexes, and backlinks.
 
 ### 05. Keeping links intact
 

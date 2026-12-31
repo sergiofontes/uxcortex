@@ -62,7 +62,7 @@ Aim for 5–10 takeaways in your own words. Explain what each implies for design
 
 *10–15 minutes*
 
-Trace how the authors build their argument. Link to the relevant concepts and explain how they fit together. What methods or mental models guide the authors’ reasoning?
+Trace how the authors build their argument. Link to the relevant concepts, theories, frameworks, or methods in the text. How do these ideas fit together? Which ones did the authors introduce, adapt, or draw from other sources?
 
 | Claim | Evidence | Your interpretation |
 | --- | --- | --- |

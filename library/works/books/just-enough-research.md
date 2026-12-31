@@ -103,7 +103,7 @@ Hall combines that view with an assessment of internal capabilities and external
 
 #### Evaluate a solution while it can change
 
-Hall distinguishes an inspection by evaluators from a session with a prospective user. Reviewers applying usability principles can catch a dead end or an error message that offers no recovery. They can also flag a detail that causes little trouble in practice and miss a barrier that appears only during use. Hall credits Jakob Nielsen and Rolf Molich for the inspection method (pp. 102–104).
+Hall distinguishes an inspection by evaluators from [usability testing](../../methods/usability-testing.md) with a prospective user. Reviewers applying usability principles can catch a dead end or an error message that offers no recovery. They can also flag a detail that causes little trouble in practice and miss a barrier that appears only during use. Hall credits Jakob Nielsen and Rolf Molich for the inspection method (pp. 102–104).
 
 For a task session, give the visitor a reason to buy tickets for a particular date. The moderator leaves the route open. The observer records the steps, language, delays, errors, and eventual outcome. If the visitor blames themselves, Hall suggests asking what they expected the system to do. That answer can point to a mismatch between the interface and an existing expectation (pp. 107–111).
 

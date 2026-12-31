@@ -15,9 +15,11 @@ Choose the type that best describes what the reader will find. Organize files by
 | `source` | `sources/` | A bibliographic record identifying a publication, edition, or version. |
 | `work` | `works/` | Notes on a single work, organized by [reading depth](guidelines.md#02-progressive-reading). |
 | `concept` | `concepts/` | One idea explained through definitions, evidence, and perspectives from different works. |
+| `theory` | `theories/` | An explanation of how or why something happens, the evidence behind it, and its limits. |
+| `framework` | `frameworks/` | A published model that organizes the dimensions, relationships, or stages of a problem. |
+| `method` | `methods/` | A reusable procedure for answering a question or producing a result. Includes individual techniques and methods that combine them. |
 | `insight` | `insights/` | An original observation or interpretation and the reasoning behind it. |
 | `research` | `research/` | A synthesis of studies addressing the same question. |
-| `framework` | `frameworks/` | A model or method as its authors published it. |
 | `tension` | `tensions/` | A question that brings competing perspectives, evidence, and trade-offs together. |
 | `pattern` | `patterns/` | A recurring design problem, a response, and the conditions under which it helps or fails. |
 | `example` | `examples/` | One annotated detail that illustrates an idea in practice. |
@@ -30,7 +32,11 @@ Catalog a paper as a **source**. If you write about its argument and findings, c
 
 Add a new perspective to an existing **concept** when it answers the same question. Give an **insight** its own entry when it needs a separate argument or applies across several topics. Use a **tension** when the disagreement itself deserves closer study.
 
-Keep a published **framework** in `library/frameworks/`. Put your adaptation in `framework/methods/` and link back to the original. Product data and decisions stay in the project’s repository. The designer chooses which lessons to share.
+Classify the specific formulation you consulted. A [**theory**](templates/theory.md) explains a relationship and what might challenge it. A [**framework**](templates/framework.md) helps readers organize a decision. A [**method**](templates/method.md) tells them how to carry out an activity. Preserve the author’s terms in the text. If a framework calls for a method, link to its procedure. Keep techniques under `method`, even when they form part of a larger method.
+
+For example, the [mental models](../library/concepts/mental-models.md) entry defines an idea. The [usability testing](../library/methods/usability-testing.md) entry explains how to observe someone attempting a task. The notes on [*Just Enough Research*](../library/works/books/just-enough-research.md) explain how Erika Hall uses both in her argument.
+
+Keep a method’s published variants together and identify the sources for each. Record project-specific choices in [local project memory](../ARCHITECTURE.md#03-local-project-memory). Skills can consult the same Library entry as the designer. Instructions for an agent belong with the skill.
 
 ### 03. Identity and relationships
 
@@ -47,16 +53,20 @@ The table lists additional fields for each type. Store relationships as lists of
 | `source` | `citation`, `source_access` | `source_url`, `edition_consulted`, `locator` |
 | `work` | `format`, `authors`, `concepts`, `source_access`, `edition_consulted` | `disciplines`, `sources`, `source_url`, `related_tensions` |
 | `concept` | `disciplines` | `sources`, `related_tensions` |
+| `theory` | `authors`, `sources` | `works`, `concepts`, `disciplines` |
+| `framework` | `authors`, `sources` | `works`, `concepts`, `disciplines`, `theories`, `methods` |
+| `method` | `sources` | `authors`, `works`, `concepts`, `disciplines`, `theories`, `methods` |
 | `insight` | — | `concepts`, `works`, `sources`, `related_tensions` |
-| `research` | `sources` | `works`, `concepts`, `disciplines` |
-| `framework` | `authors`, `sources` | `works`, `concepts`, `disciplines` |
-| `tension` | `sources` | `works`, `concepts`, `disciplines` |
+| `research` | `sources` | `works`, `concepts`, `disciplines`, `methods` |
+| `tension` | `sources` | `works`, `concepts`, `disciplines`, `theories`, `frameworks`, `methods` |
 | `pattern` | — | `concepts`, `disciplines`, `sources`, `related_tensions` |
 | `example` | — | `concepts`, `patterns`, `sources` |
-| `case-study` | — | `concepts`, `patterns`, `examples`, `sources` |
+| `case-study` | — | `concepts`, `patterns`, `examples`, `sources`, `frameworks`, `methods` |
 | `personal-note` | `date` | `concepts`, `works`, `sources` |
 
 For a work, use `book`, `article`, `paper`, `talk`, or `interview` as its `format`. The matching directory is plural, as in `works/books/` or `works/talks/`.
+
+For a method, include `authors` only when the sources establish authorship of the procedure or version described. Credit people who explain or use it through their [works and sources](source-policy.md#01-bibliographic-records).
 
 ### 04. Source access and review
 

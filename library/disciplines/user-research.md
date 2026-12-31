@@ -38,6 +38,8 @@ The [mobile catalog exercise](../works/books/just-enough-research.md#05-design-a
 
 ### 05. Practice exercise
 
+Use [usability testing](../methods/usability-testing.md) to check how shoppers interpret a price label. The following comparison is hypothetical.
+
 1. **Set up the task.** Use a fictional product card with a previous price of $80 and a current price of $60. Ask someone who shops on a phone to determine the price of one item. Explain the exercise and agree on what you may record.
 2. **Compare alternatives.** Predict whether changing “Now” to “Price today” will help. Keep the old price label, amounts, typography, positions, and viewport fixed. Use a fresh participant for each first encounter.
 3. **Observe the result.** Record the first amount named and ask how the person reached it. Separate a spontaneous correction from one made after a hint.

@@ -45,7 +45,7 @@ These passages cover two different tasks. The team needs a precise question to g
 
 Asking whether a parent would use reminders suggests the solution and invites a prediction. Asking about a missed outing can reveal that two adults had conflicting schedules. A follow-up about how they shared plans may uncover different [mental models](mental-models.md) of what counts as a confirmed visit.
 
-If the decision concerns whether someone can cancel an existing reminder, an account of a missed outing is too indirect. Give the person a cancellation task and watch what happens.
+If the decision concerns whether someone can cancel an existing reminder, an account of a missed outing is too indirect. Give the person a cancellation task in a [usability test](../methods/usability-testing.md) and watch what happens.
 
 ### 05. Design and implementation
 
