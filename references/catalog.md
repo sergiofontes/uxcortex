@@ -1,4 +1,4 @@
-# Design Skills
+# Skills
 
 Choose by task. Each entry points to an internal workflow with its own instructions, supporting material and stopping conditions. The designer invokes `uxcortex` for all of them.
 

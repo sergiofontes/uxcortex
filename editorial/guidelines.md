@@ -2,7 +2,7 @@
 
 # Editorial Policy
 
-These five principles apply the [Design Manifesto](../MANIFESTO.md) to the way we write and revise the Design Library. Every entry should help readers understand an idea, trace it to its sources, and judge when it applies.
+These five principles apply the [Manifesto](../MANIFESTO.md) to the way we write and revise the Library. Every entry should help readers understand an idea, trace it to its sources, and judge when it applies.
 
 ### 01. Atomic knowledge
 
@@ -10,7 +10,7 @@ Give each concept one entry organized around a central question. Before creating
 
 For example, the layout and visual design indexes should both point to the same entry on grids. If a related idea needs its own argument, give it a separate entry and link the two.
 
-Apply the same principle to [theories, frameworks, and methods](taxonomy.md#02-when-to-create-a-separate-entry). Describe a method once, in language a designer can use directly. Other entries and skills can link to it and explain why it fits a particular question.
+Apply the same principle to [theories, frameworks, and methods](taxonomy.md#02-when-to-create-a-separate-entry). Describe a method once, in language a designer can use directly. Other entries and Skills can link to it and explain why it fits a particular question.
 
 ### 02. Progressive reading
 

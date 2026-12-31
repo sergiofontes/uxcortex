@@ -2,7 +2,7 @@
 
 # Editorial Taxonomy
 
-The [Editorial Policy](guidelines.md) explains how to write and revise the Design Library. This taxonomy helps you decide where an idea belongs, what to record, and how readers can reach it from different disciplines.
+The [Editorial Policy](guidelines.md) explains how to write and revise the Library. This taxonomy helps you decide where an idea belongs, what to record, and how readers can reach it from different disciplines.
 
 ### 01. Entry types
 

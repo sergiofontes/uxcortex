@@ -9,9 +9,11 @@ python3 "<skill-root>/scripts/project.py" init museum --name "Museum tickets" --
 python3 "<skill-root>/scripts/project.py" brief museum
 ```
 
-The first `init` creates `~/.uxcortex/config.json`, a private `index.json` and the project under `projects/<id>/` in that home. An absolute `UXCORTEX_HOME` overrides the default for all commands. Use the same home across agents. Keep it outside the installed skill and product repositories.
+The first `init` creates `~/.uxcortex/config.json`, a private `index.json` and the project under `projects/<id>/` in that home. An absolute `UXCORTEX_HOME` overrides the default for all commands. Use the same home across agents. Keep it outside the installed skill and Project Repositories.
 
 Edit the goal and project notes in `PROJECT.md` above the generated index. The index links to topic files, active or waiting tasks, current decisions and unresolved changes. The helper creates records only as needed. Keep IDs stable. Use lowercase letters, digits and hyphens.
+
+The project header carries `format_version`. A missing version means format 1. Reads and previews leave old records in place. An authorized update or binding change writes format 2. Use compatible versions of the Helpers across agents before upgrading. Stop on an unsupported version.
 
 ## Identify and link a project
 
@@ -21,9 +23,17 @@ python3 "<skill-root>/scripts/project.py" link museum . --role storefront --scop
 python3 "<skill-root>/scripts/project.py" resolve --path apps/tickets
 ```
 
-Run `resolve` from the product directory, with an optional ID, display name or alias. It returns matching IDs and names only. Follow the [selection rules](workflow.md#find-the-starting-point) before reading a brief. A Git remote alone suggests a candidate. Confirm with the designer before saving a link to another checkout.
+Run `resolve` from the product directory, with an optional ID, display name or alias. It returns relevant IDs, names and matching signals. Follow the [selection rules](workflow.md#find-the-starting-point) before reading a brief.
 
-Use `link` only for an authorized association. It records the Git root and role, plus the normalized origin when available. Without Git it records the supplied directory. Omit `--scope` for the whole repository or supply a directory relative to its root. Repeat for other repositories. The helper leaves the product untouched.
+| Signal | Interpretation |
+| --- | --- |
+| `origin-matched` at the linked root or `shared-history` | The checkout matches. The most specific scope wins. |
+| `other-checkout`, `path-only` or `history-unconfirmed` | Confirm a candidate when the designer has not already identified it. |
+| `origin-changed`, `origin-missing`, `git-root-changed` or `git-root-missing` | Explain the discrepancy and ask which project to use. |
+
+Use `link` only for an authorized association. It records the Git root, role, normalized origin and a local commit when available. Without Git it records the supplied directory. Omit `--scope` for the whole repository or supply a directory relative to its root. A nested Git repository needs its own link. The helper leaves the product untouched.
+
+If the designer explicitly authorizes replacing the binding at the same path and scope, repeat `link` with `--replace --base "$brief_revision"`. A new checkout can be added separately. Keep the confirmed project ID in the conversation even if the designer declines to save a link.
 
 The heading and first JSON block in each `PROJECT.md` hold the display name, stable ID, aliases and repository links. To correct a name, add an alias or remove an obsolete link, edit those fields with permission, preserve the ID and run `python3 "<skill-root>/scripts/project.py" reindex`. This explicitly rebuilds the private lookup index from the project headers, excluding briefs and evidence. Use it to repair a missing index as well.
 
@@ -71,29 +81,48 @@ Use `waiting` when the next move belongs to someone else and `active` when work 
 
 ## Save a milestone
 
-Send a JSON array to `update` on standard input. Running it without `--apply` previews the Markdown diff. Add `--apply` to the same command for an authorized write. A validation error or conflict stops the entire batch before any record is written. Use a quoted heredoc to keep the shell from interpreting values.
+Read the brief **before** starting work. Keep the JSON after the final `Revision ` prefix private and pass it back unchanged as one argument. Each revision covers the project header, goal, notes and selected files. Include existing files you will change or cite, including decisions to replace. For a new file, the first preview checks that it is still absent.
+
+Extend a prior reading with `brief museum --base "$brief_revision" --task date-picker --topic business` when those records exist. Also use `--decision <id>` and `--change <id>` as needed. Save the returned revision. If a file changed, compare the current record with your earlier reading and reevaluate the work before preparing a fresh batch.
+
+The following shell example starts with the empty museum project created above. Inspect the brief, then preview a JSON array on standard input. The preview shows the changes, including any automatic flags on dependent decisions.
 
 ```sh
-python3 "<skill-root>/scripts/project.py" update museum <<'JSON'
+helper="<skill-root>/scripts/project.py"
+brief=$(python3 "$helper" brief museum)
+printf '%s\n' "$brief"
+brief_revision=${brief##*Revision }
+batch=$(cat <<'JSON'
 [
   {"kind":"fact","topic":"business","id":"validity","text":"A ticket covers one calendar day.","source":"Admission guide, section 2","revision":"v1"},
   {"kind":"task","id":"date-picker","title":"Compare date pickers","status":"waiting","scope":"Compare two options. The designer chooses.","progress":"Compared a calendar and a list.","artifact":"Prototype v2","checks":"Inspected keyboard order. No visitor sessions yet.","question":"Do visitors know the exact day?","next":"Ask the designer to choose a prototype to test."},
-  {"kind":"decision","id":"show-validity","title":"Show ticket validity before payment","who":"Designer","why":"Visitors need to know when the ticket expires.","evidence":"Admission guide v1, section 2","revisit":"The museum introduces flexible tickets."},
+  {"kind":"decision","id":"show-validity","title":"Show ticket validity before payment","who":"Designer","why":"Visitors need to know when the ticket expires.","evidence":"Admission guide v1, section 2","based_on":[{"topic":"business","id":"validity","revision":1}],"revisit":"The museum introduces flexible tickets."},
   {"kind":"change","id":"late-hours","title":"New evening hours","status":"open","source":"Opening hours","revision":"v3","impact":"Last admission moved later.","recheck":"Check the time shown in both prototypes."}
 ]
 JSON
+)
+preview=$(printf '%s\n' "$batch" | python3 "$helper" update museum --base "$brief_revision")
+printf '%s\n' "$preview"
+```
+
+After checking the preview and confirming that the write is authorized, use the **preview** revision with the same batch. A change to the inputs, proposed records or automatic effects requires reconciliation and a new preview. Independent updates can proceed together. The helper rebuilds the generated index under the project lock.
+
+```sh
+preview_revision=${preview##*Revision }
+printf '%s\n' "$batch" | python3 "$helper" update museum --base "$preview_revision" --apply
 ```
 
 After applying that batch, resume with `python3 "<skill-root>/scripts/project.py" brief museum --task date-picker --topic business`. The brief shows the latest task entry. Its Markdown file preserves older updates. Read the decision and change files for the full reasoning.
 
 ## Update rules
 
-Use one record per ID and kind per batch. Text fields are single lines of Markdown. All fields in the example are required for their respective kinds except `artifact` and `question`. Keep task and change titles stable.
+Use one record per topic and ID for evidence, and one update per task, change or decision in a batch. Text fields are single lines of Markdown. In the example, `artifact`, `question` and `based_on` are optional. Keep task and change titles stable.
 
 | Kind | What an update does |
 | --- | --- |
 | `task` | Appends a dated snapshot. Use `active`, `waiting` or `done`. Include the artifact revision when checks depend on it. |
-| `decision` | Creates a decision. To replace one, use a new ID and add `"replaces":"show-validity"`. Both files link to each other. |
+| `decision` | Creates an active decision. Cite local evidence in `based_on` when available. To replace one, use a new ID and add `"replaces":"show-validity"`. Both files link to each other. |
+| `review` | Appends the outcome of [reassessing a decision](#reassess-a-decision) with the responsible person or agent and rationale. |
 | `change` | Records the effect of a new revision or constraint. Append a `resolved` snapshot with recheck results to close an `open` change. |
 | [Topic records](#save-onboarding-context) | Store each sourced statement under `business`, `audience`, `design`, `engineering` or `research`. Keep the same kind, topic and ID when updating a source revision. |
 
@@ -101,12 +130,34 @@ Use one record per ID and kind per batch. Text fields are single lines of Markdo
 
 Extract only relevant information from material the designer has made available. Use source locators and real revisions. Preserve uncertainties and leave originals in place. An identical import makes no changes. For a new revision of any topic record provide the **last imported** values in `previous` so a local edit is visible as a conflict.
 
+For a verified fact, check the revised source or a supplied excerpt before replacing the current wording. If the designer describes a change and the source is unavailable, preserve their account as a separate `report`. Record the discrepancy and the decision to recheck in a `change` when relevant. Keep the previous fact attributed to its original version until verification.
+
 ```json
 [
   {"kind":"fact","topic":"business","id":"validity","text":"A ticket covers two consecutive days.","source":"Admission guide, section 2","revision":"v2","previous":{"text":"A ticket covers one calendar day.","source":"Admission guide, section 2","revision":"v1"}}
 ]
 ```
 
-If the baseline is unavailable, the source changed or the local wording differs, inspect the source and the local record together. Keep both accounts visible to the designer. Never manufacture a matching baseline to bypass a conflict. After an explicit resolution, reconcile the Markdown locally and record the impact as a change. Check which decisions and tests the new fact affects.
+The string `revision` on a topic record identifies its source version. The numeric **Evidence revision** counts local versions of the same topic and ID. For a correction to the same source version, include the exact `previous` fields and a one-line `correction` explaining why the interpretation changed. A different source gets its own ID.
+
+Read earlier versions on demand with `python3 "<skill-root>/scripts/project.py" history museum business validity`. Each entry preserves the wording, source version and recording date. An unknown date on an older record stays unknown. If a local edit conflicts with the archive or the baseline is unavailable, compare the accounts with the designer. Never invent a matching baseline or rewrite history to force an import.
+
+## Reassess a decision
+
+Use a list of objects in `based_on` with `topic`, `id` and the **numeric internal revision**. Each must match current evidence, including evidence recorded in the same batch. Preserve the prose `evidence` field for the reasoning. Free text alone cannot trigger automatic review.
+
+When an item changes, the helper marks dependent choices `needs-review` and lists them in the brief. Use `--decision` and the relevant `--topic` options to check the rationale, current evidence and what needs retesting. Compare previous revisions when relevant. Explain the effect on the choice and respect the designer's authority.
+
+- To retain the choice, record an `active` review that cites the current revisions of all prior dependencies. This can also connect an older decision to evidence for the first time.
+- To supersede it, create a new decision with `replaces`. The previous decision becomes `superseded`.
+- To retire it, record a `retired` review without `based_on`. Retired and superseded decisions keep their history and leave the current brief.
+
+For example, after the change to two days, an authorized review could retain the decision to display validity.
+
+```json
+[
+  {"kind":"review","id":"show-validity","status":"active","who":"Designer","why":"Visitors still need the expiry date. Recheck both dates in the prototype.","based_on":[{"topic":"business","id":"validity","revision":2}]}
+]
+```
 
 The script owns the index between the comments in `PROJECT.md`. Keep record markers and field labels intact. Write additional topic notes outside record markers. Standalone notes can always remain in Markdown.

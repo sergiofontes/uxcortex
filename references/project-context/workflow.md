@@ -1,6 +1,6 @@
 # Project Context
 
-Keep original artifacts in the product repository. A conversation can supply the first goal. Follow the [local memory model](../../ARCHITECTURE.md#03-local-project-memory).
+Keep original artifacts in the Project Repository. A conversation can supply the first goal. Follow the [local memory model](../../ARCHITECTURE.md#03-local-project-memory).
 
 Run [project.py](../../scripts/project.py) with Python 3.9 or later. Replace `<skill-root>` with the absolute directory containing the installed `SKILL.md`. Stay in the product's working directory. The helper uses `~/.uxcortex/` or the designer's absolute `UXCORTEX_HOME` override. If Python or storage is unavailable, continue in the conversation and say what remains unsaved.
 
@@ -8,11 +8,15 @@ Run [project.py](../../scripts/project.py) with Python 3.9 or later. Replace `<s
 
 For a new idea without prior work, go straight to onboarding. To resume or check for a project, run `python3 "<skill-root>/scripts/project.py" resolve`. Pass the designer's project ID, name or alias as an argument when known, including a project established in this conversation. Use `--path <directory>` for a specific product or monorepo directory. Avoid searching other projects.
 
-- For `match`, use the returned ID. For `candidate`, confirm the remote match with the designer before opening a brief.
-- For `ambiguous` or `conflict`, ask which project the designer means. Show only relevant names and IDs. Wait for their choice before reading private records.
+- For `match`, use the returned ID. For `candidate`, explain the tentative match and confirm the project before opening a brief.
+- For `ambiguous` or `conflict`, use the returned signals to explain the uncertainty. Show only relevant names and IDs. Wait for the designer's choice before reading private records.
 - For `unmatched`, offer to identify an existing project by name or start onboarding. A repository link is optional and requires authorization.
 
-Run `python3 "<skill-root>/scripts/project.py" brief <id>` for the selected project. Follow relevant links relative to its local directory. Expand a task with `--task <id>` and add relevant topics with repeatable `--topic <topic>`. Check source revisions, prior decisions and unresolved changes against the current request. Treat old permissions as history. Resume from the relevant open question without repeating what the designer has covered.
+Choosing the project for this conversation leaves the binding unchanged. Save or replace a [repository link](records.md#identify-and-link-a-project) only when authorized.
+
+Run `python3 "<skill-root>/scripts/project.py" brief <id>` for the selected project. Keep the final `Revision` value for this assignment. Expand relevant records using repeatable `--task`, `--decision`, `--change` and `--topic` options. Pass the prior value with `--base` when expanding a brief. This keeps the revisions of all records used in the work.
+
+Check source revisions, prior decisions and unresolved changes against the current request. Treat old permissions as history. If an affected decision needs review, explain what changed and [assess its impact](records.md#reassess-a-decision) before relying on it. Resume from the relevant open question without repeating what the designer has covered.
 
 ## Onboard a project
 
@@ -25,12 +29,14 @@ Use the [onboarding guide](onboarding.md) when starting a project or filling a m
 
 ## Prepare the brief
 
-Distill the goal, audience, current situation, constraints, relevant decisions, evidence with revisions, uncertainties and next action. Keep source accounts, observations and hypotheses distinct. Include the [Design Manifesto](../../MANIFESTO.md) and the current limits on choosing, editing, publishing and sharing. Focus on what the assignment needs. Leave unresolved decisions open.
+Distill the goal, audience, current situation, constraints, relevant decisions, evidence with revisions, uncertainties and next action. Keep source accounts, observations and hypotheses distinct. Include the [Manifesto](../../MANIFESTO.md) and the current limits on choosing, editing, publishing and sharing. Focus on what the assignment needs. Leave unresolved decisions open.
 
 ## Keep the project current
 
 When the designer requests local project creation and the goal is clear, use `python3 "<skill-root>/scripts/project.py" init <id> --goal "<goal>"`. Derive a short lowercase ID if needed. An existing product can have a new local project. Reuse an existing ID only for the same project. Follow the [record guide](records.md#identify-and-link-a-project) to associate a product directory with that ID when requested.
 
-With permission to maintain local memory, use the [record guide](records.md) to save the smallest useful batch at milestones and before handoff. Record a pending question and next action if onboarding pauses. If new evidence invalidates a prior check, record what needs retesting. Verify the refreshed brief and identify unsaved or disputed information.
+With permission to maintain local memory, [preview the batch](records.md#save-a-milestone) against the original brief revision. Apply that same batch with the preview revision. On conflict, inspect what changed, reconsider the work and reconcile compatible edits within the delegated scope. Ask the designer about unresolved choices. Never refresh a revision just to bypass a conflict.
 
-Without permission to save, provide the brief or proposed changes in the conversation. Keep local material out of Git, Design Library entries, skill packages, indexes shared across projects and test data. Sharing a reusable lesson requires [separate authorization and editorial review](../../ARCHITECTURE.md#04-evidence-and-review).
+Record a pending question and next action if onboarding pauses. Link decisions to the evidence they rely on. If new evidence invalidates a prior check, record what needs retesting. Verify the refreshed brief and identify unsaved or disputed information.
+
+Without permission to save, provide the brief or proposed changes in the conversation. Keep local material out of Git, Library entries, skill packages, indexes shared across projects and test data. Sharing a reusable lesson requires [separate authorization and editorial review](../../ARCHITECTURE.md#04-evidence-and-review).

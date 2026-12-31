@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 SKILL = Path(__file__).resolve().parents[1]
+FORMAT_VERSION = 2
 
 
 def require(condition, message):
@@ -80,7 +81,8 @@ def locked(directory):
 
 def git(directory, *args):
     try:
-        result = subprocess.run(["git", "-C", str(directory), *args], capture_output=True, text=True)
+        result = subprocess.run(["git", "-C", str(directory), *args], capture_output=True, text=True,
+                                env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"})
     except FileNotFoundError:
         return ""
     return result.stdout.strip() if result.returncode == 0 else ""
@@ -114,22 +116,27 @@ def repository(path):
     require(directory.is_dir(), "Select a directory.")
     root = git(directory, "rev-parse", "--show-toplevel")
     if not root:
-        return directory, directory, ""
+        return directory, None, "", ""
     remote = git(directory, "config", "--local", "--get", "remote.origin.url")
-    return directory, Path(root).resolve(), normalize_remote(remote)
+    head = git(directory, "rev-parse", "--verify", "HEAD")
+    return directory, Path(root).resolve(), normalize_remote(remote), head
 
 
 def repository_link(path, role, scope):
-    _, root, remote = repository(path)
-    link = {"path": str(root), "role": line(role)}
+    directory, git_root, remote, head = repository(path)
+    root = git_root or directory
+    link = {"path": str(root), "role": line(role), "git": git_root is not None}
     if remote:
         link["remote"] = remote
+    if head:
+        link["commit"] = head
     if scope:
         relative = Path(scope)
         require(not relative.is_absolute() and ".." not in relative.parts, "Use a repository-relative scope.")
         target = (root / relative).resolve(strict=True)
         require(target.is_dir() and target.is_relative_to(root), "Scope must be inside the repository.")
         if target != root:
+            require(repository(target)[1] == git_root, "Scope crosses a repository boundary.")
             link["scope"] = target.relative_to(root).as_posix()
     return link
 
@@ -143,8 +150,12 @@ def validate_identity(data, project_id):
     for alias in data["aliases"]:
         line(alias)
     for link in data["repositories"]:
-        require(isinstance(link, dict) and not link.keys() - {"role", "path", "remote", "scope"},
+        require(isinstance(link, dict) and not link.keys() - {"role", "path", "remote", "scope", "git", "commit"},
                 "Invalid repository link.")
+        if "git" in link:
+            require(isinstance(link["git"], bool), "Invalid Git marker.")
+        if "commit" in link:
+            require(re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", line(link["commit"])), "Invalid Git commit.")
         line(link.get("role"))
         require(Path(line(link.get("path"))).is_absolute(), "Expected an absolute repository path.")
         if "scope" in link:
@@ -158,7 +169,7 @@ def validate_identity(data, project_id):
 
 def header(data):
     validate_identity(data, data["id"])
-    fields = {key: value for key, value in data.items() if key != "name"}
+    fields = {"format_version": FORMAT_VERSION, **{key: value for key, value in data.items() if key != "name"}}
     return f"# {data['name']}\n\n```json\n{json.dumps(fields, ensure_ascii=False, indent=2)}\n```\n"
 
 
@@ -172,6 +183,9 @@ def read_header(stream, project_id):
         if row.rstrip("\n") == "```":
             fields = json.loads("".join(lines))
             require(isinstance(fields, dict) and "name" not in fields, "Invalid project metadata.")
+            version = fields.pop("format_version", 1)
+            require(type(version) is int and version in (1, FORMAT_VERSION),
+                    "Unsupported Project Context format. Use a compatible uxcortex installation.")
             return validate_identity({"name": title[2:], **fields}, project_id)
         lines.append(row)
     raise ValueError("Unclosed project identity in PROJECT.md.")
@@ -208,43 +222,81 @@ def rebuild_index(home):
         save_index(home, index)
 
 
+def local_signal(link, root, remote, head):
+    """A path locates a checkout. Additional signals establish its continuity."""
+    if root and root != Path(link["path"]):
+        return "conflict", "git-root-changed"
+    origin = link.get("remote")
+    if origin and not remote:
+        return "conflict", "origin-missing"
+    if origin and origin != remote:
+        return "conflict", "origin-changed"
+    if link.get("git") is True and not root:
+        return "conflict", "git-root-missing"
+    if root and link.get("git") is False:
+        return "candidate", "git-root-added"
+    if origin:
+        return "match", "origin-matched"
+    anchor = link.get("commit")
+    if anchor:
+        if head and (head == anchor or git(root, "merge-base", anchor, head)):
+            return "match", "shared-history"
+        return "candidate", "history-unconfirmed"
+    return "candidate", "path-only"
+
+
 def repository_matches(index, path):
-    """Compare local and remote scopes at the same depth in the working tree."""
-    directory, root, remote = repository(path)
+    directory, root, remote, head = repository(path)
     matches = []
     for pid, item in index.items():
         for link in item["repositories"]:
             base = Path(link["path"])
             scope = Path(link.get("scope", "."))
-            origin = link.get("remote")
-            if directory.is_relative_to(base / scope):
-                changed = origin and remote and origin != remote
-                matches.append((len((base / scope).parts), pid, "conflict" if changed else "local"))
-            elif remote and remote == origin and directory.is_relative_to(root / scope):
-                matches.append((len((root / scope).parts), pid, "remote"))
-    best = max((depth for depth, _, _ in matches), default=None)
-    return [(pid, signal) for depth, pid, signal in matches if depth == best]
+            if directory.is_relative_to(base / scope) and (not root or base.is_relative_to(root)):
+                status, reason = local_signal(link, root, remote, head)
+                signals = ["local-path", reason]
+                target = base / scope
+            elif remote and remote == link.get("remote") and directory.is_relative_to(root / scope):
+                status, signals = "candidate", ["other-checkout", "origin-matched"]
+                target = root / scope
+            else:
+                # A nested repository has its own identity, even without an origin.
+                continue
+            if scope.parts:
+                signals.append("scope-matched")
+            matches.append((len(target.parts), pid, status, signals))
+    best = max((depth for depth, *_ in matches), default=None)
+    return [(pid, status, why) for depth, pid, status, why in matches if depth == best]
 
 
 def resolve(home, query, path):
     index = load_index(home)
-    named = set()
+    reasons = {}
     if query:
         key = line(query).casefold()
-        named = {pid for pid, item in index.items()
-                 if key in (name.casefold() for name in (pid, item["name"], *item["aliases"]))}
+        for pid, item in index.items():
+            for field, values in (("id", [pid]), ("name", [item["name"]]), ("alias", item["aliases"])):
+                if any(key == name.casefold() for name in values):
+                    reasons[pid] = {field}
+                    break
+    named = set(reasons)
     matches = repository_matches(index, path)
-    found = {pid for pid, _ in matches}
-    signals = {signal for _, signal in matches}
-    candidates = named | found
-    if not candidates:
+    for pid, _, signals in matches:
+        reasons.setdefault(pid, set()).update(signals)
+    statuses = {status for _, status, _ in matches}
+    if not reasons:
         status = "unmatched"
-    elif "conflict" in signals or (query and found and not named.intersection(found)):
+    elif "conflict" in statuses or (query and matches and not any(pid in named for pid, _, _ in matches)):
         status = "conflict"
-    elif len(candidates) > 1:
+        if query and not named:
+            for signals in reasons.values():
+                signals.add("unknown-name")
+    elif len(reasons) > 1:
         status = "ambiguous"
-    elif not named and signals == {"remote"}:
+    elif not named and statuses == {"candidate"}:
         status = "candidate"
     else:
         status = "match"
-    return {"status": status, "matches": [{"id": pid, "name": index[pid]["name"]} for pid in sorted(candidates)]}
+    return {"status": status, "matches": [
+        {"id": pid, "name": index[pid]["name"], "signals": sorted(reasons[pid])} for pid in sorted(reasons)
+    ]}
