@@ -1,0 +1,4 @@
+# Legacy Project Context and local overrides
+/projects/
+/.uxcortex/
+__pycache__/
