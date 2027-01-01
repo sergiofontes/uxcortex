@@ -3,6 +3,15 @@ id: interaction-design
 type: discipline
 title: Interaction Design
 sources: [design-for-cognitive-bias-2020]
+aliases:
+  - IxD
+questions:
+  - Where should I start when designing how controls communicate consequences?
+  - How can someone download a guide without agreeing to marketing emails?
+applies_when:
+  - A flow combines several choices or makes an optional action look required.
+limitations:
+  - An extra review step can be unnecessary when separating the choices makes the consequence clear.
 review_status: draft
 human_reviewed: false
 ---

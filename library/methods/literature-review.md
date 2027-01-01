@@ -3,6 +3,14 @@ id: literature-review
 type: method
 title: Literature Review
 sources: [just-enough-research-2013]
+questions:
+  - Can we apply an earlier study to people doing a different task?
+  - What can we learn from a report when only its summary is available?
+applies_when:
+  - The team can compare the population, activity and setting of existing studies with the decision at hand.
+limitations:
+  - A summary may omit the sampling details needed to judge transfer.
+  - This focused review offers no systematic search protocol.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

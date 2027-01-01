@@ -3,6 +3,14 @@ id: contextual-inquiry
 type: method
 title: Contextual Inquiry
 sources: [just-enough-research-2013]
+questions:
+  - How can we understand a workaround that people leave out of interviews?
+  - When can an observer ask about an interruption without disrupting the work?
+applies_when:
+  - People can demonstrate a routine where they normally perform it and agree on what the observer may record.
+limitations:
+  - A single visit cannot establish how widespread a habit is.
+  - Postpone observation if it would compromise safety, care or privacy.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

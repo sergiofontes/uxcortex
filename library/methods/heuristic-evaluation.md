@@ -3,6 +3,14 @@ id: heuristic-evaluation
 type: method
 title: Heuristic Evaluation
 sources: [just-enough-research-2013]
+questions:
+  - What usability problems can reviewers find in a prototype before we recruit users?
+  - How should we handle disagreement about the severity of a missing recovery path?
+applies_when:
+  - Evaluators can inspect the same version independently against a defined task and set of principles.
+limitations:
+  - An inspection can document a missing exit. Predicting how often people will abandon the task requires further evidence.
+  - States the prototype cannot display remain untested.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

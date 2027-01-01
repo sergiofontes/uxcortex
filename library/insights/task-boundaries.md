@@ -2,6 +2,14 @@
 id: task-boundaries
 type: insight
 title: A Transaction Can End Before the Task Does
+questions:
+  - Does a successful payment mean everyone in the group can use their tickets?
+  - How do we check whether a handoff shifts extra work to the buyer?
+applies_when:
+  - A transaction ends in the interface while the person or a recipient may still need to complete another step.
+limitations:
+  - A test that stops at confirmation can answer a narrow payment question but leaves retrieval untested.
+  - People who always arrive together may have no need to transfer tickets.
 review_status: draft
 human_reviewed: false
 concepts: [mental-models, research-questions]

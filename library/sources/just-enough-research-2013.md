@@ -6,6 +6,7 @@ citation: "Erika Hall. Just Enough Research. A Book Apart, no. 9. New York, 2013
 source_access: full
 edition_consulted: "A Book Apart, 2013"
 locator: "Chapters 1–9 and conclusion, pp. 1–143"
+summary: Bibliographic record and passage guide for the 2013 A Book Apart publication of Just Enough Research by Erika Hall. Printed page 1 corresponds to PDF page 8.
 review_status: draft
 human_reviewed: false
 ---

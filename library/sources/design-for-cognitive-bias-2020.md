@@ -6,6 +6,7 @@ citation: "David Dylan Thomas. Design for Cognitive Bias. Foreword by Yasmine Mu
 source_access: full
 edition_consulted: "A Book Apart, 2020"
 locator: "Introduction and chapters 1–4, pp. 1–93. Resources, references and index, pp. 94–105."
+summary: Bibliographic record and passage guide for the 2020 A Book Apart publication of Design for Cognitive Bias by David Dylan Thomas, including the foreword by Yasmine Mustafa.
 review_status: draft
 human_reviewed: false
 ---

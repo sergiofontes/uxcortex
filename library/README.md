@@ -582,7 +582,7 @@ A public health group kept allocating funds much as it had before, even as needs
 
 ### [Design for Cognitive Bias](sources/design-for-cognitive-bias-2020.md) · Draft · Source access — full
 
-The reading notes cover the complete 115-page PDF. The cover gives the series number and credits. The copyright page (PDF p. 4) gives the year, imprint and ISBN without a numbered edition. The author biography appears on PDF p. 115.
+Bibliographic record and passage guide for the 2020 A Book Apart publication of Design for Cognitive Bias by David Dylan Thomas, including the foreword by Yasmine Mustafa.
 
 **Backlinks**
 
@@ -600,7 +600,7 @@ The reading notes cover the complete 115-page PDF. The cover gives the series nu
 
 ### [Just Enough Research](sources/just-enough-research-2013.md) · Draft · Source access — full
 
-The reading notes cover the complete 2013 book in PDF. The cover credits Erika Hall as author and Jeffrey Zeldman for the foreword. The copyright page identifies the publisher, year, and ISBN. It gives no explicit edition number.
+Bibliographic record and passage guide for the 2013 A Book Apart publication of Just Enough Research by Erika Hall. Printed page 1 corresponds to PDF page 8.
 
 **Backlinks**
 

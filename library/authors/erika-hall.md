@@ -4,6 +4,9 @@ type: author
 name: Erika Hall
 disciplines: [user-research]
 sources: [just-enough-research-2013]
+questions:
+  - How did Hall’s team at Mule Design Studio combine research with project delivery?
+  - Which parts of Hall’s work connect field observation with design decisions?
 review_status: draft
 human_reviewed: false
 ---

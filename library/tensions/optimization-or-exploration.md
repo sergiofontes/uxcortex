@@ -3,6 +3,14 @@ id: optimization-or-exploration
 type: tension
 title: Optimization or Exploration?
 sources: [just-enough-research-2013]
+questions:
+  - Should we improve the checkout or change what people can buy?
+  - When should more clicks without higher attendance make us reconsider a ticket offer?
+applies_when:
+  - A team with limited time must choose between refining a working path and exploring a different way to meet the need.
+limitations:
+  - A test of existing variants leaves untried alternatives open.
+  - An option that helps visitors may demand more work than staff can support.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

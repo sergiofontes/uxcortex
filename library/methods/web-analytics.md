@@ -3,6 +3,14 @@ id: web-analytics
 type: method
 title: Web Analytics
 sources: [just-enough-research-2013]
+questions:
+  - Where are visitors dropping out of the conversion funnel?
+  - Could a change in traffic sources explain a fall in sign-ups?
+applies_when:
+  - The team can verify recorded events, define an eligible audience and compare counts and rates over time.
+limitations:
+  - A single page visit may satisfy the visitor’s goal.
+  - A before-and-after comparison cannot separate a redesign from a campaign running at the same time.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

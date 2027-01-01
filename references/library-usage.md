@@ -19,7 +19,7 @@ python3 "<skill-root>/scripts/library.py" search --related speed-or-deliberation
 ```
 
 - `search` returns up to three candidates by default. Adjust `--limit` or repeat `--type` to include several types. Without a query, filtered results are ordered by ID. With a query, exact names, aliases and IDs come first. Other matches depend on words in the metadata, including questions, summaries, conditions and limitations. Check `matched_fields`. A match in a limitation may be a reason to discard a candidate.
-- `show` returns the full index record for one ID. Check `applies_when`, `limitations`, review status and source access. Many drafts have only a summary and guiding question for discovery. Missing limitations leave applicability open.
+- `show` returns the full index record for one ID. Check `applies_when`, `limitations`, review status and source access. Some fields are optional or may be missing from drafts. Missing limitations leave applicability open.
 - `--related ID` follows one step in either direction. Combine it with terms or a type to narrow the results. The `via` field distinguishes what the entry cites (`relationships`) from what cites it (`backlinks`). Read the passage to learn whether it supports, adapts or challenges the idea.
 
 If results are weak or empty, try a different explanation, remove a filter or follow a relevant relationship. For example, `lost response after submission` can surface an insight about missing feedback. If a writer cannot tell whether a post went live, try `writer submits post without confirmation` and check the pattern's failure states.
@@ -30,7 +30,9 @@ With no Helper or an outdated index, browse the [directory](../library/README.md
 
 Start with one to three complementary entries when useful. Resolve each `path` under `<skill-root>/library/`. Open the actual entry and read the relevant sections, including exceptions and verification. Expand only to answer an unresolved question. Stop when another reference is unlikely to change the result or the next check.
 
-For a consequential choice, actively seek a counterexample or competing priority. Follow a claim to its work, source and cited passage when the strength or attribution of the claim matters. Several entries drawing on one book share a basis. A bibliographic record alone establishes publication details.
+For a consequential choice, actively seek a counterexample or competing priority. If the first results cover only one side, search separately for the opposing outcome or people left out. For example, after finding how to recruit participants, ask who might never respond to the invitation.
+
+Follow a claim to its work, source and cited passage when the strength or attribution of the claim matters. Several entries drawing on one book share a basis. A bibliographic record alone establishes publication details.
 
 ## Judge the fit
 

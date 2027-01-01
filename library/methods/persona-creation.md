@@ -3,6 +3,14 @@ id: persona-creation
 type: method
 title: Persona Creation
 sources: [just-enough-research-2013]
+questions:
+  - When do differences in behavior justify separate personas?
+  - How much detail does a team need to compare designs for newcomers and regulars?
+applies_when:
+  - Repeated observations connect people’s goals or circumstances to different design choices.
+limitations:
+  - Without firsthand evidence a profile remains a hypothesis.
+  - Decorative details can suggest distinctions that the research never established.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

@@ -3,6 +3,16 @@ id: affinity-diagramming
 type: method
 title: Affinity Diagramming
 sources: [just-enough-research-2013]
+aliases:
+  - Affinity mapping
+questions:
+  - How can we cluster interview notes without imposing our department names on them?
+  - Does a large cluster mean many people had the same difficulty?
+applies_when:
+  - The team has observations from multiple sessions and needs to identify themes while retaining their origins.
+limitations:
+  - One participant may account for many cards. Count distinct people and check what each had the opportunity to experience.
+  - A group of similar observations can have several causes.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

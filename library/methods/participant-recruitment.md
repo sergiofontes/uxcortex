@@ -3,6 +3,15 @@ id: participant-recruitment
 type: method
 title: Participant Recruitment and Screening
 sources: [just-enough-research-2013]
+questions:
+  - Which screening questions distinguish recent experience from interest in the subject?
+  - Which visitors might we exclude if we recruit through a membership list?
+  - How can we reach prospective customers who never visit our current site?
+applies_when:
+  - A study depends on participants who have performed a particular activity or have access to specific tools.
+limitations:
+  - Returning participants may know too much to represent first use.
+  - A convenient channel can leave a whole group unrepresented. Narrow the claim or recruit elsewhere.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

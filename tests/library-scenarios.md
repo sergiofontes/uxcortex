@@ -1,6 +1,6 @@
 # Evaluating Library use
 
-Run `python3 -B -m unittest discover -s tests` for candidate retrieval, link integrity and decision history. Evaluate the agent's use of the results separately. A good search hit can still lead to a poor intervention.
+Run `python3 -B -m unittest discover -s tests` for candidate retrieval, link integrity and decision history. The [evaluation report](library-evaluation.md) describes how to reproduce the retrieval comparison and records the scenario outcomes. Evaluate the agent's use of the results separately. A good search hit can still lead to a poor intervention.
 
 Use a fresh conversation per case with an isolated installation of [uxcortex](../SKILL.md). Provide only the request, the Skill and any stated inputs. Keep the scenarios and expected behavior out of the agent's context. Use a temporary home for any project records. The examples below describe simulated product situations.
 

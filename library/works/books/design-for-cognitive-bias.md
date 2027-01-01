@@ -9,6 +9,14 @@ concepts: [cognitive-bias, choice-architecture, cognitive-fluency, framing-effec
 source_access: full
 edition_consulted: "A Book Apart, 2020"
 sources: [design-for-cognitive-bias-2020]
+questions:
+  - How does Thomas connect the biases of designers and stakeholders to the choices people see?
+  - Which parts of the book help a team challenge its own assumptions or share authority?
+applies_when:
+  - A team wants to examine the decisions behind a product and who may disappear from its records.
+limitations:
+  - The examples and proposed exercises require checks in the setting where a team intends to use them.
+  - A map of influence alone cannot demonstrate a transfer of authority.
 review_status: draft
 human_reviewed: false
 ---

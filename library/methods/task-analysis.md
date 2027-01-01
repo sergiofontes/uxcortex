@@ -3,6 +3,14 @@ id: task-analysis
 type: method
 title: Task Analysis
 sources: [just-enough-research-2013]
+questions:
+  - Where does a buyer need information from another person before continuing checkout?
+  - Which steps must survive a pause or a change of device?
+applies_when:
+  - A real episode can reveal decisions and dependencies beyond the screens in a proposed flow.
+limitations:
+  - One successful path may hide branches or interruptions.
+  - For handoffs between staff roles, examine the operational workflow as well.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

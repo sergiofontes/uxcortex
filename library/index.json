@@ -2,7 +2,9 @@
   "entries": {
     "8-up": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A workshop needs one candidate to test and participants have different levels of authority."
+      ],
       "backlinks": {
         "methods": [
           "public-health-funding-meetings"
@@ -10,9 +12,15 @@
       },
       "guiding_question": "How can each person develop an idea before the most vocal participant sets the direction?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Consensus can hide a risk that one person identified. Preserve independent judgments when the decision depends on them.",
+        "A short writing round can exclude contributors who need more time or another format."
+      ],
       "path": "methods/8-up.md",
-      "questions": [],
+      "questions": [
+        "How can eight colleagues develop ideas before anyone pitches to the room?",
+        "Which objections did we lose when pairs combined their proposals?"
+      ],
       "relationships": {
         "concepts": [
           "framing-effect",
@@ -84,8 +92,12 @@
       "type": "method"
     },
     "affinity-diagramming": {
-      "aliases": [],
-      "applies_when": [],
+      "aliases": [
+        "Affinity mapping"
+      ],
+      "applies_when": [
+        "The team has observations from multiple sessions and needs to identify themes while retaining their origins."
+      ],
       "backlinks": {
         "methods": [
           "independent-retrospective",
@@ -97,9 +109,15 @@
       },
       "guiding_question": "Which experiences recur, and what else could explain the pattern?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "One participant may account for many cards. Count distinct people and check what each had the opportunity to experience.",
+        "A group of similar observations can have several causes."
+      ],
       "path": "methods/affinity-diagramming.md",
-      "questions": [],
+      "questions": [
+        "How can we cluster interview notes without imposing our department names on them?",
+        "Does a large cluster mean many people had the same difficulty?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -122,13 +140,21 @@
     },
     "brand-audit": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A team can compare its intended identity with concrete examples across customer touchpoints."
+      ],
       "backlinks": {},
       "guiding_question": "Which expectations does the brand create at each encounter?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Internal agreement about the brand leaves customer expectations untested.",
+        "Recognition beside a logo or name may tell little about an icon displayed alone."
+      ],
       "path": "methods/brand-audit.md",
-      "questions": [],
+      "questions": [
+        "Will people recognize our icon when it appears without the company name?",
+        "Where does the promise in our copy conflict with the service policy?"
+      ],
       "relationships": {
         "concepts": [
           "mental-models"
@@ -150,7 +176,9 @@
     },
     "choice-architecture": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "Grouping, prominence or the effort required to decline could steer people toward a choice."
+      ],
       "backlinks": {
         "concepts": [
           "collection-and-disclosure",
@@ -164,9 +192,15 @@
       },
       "guiding_question": "Whose purpose does the easiest action serve?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A screenshot can show the arrangement of options. Its effect on someone’s interpretation needs a separate check.",
+        "A familiar cue can carry different meanings across settings."
+      ],
       "path": "concepts/choice-architecture.md",
-      "questions": [],
+      "questions": [
+        "Could the order of options make one appear more authoritative?",
+        "How can we tell whether people realize they can skip an email field?"
+      ],
       "relationships": {
         "disciplines": [
           "interaction-design"
@@ -182,7 +216,9 @@
     },
     "cognitive-bias": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A salient cue or a preferred explanation could outweigh evidence for another account."
+      ],
       "backlinks": {
         "concepts": [
           "8-up",
@@ -197,9 +233,15 @@
       },
       "guiding_question": "What cue might be influencing a decision more than the evidence warrants?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A broken interaction can explain a failure without a psychological account.",
+        "An observed effect of awareness in one task may fail to transfer to another."
+      ],
       "path": "concepts/cognitive-bias.md",
-      "questions": [],
+      "questions": [
+        "When might a mental shortcut lead us to credit a redesign for an unrelated improvement?",
+        "Does knowing about a bias keep it from influencing our judgment?"
+      ],
       "relationships": {
         "disciplines": [
           "interaction-design",
@@ -255,13 +297,21 @@
     },
     "collection-and-disclosure": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A service uses personal information for both individual assessments and an audit of outcomes across groups."
+      ],
       "backlinks": {},
       "guiding_question": "Does separating access still allow people to explain their work and challenge unfair outcomes?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A linked profile or a report on a small group may reveal details the service promised to withhold.",
+        "An apparently balanced shortlist leaves earlier exclusion open."
+      ],
       "path": "insights/collection-and-disclosure.md",
-      "questions": [],
+      "questions": [
+        "Can we check for unequal outcomes without showing sensitive details to reviewers?",
+        "When would removing context erase evidence of someone’s qualifications?"
+      ],
       "relationships": {
         "concepts": [
           "notational-bias",
@@ -281,13 +331,21 @@
     },
     "competitive-audit": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "Several services or activities compete for the same goal and the team needs a basis for comparison."
+      ],
       "backlinks": {},
       "guiding_question": "Which alternatives compete for this activity, and where could our offer improve on them?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A public interface reveals little about why its makers chose a feature.",
+        "A task benchmark requires comparable goals and starting conditions."
+      ],
       "path": "methods/competitive-audit.md",
-      "questions": [],
+      "questions": [
+        "Which habits could someone keep instead of switching to our product?",
+        "How do we compare a competitor’s feature with the way customers solve the problem today?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions"
@@ -309,7 +367,9 @@
     },
     "contextual-inquiry": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "People can demonstrate a routine where they normally perform it and agree on what the observer may record."
+      ],
       "backlinks": {
         "methods": [
           "four-ds-of-design-ethnography",
@@ -318,9 +378,15 @@
       },
       "guiding_question": "What happens in the course of the activity that someone might omit from an account?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A single visit cannot establish how widespread a habit is.",
+        "Postpone observation if it would compromise safety, care or privacy."
+      ],
       "path": "methods/contextual-inquiry.md",
-      "questions": [],
+      "questions": [
+        "How can we understand a workaround that people leave out of interviews?",
+        "When can an observer ask about an interruption without disrupting the work?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -347,13 +413,21 @@
     },
     "coordination-before-reminders": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A shared activity falls through and the team is considering reminders before it knows where planning stopped."
+      ],
       "backlinks": {},
       "guiding_question": "Did the person forget a commitment or never reach one?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Coordination is a possible explanation drawn from a fictional example.",
+        "Someone who already chose a date alone may gain little from an extra sharing step."
+      ],
       "path": "insights/coordination-before-reminders.md",
-      "questions": [],
+      "questions": [
+        "Would a reminder help a family still waiting for someone to confirm a date?",
+        "How could we distinguish a forgotten plan from a breakdown in coordination?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -384,7 +458,10 @@
       "limitations": [],
       "name": "David Dylan Thomas",
       "path": "authors/david-dylan-thomas.md",
-      "questions": [],
+      "questions": [
+        "How does Thomas connect content strategy with the power to make decisions?",
+        "Which collaborative techniques does Thomas describe for generating and challenging design ideas?"
+      ],
       "relationships": {
         "disciplines": [
           "interaction-design",
@@ -401,7 +478,9 @@
     },
     "design-for-cognitive-bias": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A team wants to examine the decisions behind a product and who may disappear from its records."
+      ],
       "backlinks": {
         "works": [
           "8-up",
@@ -423,9 +502,15 @@
       "format": "book",
       "guiding_question": "How can designers help people make decisions when the people using, commissioning and designing a service all bring their own biases?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "The examples and proposed exercises require checks in the setting where a team intends to use them.",
+        "A map of influence alone cannot demonstrate a transfer of authority."
+      ],
       "path": "works/books/design-for-cognitive-bias.md",
-      "questions": [],
+      "questions": [
+        "How does Thomas connect the biases of designers and stakeholders to the choices people see?",
+        "Which parts of the book help a team challenge its own assumptions or share authority?"
+      ],
       "relationships": {
         "authors": [
           "david-dylan-thomas"
@@ -497,7 +582,7 @@
       "relationships": {},
       "review_status": "draft",
       "source_access": "full",
-      "summary": "The reading notes cover the complete 115-page PDF. The cover gives the series number and credits. The copyright page (PDF p. 4) gives the year, imprint and ISBN without a numbered edition. The author biography appears on PDF p. 115.",
+      "summary": "Bibliographic record and passage guide for the 2020 A Book Apart publication of Design for Cognitive Bias by David Dylan Thomas, including the foreword by Yasmine Mustafa.",
       "title": "Design for Cognitive Bias",
       "type": "source"
     },
@@ -515,7 +600,10 @@
       "limitations": [],
       "name": "Erika Hall",
       "path": "authors/erika-hall.md",
-      "questions": [],
+      "questions": [
+        "How did Hall’s team at Mule Design Studio combine research with project delivery?",
+        "Which parts of Hall’s work connect field observation with design decisions?"
+      ],
       "relationships": {
         "disciplines": [
           "user-research"
@@ -580,7 +668,9 @@
     },
     "framing-effect": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "Two descriptions emphasize different attributes or one version of a question presumes agreement."
+      ],
       "backlinks": {
         "concepts": [
           "8-up",
@@ -593,9 +683,15 @@
       },
       "guiding_question": "What becomes easier to choose, or impossible to propose, under this description?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "If a discussion also introduced new evidence, a change of mind cannot be attributed to wording alone.",
+        "Expanding a question may delay a well-understood repair."
+      ],
       "path": "concepts/framing-effect.md",
-      "questions": [],
+      "questions": [
+        "Can wording change a preference when the underlying facts stay the same?",
+        "Which alternatives does our brief exclude by taking a decision for granted?"
+      ],
       "relationships": {
         "disciplines": [
           "interaction-design",
@@ -612,13 +708,21 @@
     },
     "goal-alignment": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A contested decision gives the team a concrete way to test whether a shared purpose can guide its work."
+      ],
       "backlinks": {},
       "guiding_question": "Could every team hit its target while the person using the service still fails?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Agreement on a goal may leave the team without authority to change rewards.",
+        "Resistance may come from a broken commitment even when the groups share a goal."
+      ],
       "path": "methods/goal-alignment.md",
-      "questions": [],
+      "questions": [
+        "How can we resolve a disagreement between departments with different targets?",
+        "What would our incentives reward if a customer left without reaching their goal?"
+      ],
       "relationships": {
         "concepts": [
           "framing-effect",
@@ -644,13 +748,21 @@
     },
     "heuristic-evaluation": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "Evaluators can inspect the same version independently against a defined task and set of principles."
+      ],
       "backlinks": {},
       "guiding_question": "Where might the interface break a familiar convention or make recovery difficult?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "An inspection can document a missing exit. Predicting how often people will abandon the task requires further evidence.",
+        "States the prototype cannot display remain untested."
+      ],
       "path": "methods/heuristic-evaluation.md",
-      "questions": [],
+      "questions": [
+        "What usability problems can reviewers find in a prototype before we recruit users?",
+        "How should we handle disagreement about the severity of a missing recovery path?"
+      ],
       "relationships": {
         "concepts": [
           "mental-models"
@@ -672,13 +784,21 @@
     },
     "independent-retrospective": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "People who worked on the same project can contribute privately and correct the facilitator’s summary."
+      ],
       "backlinks": {},
       "guiding_question": "What might participants leave unsaid after hearing colleagues praise the project?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Handwriting or a distinctive incident may identify the author of an unsigned comment.",
+        "Silence gives little evidence about whether participants felt safe speaking up."
+      ],
       "path": "methods/independent-retrospective.md",
-      "questions": [],
+      "questions": [
+        "How can a team collect candid feedback before the manager gives a verdict?",
+        "When should we invite people to describe a difficult incident in separate sessions?"
+      ],
       "relationships": {
         "concepts": [
           "research-bias",
@@ -704,8 +824,12 @@
       "type": "method"
     },
     "interaction-design": {
-      "aliases": [],
-      "applies_when": [],
+      "aliases": [
+        "IxD"
+      ],
+      "applies_when": [
+        "A flow combines several choices or makes an optional action look required."
+      ],
       "backlinks": {
         "disciplines": [
           "8-up",
@@ -730,9 +854,14 @@
       },
       "guiding_question": "How can a person tell what will happen before committing to a choice?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "An extra review step can be unnecessary when separating the choices makes the consequence clear."
+      ],
       "path": "disciplines/interaction-design.md",
-      "questions": [],
+      "questions": [
+        "Where should I start when designing how controls communicate consequences?",
+        "How can someone download a guide without agreeing to marketing emails?"
+      ],
       "relationships": {
         "sources": [
           "design-for-cognitive-bias-2020"
@@ -745,13 +874,21 @@
     },
     "interviews-can-change-work": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "Colleagues reconcile their expectations during a study and later accounts differ from earlier ones."
+      ],
       "backlinks": {},
       "guiding_question": "Did the process change, or did our description become more accurate?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Agreement after an interview cannot establish that the conversation caused a change.",
+        "Different words may describe the same practice. Compare dated examples of actual work."
+      ],
       "path": "insights/interviews-can-change-work.md",
-      "questions": [],
+      "questions": [
+        "Did our interviews prompt departments to agree on a new handoff?",
+        "How do we check whether a reported approval process was already in use?"
+      ],
       "relationships": {
         "concepts": [
           "research-bias",
@@ -771,7 +908,9 @@
     },
     "just-enough-research": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A team needs to plan an investigation under time pressure and explain how its findings affect a decision."
+      ],
       "backlinks": {
         "works": [
           "ab-testing",
@@ -809,9 +948,15 @@
       "format": "book",
       "guiding_question": "How much do we need to learn before we can make the next design decision?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "The proposed exercises illustrate study designs and supply no participant results.",
+        "Finding a barrier in a small study leaves its frequency and effect on conversion open."
+      ],
       "path": "works/books/just-enough-research.md",
-      "questions": [],
+      "questions": [
+        "How does Hall use the cost of being wrong to set research priorities?",
+        "Which sections help a small team choose a method and trace a finding back to evidence?"
+      ],
       "relationships": {
         "authors": [
           "erika-hall"
@@ -887,19 +1032,27 @@
       "relationships": {},
       "review_status": "draft",
       "source_access": "full",
-      "summary": "The reading notes cover the complete 2013 book in PDF. The cover credits Erika Hall as author and Jeffrey Zeldman for the foreword. The copyright page identifies the publisher, year, and ISBN. It gives no explicit edition number.",
+      "summary": "Bibliographic record and passage guide for the 2013 A Book Apart publication of Just Enough Research by Erika Hall. Printed page 1 corresponds to PDF page 8.",
       "title": "Just Enough Research",
       "type": "source"
     },
     "literature-review": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "The team can compare the population, activity and setting of existing studies with the decision at hand."
+      ],
       "backlinks": {},
       "guiding_question": "Which parts of someone else’s finding travel to our decision?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A summary may omit the sampling details needed to judge transfer.",
+        "This focused review offers no systematic search protocol."
+      ],
       "path": "methods/literature-review.md",
-      "questions": [],
+      "questions": [
+        "Can we apply an earlier study to people doing a different task?",
+        "What can we learn from a report when only its summary is available?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -921,14 +1074,24 @@
       "type": "method"
     },
     "mental-model-diagramming": {
-      "aliases": [],
-      "applies_when": [],
+      "aliases": [
+        "Mental model diagram"
+      ],
+      "applies_when": [
+        "Research notes describe actions and expectations for a particular audience across several accounts."
+      ],
       "backlinks": {},
       "guiding_question": "Where does the service’s organization depart from the way people approach their goal?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "The diagram represents the team’s interpretation. Individual expectations may differ.",
+        "Proposed groupings need a findability check before they become navigation."
+      ],
       "path": "methods/mental-model-diagramming.md",
-      "questions": [],
+      "questions": [
+        "How can we map gaps between user activities and the features we offer?",
+        "What might we group together if we set aside the existing navigation?"
+      ],
       "relationships": {
         "concepts": [
           "mental-models"
@@ -953,7 +1116,9 @@
     },
     "mental-models": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A feature behaves as specified but people expect a different outcome based on prior experience."
+      ],
       "backlinks": {
         "concepts": [
           "brand-audit",
@@ -973,9 +1138,15 @@
       },
       "guiding_question": "What does someone expect to happen next, and where does the system behave differently?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A person who understands a policy may still struggle to find the next step.",
+        "A diagram across several accounts may hide differences between individuals."
+      ],
       "path": "concepts/mental-models.md",
-      "questions": [],
+      "questions": [
+        "Why might someone mistake saving an event for reserving a seat?",
+        "How can we check whether a familiar label leads people to predict the wrong result?"
+      ],
       "relationships": {
         "disciplines": [
           "user-research",
@@ -1030,13 +1201,21 @@
     },
     "missing-responses": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "The channel for collecting feedback may exclude people who experience the failure or make responding risky."
+      ],
       "backlinks": {},
       "guiding_question": "Does the missing experience reappear when the cost of responding changes?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "More reports after a channel change can reflect easier reporting.",
+        "People may have nothing to report or prefer to decline. Respect that choice."
+      ],
       "path": "insights/missing-responses.md",
-      "questions": [],
+      "questions": [
+        "Does a lack of complaints mean people had no trouble?",
+        "Who stays silent if reporting a problem requires signing in or speaking in front of a manager?"
+      ],
       "relationships": {
         "concepts": [
           "research-bias",
@@ -1057,7 +1236,9 @@
     },
     "notational-bias": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A form, classification scheme or report may erase distinctions that affect a later decision."
+      ],
       "backlinks": {
         "concepts": [
           "collection-and-disclosure",
@@ -1067,9 +1248,15 @@
       },
       "guiding_question": "What experience cannot survive the journey from input to report?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A single selection can be appropriate for an immediate choice such as where to send one receipt.",
+        "Collecting more detail can expose personal information the decision never required."
+      ],
       "path": "concepts/notational-bias.md",
-      "questions": [],
+      "questions": [
+        "What gets lost when a form forces people to choose one category?",
+        "Will a free-text response still mean the same thing after an analyst codes it?"
+      ],
       "relationships": {
         "disciplines": [
           "interaction-design",
@@ -1086,13 +1273,21 @@
     },
     "optimization-or-exploration": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A team with limited time must choose between refining a working path and exploring a different way to meet the need."
+      ],
       "backlinks": {},
       "guiding_question": "When should a team stop testing variations and reconsider the offer itself?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A test of existing variants leaves untried alternatives open.",
+        "An option that helps visitors may demand more work than staff can support."
+      ],
       "path": "tensions/optimization-or-exploration.md",
-      "questions": [],
+      "questions": [
+        "Should we improve the checkout or change what people can buy?",
+        "When should more clicks without higher attendance make us reconsider a ticket offer?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions"
@@ -1119,7 +1314,9 @@
     },
     "participant-recruitment": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A study depends on participants who have performed a particular activity or have access to specific tools."
+      ],
       "backlinks": {
         "methods": [
           "usability-testing",
@@ -1128,9 +1325,16 @@
       },
       "guiding_question": "Who could give us direct evidence about this activity?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Returning participants may know too much to represent first use.",
+        "A convenient channel can leave a whole group unrepresented. Narrow the claim or recruit elsewhere."
+      ],
       "path": "methods/participant-recruitment.md",
-      "questions": [],
+      "questions": [
+        "Which screening questions distinguish recent experience from interest in the subject?",
+        "Which visitors might we exclude if we recruit through a membership list?",
+        "How can we reach prospective customers who never visit our current site?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -1153,7 +1357,9 @@
     },
     "persona-creation": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "Repeated observations connect people’s goals or circumstances to different design choices."
+      ],
       "backlinks": {
         "methods": [
           "four-ds-of-design-ethnography"
@@ -1161,9 +1367,15 @@
       },
       "guiding_question": "Which differences among people would actually change what we design?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Without firsthand evidence a profile remains a hypothesis.",
+        "Decorative details can suggest distinctions that the research never established."
+      ],
       "path": "methods/persona-creation.md",
-      "questions": [],
+      "questions": [
+        "When do differences in behavior justify separate personas?",
+        "How much detail does a team need to compare designs for newcomers and regulars?"
+      ],
       "relationships": {
         "concepts": [
           "mental-models",
@@ -1189,13 +1401,21 @@
     },
     "power-mapping": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "Some choices remain negotiable and the team can change who has authority over them."
+      ],
       "backlinks": {},
       "guiding_question": "Who lives with the consequences yet has little say in the decision?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Meeting attendance alone gives little indication of interest or influence.",
+        "A fixed decision limits the commitments a team can honestly offer."
+      ],
       "path": "methods/power-mapping.md",
-      "questions": [],
+      "questions": [
+        "How can people affected by a proposal gain influence over it?",
+        "Did the team deliver on its promise to let participants decide?"
+      ],
       "relationships": {
         "concepts": [
           "choice-architecture",
@@ -1219,13 +1439,21 @@
     },
     "public-health-funding-meetings": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A group repeatedly funds familiar priorities and can change the order of discussion or how participants prepare."
+      ],
       "backlinks": {},
       "guiding_question": "How could a group consider emerging needs before last year’s allocations set the agenda?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Preparation, agenda, timing and seating changed together. Their individual effects remain uncertain.",
+        "The account leaves the effect on health outcomes open."
+      ],
       "path": "case-studies/public-health-funding-meetings.md",
-      "questions": [],
+      "questions": [
+        "How did a public health group separate discussion of needs from the budget debate?",
+        "Can we attribute a change in participation to the arrangement of the meeting room?"
+      ],
       "relationships": {
         "concepts": [
           "cognitive-bias",
@@ -1245,7 +1473,9 @@
     },
     "question-reframing": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "The brief names a solution before the team has explored other ways to achieve the outcome."
+      ],
       "backlinks": {
         "methods": [
           "8-up"
@@ -1253,9 +1483,15 @@
       },
       "guiding_question": "Which useful alternatives have we ruled out by how we asked the question?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Even an open question can assume consent. Check whether the project should go ahead.",
+        "A broader question loses value when it drops the circumstances of the original need."
+      ],
       "path": "methods/question-reframing.md",
-      "questions": [],
+      "questions": [
+        "How do we turn a feature request into an open design question?",
+        "When does broadening a brief erase a constraint that matters to the people involved?"
+      ],
       "relationships": {
         "concepts": [
           "framing-effect"
@@ -1277,13 +1513,21 @@
     },
     "rare-barriers": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "An important task failed for someone who used a route few other participants tried."
+      ],
       "backlinks": {},
       "guiding_question": "Does the obstacle follow the access condition, the task or a transient fault?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A single failure cannot establish prevalence or identify the precise cause.",
+        "A temporary service outage could affect several input methods. Check the service state before blaming the interaction."
+      ],
       "path": "insights/rare-barriers.md",
-      "questions": [],
+      "questions": [
+        "Should we investigate an accessibility barrier if only one participant encountered it?",
+        "Which participants belong in the denominator when only some used a keyboard?"
+      ],
       "relationships": {
         "concepts": [
           "research-bias",
@@ -1303,13 +1547,21 @@
     },
     "readability-audit": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A reader can attempt a task with a checkable answer after giving a first impression of the material."
+      ],
       "backlinks": {},
       "guiding_question": "Does the content discourage people before they start, or fail them once they begin?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Changing the amount of information alongside the layout obscures which change helped.",
+        "A comprehension check leaves the accuracy of the underlying information open."
+      ],
       "path": "methods/readability-audit.md",
-      "questions": [],
+      "questions": [
+        "How can we test whether readers understand instructions that look easy?",
+        "How do we compare two layouts while keeping the information constant?"
+      ],
       "relationships": {
         "concepts": [
           "cognitive-fluency"
@@ -1335,13 +1587,21 @@
     },
     "red-team-blue-team": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "The team can share its assumptions with another group and still revise or abandon the proposal."
+      ],
       "backlinks": {},
       "guiding_question": "What would we expect to see if our preferred explanation were wrong?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Critique cannot establish how frequently a predicted failure occurs.",
+        "An independent review leaves questions about decision rights to the people involved."
+      ],
       "path": "methods/red-team-blue-team.md",
-      "questions": [],
+      "questions": [
+        "Who could challenge an early design independently of the people who made it?",
+        "How do we turn objections from a critique into checks before launch?"
+      ],
       "relationships": {
         "concepts": [
           "cognitive-bias",
@@ -1367,13 +1627,21 @@
     },
     "requirements-synthesis": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "Interviews reveal competing priorities and someone can resolve scope or resource questions."
+      ],
       "backlinks": {},
       "guiding_question": "What would count as success, and what has the team agreed to deliver?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Agreement among stakeholders leaves the outcome for users untested.",
+        "A distinctive quotation may identify a participant even after removing their name."
+      ],
       "path": "methods/requirements-synthesis.md",
-      "questions": [],
+      "questions": [
+        "How can we turn conflicting stakeholder requests into a shared scope?",
+        "How will we tell whether delivering the requested feature solves the original problem?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions"
@@ -1395,7 +1663,9 @@
     },
     "research-bias": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "Recruitment, observation or interpretation may systematically favor a particular conclusion."
+      ],
       "backlinks": {
         "concepts": [
           "ab-testing",
@@ -1423,9 +1693,16 @@
       },
       "guiding_question": "What about this study might have produced the answer we hoped to hear?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A sample that misses newcomers may still fit a study of membership renewal.",
+        "Differences between groups may reflect other conditions such as the route each took."
+      ],
       "path": "concepts/research-bias.md",
-      "questions": [],
+      "questions": [
+        "Could leading questions have made our preferred answer easier to give?",
+        "Whose experience is missing if we interview only returning customers?",
+        "If everyone in a group agreed in public, what can we infer about their private habits?"
+      ],
       "relationships": {
         "disciplines": [
           "user-research"
@@ -1442,13 +1719,21 @@
     },
     "research-planning": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A decision is still open and findings can reach the people responsible before the deadline."
+      ],
       "backlinks": {},
       "guiding_question": "Which uncertainty is worth investigating before we commit?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Recruiting participants serves little purpose when no plausible result could change the decision.",
+        "Sensitive work may require specialist support."
+      ],
       "path": "methods/research-planning.md",
-      "questions": [],
+      "questions": [
+        "How can we fit an investigation into a short release cycle?",
+        "What should we rehearse before the first research session?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -1471,7 +1756,9 @@
     },
     "research-questions": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "Several explanations of an episode would lead the team to make different design choices."
+      ],
       "backlinks": {
         "concepts": [
           "ab-testing",
@@ -1502,9 +1789,15 @@
       },
       "guiding_question": "What could we learn that would change what we design next?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Asking about an imagined future choice can suggest the answer.",
+        "A recalled account may be too indirect when the question concerns finding a specific control."
+      ],
       "path": "concepts/research-questions.md",
-      "questions": [],
+      "questions": [
+        "How do we turn a proposed feature into something we can investigate?",
+        "Why should a participant hear a different question from the one guiding our study?"
+      ],
       "relationships": {
         "disciplines": [
           "user-research"
@@ -1520,7 +1813,9 @@
     },
     "research-synthesis": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "The team has authorized qualitative records and needs to separate observations from explanations and recommendations."
+      ],
       "backlinks": {
         "methods": [
           "four-ds-of-design-ethnography"
@@ -1528,9 +1823,15 @@
       },
       "guiding_question": "What have we learned that changes the decision, and how can someone check it?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A recurring pattern in session notes cannot establish its prevalence in a wider population.",
+        "An unexpected observation within scope may warrant revising the explanation."
+      ],
       "path": "methods/research-synthesis.md",
-      "questions": [],
+      "questions": [
+        "How can a reader trace a recommendation back to the interviews that support it?",
+        "What should we do with a session that contradicts the main finding?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -1595,7 +1896,9 @@
     },
     "scenario-writing": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A documented goal can anchor a comparison of different designs under the same circumstances."
+      ],
       "backlinks": {
         "methods": [
           "four-ds-of-design-ethnography",
@@ -1604,9 +1907,15 @@
       },
       "guiding_question": "What must someone be able to accomplish when this situation arises?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Invented details that connect events remain assumptions.",
+        "Naming a control or route in the prompt can hide a problem with finding it."
+      ],
       "path": "methods/scenario-writing.md",
-      "questions": [],
+      "questions": [
+        "How do we turn a real episode into a realistic task for a usability test?",
+        "Which details give participants clues about the route we expect them to take?"
+      ],
       "relationships": {
         "concepts": [
           "mental-models"
@@ -1628,7 +1937,9 @@
     },
     "speculative-design": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A proposed capability can serve people with conflicting interests and the team can still change the design."
+      ],
       "backlinks": {
         "methods": [
           "red-team-blue-team"
@@ -1636,9 +1947,15 @@
       },
       "guiding_question": "What could people do with this capability once their interests differ from ours?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A convincing story provides no estimate of how likely the event is.",
+        "A documented present-day task calls for a scenario grounded in observed circumstances."
+      ],
       "path": "methods/speculative-design.md",
-      "questions": [],
+      "questions": [
+        "How might someone use a feature to cause harm even when it works as intended?",
+        "What could we change today to prevent a plausible future misuse?"
+      ],
       "relationships": {
         "concepts": [
           "choice-architecture",
@@ -1705,7 +2022,9 @@
     },
     "stakeholder-interviews": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "The team needs to understand how approvals, resources and incentives shape the work."
+      ],
       "backlinks": {
         "methods": [
           "goal-alignment"
@@ -1713,9 +2032,15 @@
       },
       "guiding_question": "Who can enable or prevent the change, and what will it mean for their work?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A group interview can leave quieter colleagues unheard. Offer a private follow-up.",
+        "An inferred interest still needs confirmation from the person concerned."
+      ],
       "path": "methods/stakeholder-interviews.md",
-      "questions": [],
+      "questions": [
+        "Who could block the project and what would they risk by supporting it?",
+        "How can we uncover disagreements between managers and frontline staff about success?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -1738,13 +2063,21 @@
     },
     "support-request-analysis": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "People contact support after a breakdown and their language can guide a follow-up investigation."
+      ],
       "backlinks": {},
       "guiding_question": "Which goal was interrupted before the customer proposed a solution?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "People who contact support represent only part of the affected audience.",
+        "Staff recollections and a customer’s suggested fix both need checking against the actual task."
+      ],
       "path": "methods/support-request-analysis.md",
-      "questions": [],
+      "questions": [
+        "How do we find the original task behind customer requests for a new feature?",
+        "What can we learn if support staff can describe incidents but cannot share tickets?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -1769,14 +2102,24 @@
       "type": "method"
     },
     "swot-analysis": {
-      "aliases": [],
-      "applies_when": [],
+      "aliases": [
+        "SWOT"
+      ],
+      "applies_when": [
+        "The team has evidence about its capabilities and the alternatives available to a specific audience."
+      ],
       "backlinks": {},
       "guiding_question": "Which need are we equipped to serve, and what could undermine that advantage?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Filling the four categories leaves demand unproven.",
+        "A competitor’s public offering can conceal the resources required to operate it."
+      ],
       "path": "methods/swot-analysis.md",
-      "questions": [],
+      "questions": [
+        "How do internal strengths and weaknesses interact with external opportunities and threats?",
+        "Which opportunity can the team test with the resources it has today?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions"
@@ -1798,13 +2141,21 @@
     },
     "task-analysis": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A real episode can reveal decisions and dependencies beyond the screens in a proposed flow."
+      ],
       "backlinks": {},
       "guiding_question": "What must be true at each step for someone to finish the real task?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "One successful path may hide branches or interruptions.",
+        "For handoffs between staff roles, examine the operational workflow as well."
+      ],
       "path": "methods/task-analysis.md",
-      "questions": [],
+      "questions": [
+        "Where does a buyer need information from another person before continuing checkout?",
+        "Which steps must survive a pause or a change of device?"
+      ],
       "relationships": {
         "concepts": [
           "mental-models"
@@ -1826,13 +2177,21 @@
     },
     "task-boundaries": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A transaction ends in the interface while the person or a recipient may still need to complete another step."
+      ],
       "backlinks": {},
       "guiding_question": "Where do people themselves consider the task complete?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A test that stops at confirmation can answer a narrow payment question but leaves retrieval untested.",
+        "People who always arrive together may have no need to transfer tickets."
+      ],
       "path": "insights/task-boundaries.md",
-      "questions": [],
+      "questions": [
+        "Does a successful payment mean everyone in the group can use their tickets?",
+        "How do we check whether a handoff shifts extra work to the buyer?"
+      ],
       "relationships": {
         "concepts": [
           "mental-models",
@@ -1851,8 +2210,12 @@
       "type": "insight"
     },
     "usability-testing": {
-      "aliases": [],
-      "applies_when": [],
+      "aliases": [
+        "Usability test"
+      ],
+      "applies_when": [
+        "A participant can attempt a realistic task on a specific version of a design and the team can observe what happens."
+      ],
       "backlinks": {
         "methods": [
           "readability-audit"
@@ -1860,9 +2223,15 @@
       },
       "guiding_question": "Can the intended audience complete a specific task without help?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "Completion in a session leaves open whether someone would choose the product.",
+        "An initial encounter tells us little about what a person will remember after a long break."
+      ],
       "path": "methods/usability-testing.md",
-      "questions": [],
+      "questions": [
+        "How can we tell where first-time visitors get stuck in a prototype?",
+        "Should we count a task as successful if the moderator gave a hint?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -1890,7 +2259,9 @@
     },
     "user-interviews": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A participant can recall a recent event and describe their priorities in their own words."
+      ],
       "backlinks": {
         "methods": [
           "contextual-inquiry",
@@ -1899,9 +2270,15 @@
       },
       "guiding_question": "How did this person reach a decision on a recent occasion?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A detailed account can still reflect hindsight.",
+        "When the physical sequence matters, observe the activity in context."
+      ],
       "path": "methods/user-interviews.md",
-      "questions": [],
+      "questions": [
+        "How can I get a customer to describe the last time they bought something?",
+        "What follow-up might reveal who else helped make the choice?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions",
@@ -1929,8 +2306,12 @@
       "type": "method"
     },
     "user-research": {
-      "aliases": [],
-      "applies_when": [],
+      "aliases": [
+        "UX research"
+      ],
+      "applies_when": [
+        "Several explanations of a difficulty would lead to different design changes."
+      ],
       "backlinks": {
         "disciplines": [
           "ab-testing",
@@ -1975,9 +2356,15 @@
       },
       "guiding_question": "What would we need to observe to decide whether a price label helps a shopper make an informed choice?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A test of perceived value cannot establish whether shoppers know the amount due.",
+        "Experienced customers may recognize a promotion that newcomers misunderstand."
+      ],
       "path": "disciplines/user-research.md",
-      "questions": [],
+      "questions": [
+        "Where should I start to understand how people make a choice in a product?",
+        "How do I choose between asking about a past purchase and observing a shopper compare prices?"
+      ],
       "relationships": {
         "sources": [
           "just-enough-research-2013",
@@ -1991,7 +2378,9 @@
     },
     "web-analytics": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "The team can verify recorded events, define an eligible audience and compare counts and rates over time."
+      ],
       "backlinks": {
         "methods": [
           "optimization-or-exploration"
@@ -1999,9 +2388,15 @@
       },
       "guiding_question": "Which part of a journey merits a closer look?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A single page visit may satisfy the visitor’s goal.",
+        "A before-and-after comparison cannot separate a redesign from a campaign running at the same time."
+      ],
       "path": "methods/web-analytics.md",
-      "questions": [],
+      "questions": [
+        "Where are visitors dropping out of the conversion funnel?",
+        "Could a change in traffic sources explain a fall in sign-ups?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions"
@@ -2023,13 +2418,21 @@
     },
     "workflow-mapping": {
       "aliases": [],
-      "applies_when": [],
+      "applies_when": [
+        "A team can compare a recent operational episode with a proposed sequence of responsibilities."
+      ],
       "backlinks": {},
       "guiding_question": "Who has to do what before the service can keep its promise?",
       "human_reviewed": false,
-      "limitations": [],
+      "limitations": [
+        "A proposed map describes an agreement that still needs testing.",
+        "A clean path can hide rework and exceptions. Check it with the people performing the work."
+      ],
       "path": "methods/workflow-mapping.md",
-      "questions": [],
+      "questions": [
+        "Which handoffs between staff will change when the service launches?",
+        "Who can authorize publication when the usual approver is away?"
+      ],
       "relationships": {
         "concepts": [
           "research-questions"

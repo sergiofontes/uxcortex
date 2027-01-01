@@ -4,6 +4,15 @@ type: concept
 title: Research Bias
 disciplines: [user-research]
 sources: [just-enough-research-2013, design-for-cognitive-bias-2020]
+questions:
+  - Could leading questions have made our preferred answer easier to give?
+  - Whose experience is missing if we interview only returning customers?
+  - If everyone in a group agreed in public, what can we infer about their private habits?
+applies_when:
+  - Recruitment, observation or interpretation may systematically favor a particular conclusion.
+limitations:
+  - A sample that misses newcomers may still fit a study of membership renewal.
+  - Differences between groups may reflect other conditions such as the route each took.
 review_status: draft
 human_reviewed: false
 ---

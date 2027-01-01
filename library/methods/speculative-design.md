@@ -6,6 +6,14 @@ disciplines: [interaction-design]
 concepts: [choice-architecture, cognitive-bias]
 sources: [design-for-cognitive-bias-2020]
 works: [design-for-cognitive-bias]
+questions:
+  - How might someone use a feature to cause harm even when it works as intended?
+  - What could we change today to prevent a plausible future misuse?
+applies_when:
+  - A proposed capability can serve people with conflicting interests and the team can still change the design.
+limitations:
+  - A convincing story provides no estimate of how likely the event is.
+  - A documented present-day task calls for a scenario grounded in observed circumstances.
 review_status: draft
 human_reviewed: false
 ---

@@ -7,6 +7,14 @@ concepts: [cognitive-fluency]
 methods: [usability-testing]
 sources: [design-for-cognitive-bias-2020]
 works: [design-for-cognitive-bias]
+questions:
+  - How can we test whether readers understand instructions that look easy?
+  - How do we compare two layouts while keeping the information constant?
+applies_when:
+  - A reader can attempt a task with a checkable answer after giving a first impression of the material.
+limitations:
+  - Changing the amount of information alongside the layout obscures which change helped.
+  - A comprehension check leaves the accuracy of the underlying information open.
 review_status: draft
 human_reviewed: false
 ---

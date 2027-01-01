@@ -4,6 +4,14 @@ type: concept
 title: Notational Bias
 disciplines: [interaction-design, user-research]
 sources: [design-for-cognitive-bias-2020]
+questions:
+  - What gets lost when a form forces people to choose one category?
+  - Will a free-text response still mean the same thing after an analyst codes it?
+applies_when:
+  - A form, classification scheme or report may erase distinctions that affect a later decision.
+limitations:
+  - A single selection can be appropriate for an immediate choice such as where to send one receipt.
+  - Collecting more detail can expose personal information the decision never required.
 review_status: draft
 human_reviewed: false
 ---

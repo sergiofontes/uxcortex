@@ -3,6 +3,14 @@ id: requirements-synthesis
 type: method
 title: Requirements Synthesis
 sources: [just-enough-research-2013]
+questions:
+  - How can we turn conflicting stakeholder requests into a shared scope?
+  - How will we tell whether delivering the requested feature solves the original problem?
+applies_when:
+  - Interviews reveal competing priorities and someone can resolve scope or resource questions.
+limitations:
+  - Agreement among stakeholders leaves the outcome for users untested.
+  - A distinctive quotation may identify a participant even after removing their name.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

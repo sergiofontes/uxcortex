@@ -9,6 +9,14 @@ disciplines: [user-research]
 sources: [just-enough-research-2013]
 source_access: full
 edition_consulted: "A Book Apart, 2013"
+questions:
+  - How does Hall use the cost of being wrong to set research priorities?
+  - Which sections help a small team choose a method and trace a finding back to evidence?
+applies_when:
+  - A team needs to plan an investigation under time pressure and explain how its findings affect a decision.
+limitations:
+  - The proposed exercises illustrate study designs and supply no participant results.
+  - Finding a barrier in a small study leaves its frequency and effect on conversion open.
 review_status: draft
 human_reviewed: false
 ---

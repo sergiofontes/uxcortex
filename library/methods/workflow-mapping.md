@@ -3,6 +3,14 @@ id: workflow-mapping
 type: method
 title: Workflow Mapping
 sources: [just-enough-research-2013]
+questions:
+  - Which handoffs between staff will change when the service launches?
+  - Who can authorize publication when the usual approver is away?
+applies_when:
+  - A team can compare a recent operational episode with a proposed sequence of responsibilities.
+limitations:
+  - A proposed map describes an agreement that still needs testing.
+  - A clean path can hide rework and exceptions. Check it with the people performing the work.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

@@ -3,6 +3,14 @@ id: research-synthesis
 type: method
 title: Research Synthesis and Reporting
 sources: [just-enough-research-2013]
+questions:
+  - How can a reader trace a recommendation back to the interviews that support it?
+  - What should we do with a session that contradicts the main finding?
+applies_when:
+  - The team has authorized qualitative records and needs to separate observations from explanations and recommendations.
+limitations:
+  - A recurring pattern in session notes cannot establish its prevalence in a wider population.
+  - An unexpected observation within scope may warrant revising the explanation.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

@@ -3,6 +3,14 @@ id: support-request-analysis
 type: method
 title: Support Request Analysis
 sources: [just-enough-research-2013]
+questions:
+  - How do we find the original task behind customer requests for a new feature?
+  - What can we learn if support staff can describe incidents but cannot share tickets?
+applies_when:
+  - People contact support after a breakdown and their language can guide a follow-up investigation.
+limitations:
+  - People who contact support represent only part of the affected audience.
+  - Staff recollections and a customer’s suggested fix both need checking against the actual task.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

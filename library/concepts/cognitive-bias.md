@@ -4,6 +4,14 @@ type: concept
 title: Cognitive Bias
 disciplines: [interaction-design, user-research]
 sources: [design-for-cognitive-bias-2020]
+questions:
+  - When might a mental shortcut lead us to credit a redesign for an unrelated improvement?
+  - Does knowing about a bias keep it from influencing our judgment?
+applies_when:
+  - A salient cue or a preferred explanation could outweigh evidence for another account.
+limitations:
+  - A broken interaction can explain a failure without a psychological account.
+  - An observed effect of awareness in one task may fail to transfer to another.
 review_status: draft
 human_reviewed: false
 ---

@@ -3,6 +3,16 @@ id: mental-model-diagramming
 type: method
 title: Mental Model Diagramming
 sources: [just-enough-research-2013]
+aliases:
+  - Mental model diagram
+questions:
+  - How can we map gaps between user activities and the features we offer?
+  - What might we group together if we set aside the existing navigation?
+applies_when:
+  - Research notes describe actions and expectations for a particular audience across several accounts.
+limitations:
+  - The diagram represents the team’s interpretation. Individual expectations may differ.
+  - Proposed groupings need a findability check before they become navigation.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

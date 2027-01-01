@@ -5,6 +5,14 @@ title: A Missing Response Can Be an Outcome of the Design
 concepts: [research-bias, cognitive-bias, notational-bias]
 sources: [design-for-cognitive-bias-2020]
 works: [design-for-cognitive-bias]
+questions:
+  - Does a lack of complaints mean people had no trouble?
+  - Who stays silent if reporting a problem requires signing in or speaking in front of a manager?
+applies_when:
+  - The channel for collecting feedback may exclude people who experience the failure or make responding risky.
+limitations:
+  - More reports after a channel change can reflect easier reporting.
+  - People may have nothing to report or prefer to decline. Respect that choice.
 review_status: draft
 human_reviewed: false
 ---

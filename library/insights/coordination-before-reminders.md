@@ -2,6 +2,14 @@
 id: coordination-before-reminders
 type: insight
 title: A Missed Plan May Be a Coordination Problem
+questions:
+  - Would a reminder help a family still waiting for someone to confirm a date?
+  - How could we distinguish a forgotten plan from a breakdown in coordination?
+applies_when:
+  - A shared activity falls through and the team is considering reminders before it knows where planning stopped.
+limitations:
+  - Coordination is a possible explanation drawn from a fictional example.
+  - Someone who already chose a date alone may gain little from an extra sharing step.
 review_status: draft
 human_reviewed: false
 concepts: [research-questions, mental-models]

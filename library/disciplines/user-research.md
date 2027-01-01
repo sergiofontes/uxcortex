@@ -3,6 +3,16 @@ id: user-research
 type: discipline
 title: User Research
 sources: [just-enough-research-2013, design-for-cognitive-bias-2020]
+aliases:
+  - UX research
+questions:
+  - Where should I start to understand how people make a choice in a product?
+  - How do I choose between asking about a past purchase and observing a shopper compare prices?
+applies_when:
+  - Several explanations of a difficulty would lead to different design changes.
+limitations:
+  - A test of perceived value cannot establish whether shoppers know the amount due.
+  - Experienced customers may recognize a promotion that newcomers misunderstand.
 review_status: draft
 human_reviewed: false
 ---

@@ -3,6 +3,14 @@ id: scenario-writing
 type: method
 title: Scenario Writing
 sources: [just-enough-research-2013]
+questions:
+  - How do we turn a real episode into a realistic task for a usability test?
+  - Which details give participants clues about the route we expect them to take?
+applies_when:
+  - A documented goal can anchor a comparison of different designs under the same circumstances.
+limitations:
+  - Invented details that connect events remain assumptions.
+  - Naming a control or route in the prompt can hide a problem with finding it.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

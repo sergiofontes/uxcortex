@@ -3,6 +3,14 @@ id: competitive-audit
 type: method
 title: Competitive Audit
 sources: [just-enough-research-2013]
+questions:
+  - Which habits could someone keep instead of switching to our product?
+  - How do we compare a competitor’s feature with the way customers solve the problem today?
+applies_when:
+  - Several services or activities compete for the same goal and the team needs a basis for comparison.
+limitations:
+  - A public interface reveals little about why its makers chose a feature.
+  - A task benchmark requires comparable goals and starting conditions.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

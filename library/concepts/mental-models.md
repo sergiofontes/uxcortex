@@ -4,6 +4,14 @@ type: concept
 title: Mental Models
 disciplines: [user-research, interaction-design]
 sources: [just-enough-research-2013, design-for-cognitive-bias-2020]
+questions:
+  - Why might someone mistake saving an event for reserving a seat?
+  - How can we check whether a familiar label leads people to predict the wrong result?
+applies_when:
+  - A feature behaves as specified but people expect a different outcome based on prior experience.
+limitations:
+  - A person who understands a policy may still struggle to find the next step.
+  - A diagram across several accounts may hide differences between individuals.
 review_status: draft
 human_reviewed: false
 ---

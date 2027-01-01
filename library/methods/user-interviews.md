@@ -3,6 +3,14 @@ id: user-interviews
 type: method
 title: User Interviews
 sources: [just-enough-research-2013, design-for-cognitive-bias-2020]
+questions:
+  - How can I get a customer to describe the last time they bought something?
+  - What follow-up might reveal who else helped make the choice?
+applies_when:
+  - A participant can recall a recent event and describe their priorities in their own words.
+limitations:
+  - A detailed account can still reflect hindsight.
+  - When the physical sequence matters, observe the activity in context.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research, design-for-cognitive-bias]

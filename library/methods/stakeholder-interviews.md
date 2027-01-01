@@ -3,6 +3,14 @@ id: stakeholder-interviews
 type: method
 title: Stakeholder Interviews
 sources: [just-enough-research-2013]
+questions:
+  - Who could block the project and what would they risk by supporting it?
+  - How can we uncover disagreements between managers and frontline staff about success?
+applies_when:
+  - The team needs to understand how approvals, resources and incentives shape the work.
+limitations:
+  - A group interview can leave quieter colleagues unheard. Offer a private follow-up.
+  - An inferred interest still needs confirmation from the person concerned.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

@@ -3,6 +3,14 @@ id: research-planning
 type: method
 title: Research Planning
 sources: [just-enough-research-2013]
+questions:
+  - How can we fit an investigation into a short release cycle?
+  - What should we rehearse before the first research session?
+applies_when:
+  - A decision is still open and findings can reach the people responsible before the deadline.
+limitations:
+  - Recruiting participants serves little purpose when no plausible result could change the decision.
+  - Sensitive work may require specialist support.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

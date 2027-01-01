@@ -4,6 +4,14 @@ type: concept
 title: Framing Effect
 disciplines: [interaction-design, user-research]
 sources: [design-for-cognitive-bias-2020]
+questions:
+  - Can wording change a preference when the underlying facts stay the same?
+  - Which alternatives does our brief exclude by taking a decision for granted?
+applies_when:
+  - Two descriptions emphasize different attributes or one version of a question presumes agreement.
+limitations:
+  - If a discussion also introduced new evidence, a change of mind cannot be attributed to wording alone.
+  - Expanding a question may delay a well-understood repair.
 review_status: draft
 human_reviewed: false
 ---

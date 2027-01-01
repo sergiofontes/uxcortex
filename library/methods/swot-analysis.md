@@ -3,6 +3,16 @@ id: swot-analysis
 type: method
 title: SWOT Analysis
 sources: [just-enough-research-2013]
+aliases:
+  - SWOT
+questions:
+  - How do internal strengths and weaknesses interact with external opportunities and threats?
+  - Which opportunity can the team test with the resources it has today?
+applies_when:
+  - The team has evidence about its capabilities and the alternatives available to a specific audience.
+limitations:
+  - Filling the four categories leaves demand unproven.
+  - A competitor’s public offering can conceal the resources required to operate it.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

@@ -4,6 +4,9 @@ type: author
 name: David Dylan Thomas
 disciplines: [interaction-design, user-research]
 sources: [design-for-cognitive-bias-2020]
+questions:
+  - How does Thomas connect content strategy with the power to make decisions?
+  - Which collaborative techniques does Thomas describe for generating and challenging design ideas?
 review_status: draft
 human_reviewed: false
 ---

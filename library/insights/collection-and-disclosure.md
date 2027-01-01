@@ -5,6 +5,14 @@ title: Collecting a Fact and Showing It Are Separate Decisions
 concepts: [notational-bias, choice-architecture]
 sources: [design-for-cognitive-bias-2020]
 works: [design-for-cognitive-bias]
+questions:
+  - Can we check for unequal outcomes without showing sensitive details to reviewers?
+  - When would removing context erase evidence of someone’s qualifications?
+applies_when:
+  - A service uses personal information for both individual assessments and an audit of outcomes across groups.
+limitations:
+  - A linked profile or a report on a small group may reveal details the service promised to withhold.
+  - An apparently balanced shortlist leaves earlier exclusion open.
 review_status: draft
 human_reviewed: false
 ---

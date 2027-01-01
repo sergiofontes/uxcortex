@@ -6,6 +6,14 @@ disciplines: [interaction-design]
 concepts: [framing-effect]
 sources: [design-for-cognitive-bias-2020]
 works: [design-for-cognitive-bias]
+questions:
+  - How do we turn a feature request into an open design question?
+  - When does broadening a brief erase a constraint that matters to the people involved?
+applies_when:
+  - The brief names a solution before the team has explored other ways to achieve the outcome.
+limitations:
+  - Even an open question can assume consent. Check whether the project should go ahead.
+  - A broader question loses value when it drops the circumstances of the original need.
 review_status: draft
 human_reviewed: false
 ---

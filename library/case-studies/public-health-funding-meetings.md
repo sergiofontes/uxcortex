@@ -5,6 +5,14 @@ title: Redesigning a Public Health Funding Meeting
 methods: [8-up]
 concepts: [cognitive-bias, choice-architecture]
 sources: [design-for-cognitive-bias-2020]
+questions:
+  - How did a public health group separate discussion of needs from the budget debate?
+  - Can we attribute a change in participation to the arrangement of the meeting room?
+applies_when:
+  - A group repeatedly funds familiar priorities and can change the order of discussion or how participants prepare.
+limitations:
+  - Preparation, agenda, timing and seating changed together. Their individual effects remain uncertain.
+  - The account leaves the effect on health outcomes open.
 review_status: draft
 human_reviewed: false
 ---

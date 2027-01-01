@@ -6,6 +6,14 @@ disciplines: [user-research, interaction-design]
 concepts: [choice-architecture, research-bias]
 sources: [design-for-cognitive-bias-2020]
 works: [design-for-cognitive-bias]
+questions:
+  - How can people affected by a proposal gain influence over it?
+  - Did the team deliver on its promise to let participants decide?
+applies_when:
+  - Some choices remain negotiable and the team can change who has authority over them.
+limitations:
+  - Meeting attendance alone gives little indication of interest or influence.
+  - A fixed decision limits the commitments a team can honestly offer.
 review_status: draft
 human_reviewed: false
 ---

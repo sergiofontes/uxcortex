@@ -7,6 +7,14 @@ concepts: [research-bias, cognitive-bias]
 methods: [affinity-diagramming]
 sources: [design-for-cognitive-bias-2020]
 works: [design-for-cognitive-bias]
+questions:
+  - How can a team collect candid feedback before the manager gives a verdict?
+  - When should we invite people to describe a difficult incident in separate sessions?
+applies_when:
+  - People who worked on the same project can contribute privately and correct the facilitator’s summary.
+limitations:
+  - Handwriting or a distinctive incident may identify the author of an unsigned comment.
+  - Silence gives little evidence about whether participants felt safe speaking up.
 review_status: draft
 human_reviewed: false
 ---

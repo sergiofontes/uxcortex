@@ -4,6 +4,14 @@ type: concept
 title: Choice Architecture
 disciplines: [interaction-design]
 sources: [design-for-cognitive-bias-2020]
+questions:
+  - Could the order of options make one appear more authoritative?
+  - How can we tell whether people realize they can skip an email field?
+applies_when:
+  - Grouping, prominence or the effort required to decline could steer people toward a choice.
+limitations:
+  - A screenshot can show the arrangement of options. Its effect on someone’s interpretation needs a separate check.
+  - A familiar cue can carry different meanings across settings.
 review_status: draft
 human_reviewed: false
 ---

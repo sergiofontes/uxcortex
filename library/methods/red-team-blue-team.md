@@ -7,6 +7,14 @@ concepts: [cognitive-bias, research-bias]
 methods: [speculative-design]
 sources: [design-for-cognitive-bias-2020]
 works: [design-for-cognitive-bias]
+questions:
+  - Who could challenge an early design independently of the people who made it?
+  - How do we turn objections from a critique into checks before launch?
+applies_when:
+  - The team can share its assumptions with another group and still revise or abandon the proposal.
+limitations:
+  - Critique cannot establish how frequently a predicted failure occurs.
+  - An independent review leaves questions about decision rights to the people involved.
 review_status: draft
 human_reviewed: false
 ---

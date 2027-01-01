@@ -2,6 +2,14 @@
 id: rare-barriers
 type: insight
 title: A Rare Failure Can Expose a Missing Test Condition
+questions:
+  - Should we investigate an accessibility barrier if only one participant encountered it?
+  - Which participants belong in the denominator when only some used a keyboard?
+applies_when:
+  - An important task failed for someone who used a route few other participants tried.
+limitations:
+  - A single failure cannot establish prevalence or identify the precise cause.
+  - A temporary service outage could affect several input methods. Check the service state before blaming the interaction.
 review_status: draft
 human_reviewed: false
 concepts: [research-bias, research-questions]

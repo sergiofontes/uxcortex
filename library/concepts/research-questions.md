@@ -4,6 +4,14 @@ type: concept
 title: Research Questions
 disciplines: [user-research]
 sources: [just-enough-research-2013]
+questions:
+  - How do we turn a proposed feature into something we can investigate?
+  - Why should a participant hear a different question from the one guiding our study?
+applies_when:
+  - Several explanations of an episode would lead the team to make different design choices.
+limitations:
+  - Asking about an imagined future choice can suggest the answer.
+  - A recalled account may be too indirect when the question concerns finding a specific control.
 review_status: draft
 human_reviewed: false
 ---

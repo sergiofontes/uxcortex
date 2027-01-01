@@ -3,6 +3,16 @@ id: usability-testing
 type: method
 title: Usability Testing
 sources: [just-enough-research-2013]
+aliases:
+  - Usability test
+questions:
+  - How can we tell where first-time visitors get stuck in a prototype?
+  - Should we count a task as successful if the moderator gave a hint?
+applies_when:
+  - A participant can attempt a realistic task on a specific version of a design and the team can observe what happens.
+limitations:
+  - Completion in a session leaves open whether someone would choose the product.
+  - An initial encounter tells us little about what a person will remember after a long break.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

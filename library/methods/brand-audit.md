@@ -3,6 +3,14 @@ id: brand-audit
 type: method
 title: Brand Audit
 sources: [just-enough-research-2013]
+questions:
+  - Will people recognize our icon when it appears without the company name?
+  - Where does the promise in our copy conflict with the service policy?
+applies_when:
+  - A team can compare its intended identity with concrete examples across customer touchpoints.
+limitations:
+  - Internal agreement about the brand leaves customer expectations untested.
+  - Recognition beside a logo or name may tell little about an icon displayed alone.
 review_status: draft
 human_reviewed: false
 works: [just-enough-research]

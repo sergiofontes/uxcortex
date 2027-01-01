@@ -2,6 +2,14 @@
 id: interviews-can-change-work
 type: insight
 title: Interviews Can Change the Work They Describe
+questions:
+  - Did our interviews prompt departments to agree on a new handoff?
+  - How do we check whether a reported approval process was already in use?
+applies_when:
+  - Colleagues reconcile their expectations during a study and later accounts differ from earlier ones.
+limitations:
+  - Agreement after an interview cannot establish that the conversation caused a change.
+  - Different words may describe the same practice. Compare dated examples of actual work.
 review_status: draft
 human_reviewed: false
 concepts: [research-bias, research-questions]

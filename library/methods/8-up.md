@@ -7,6 +7,14 @@ concepts: [framing-effect, cognitive-bias]
 methods: [question-reframing]
 sources: [design-for-cognitive-bias-2020]
 works: [design-for-cognitive-bias]
+questions:
+  - How can eight colleagues develop ideas before anyone pitches to the room?
+  - Which objections did we lose when pairs combined their proposals?
+applies_when:
+  - A workshop needs one candidate to test and participants have different levels of authority.
+limitations:
+  - Consensus can hide a risk that one person identified. Preserve independent judgments when the decision depends on them.
+  - A short writing round can exclude contributors who need more time or another format.
 review_status: draft
 human_reviewed: false
 ---

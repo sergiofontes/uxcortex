@@ -7,6 +7,14 @@ concepts: [framing-effect, cognitive-bias]
 methods: [stakeholder-interviews]
 sources: [design-for-cognitive-bias-2020]
 works: [design-for-cognitive-bias]
+questions:
+  - How can we resolve a disagreement between departments with different targets?
+  - What would our incentives reward if a customer left without reaching their goal?
+applies_when:
+  - A contested decision gives the team a concrete way to test whether a shared purpose can guide its work.
+limitations:
+  - Agreement on a goal may leave the team without authority to change rewards.
+  - Resistance may come from a broken commitment even when the groups share a goal.
 review_status: draft
 human_reviewed: false
 ---
