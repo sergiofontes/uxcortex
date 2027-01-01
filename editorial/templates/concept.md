@@ -3,6 +3,11 @@ id: concept-name
 type: concept
 title: Concept name
 disciplines: []
+# summary: ""
+# aliases: []
+questions: []
+applies_when: []
+# limitations: []
 review_status: draft
 human_reviewed: false
 # sources: []
@@ -12,6 +17,10 @@ human_reviewed: false
 # Concept name
 
 <!--
+Use questions a designer could ask before knowing the term. In
+applies_when, describe a situation where the idea helps explain a choice.
+Reserve aliases for names that mean the same thing.
+
 Look for the same idea under other names and across disciplines. If an
 entry already answers the central question, add your perspective there.
 Otherwise, copy this template to library/concepts/<id>.md. Replace

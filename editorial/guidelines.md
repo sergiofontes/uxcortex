@@ -24,6 +24,17 @@ Organize notes on a work in three layers. State the central claim and its limits
 | **Synthesis** | 10–15 minutes | Explain how the authors build their argument, what evidence they use, and how the ideas connect. |
 | **Deep dive** | As needed | Examine assumptions, counterarguments, and applications. Link to specific passages so readers can check your interpretation. |
 
+#### Writing for discovery
+
+Help readers find an entry even when they do not know its name. Keep the central question in the text to guide the argument. Use [discovery metadata](taxonomy.md#discovery-metadata) to capture other ways a designer might approach the same knowledge.
+
+- **Summarize the contribution.** Let the opening paragraph serve as the summary. Supply a short `summary` when the opening needs its surrounding context or gives more space to attribution than to the idea.
+- **Name real equivalents.** Use `aliases` for established alternative names, abbreviations and documented translations. “Split testing” is another name for [A/B testing](../library/methods/ab-testing.md). “Conversion optimization” describes a broader goal.
+- **Write in the reader’s language.** Aim for two to five distinct `questions` in plain English. Include a difficulty, a choice or a hypothesis the entry helps investigate. Ask “How can I tell whether more pageviews mean visitors are getting lost?” to lead readers to [an insight about metrics](../library/insights/metric-interpretation.md). Avoid rephrasing the same question to fill a list.
+- **Describe the fit.** In `applies_when`, name circumstances a reader could recognize. In `limitations`, explain what might make a response harmful, another approach preferable or a conclusion uncertain. A [review before commitment](../library/patterns/review-before-commitment.md) may help when a post reaches a new audience. Repeated prompts for reversible edits can become routine.
+
+Every discovery statement should be supported by the entry within its [scope of access](source-policy.md#02-scope-of-access). Use the metadata to decide what to read. Check the argument, counterexamples and evidence in the text before applying it to a design decision.
+
 ### 03. Intellectual traceability
 
 Be [honest about the limits of your knowledge](../MANIFESTO.md#07-honesty-is-non-negotiable). Name the source you consulted and say how much of it you read, watched, or heard. Credit all authors and identify the edition and relevant page, section, or timestamp when available.

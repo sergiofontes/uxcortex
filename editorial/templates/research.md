@@ -3,6 +3,11 @@ id: research-question
 type: research
 title: Research question
 sources: []
+# summary: ""
+# aliases: []
+questions: []
+applies_when: []
+limitations: []
 review_status: draft
 human_reviewed: false
 # works: []
@@ -14,6 +19,10 @@ human_reviewed: false
 # Research question
 
 <!--
+Write questions about the alternatives and outcomes the studies
+compare. Name the populations and settings covered and explain what
+limits comparisons or generalization.
+
 Use this template to compare studies that address the same question.
 Keep notes on an individual paper in library/works/papers/.
 Copy this template to library/research/<id>.md. Replace research-question

@@ -2,6 +2,16 @@
 id: cognitive-fluency
 type: concept
 title: Cognitive Fluency
+questions:
+  - Why does the same task look harder in one layout than in another?
+  - Can a claim seem more credible just because it is easier to read?
+  - How can we tell whether clearer headings improve accuracy or just confidence?
+applies_when:
+  - Readers decide whether to start a task based on how the instructions look.
+  - People judge the same information differently when its wording or presentation changes.
+limitations:
+  - A layout that makes one departure easy to find can make a week of departures harder to compare.
+  - Familiarity varies across readers, so an apparent gain in ease may apply to only part of the audience.
 disciplines: [interaction-design, user-research]
 sources: [design-for-cognitive-bias-2020]
 review_status: draft

@@ -7,6 +7,11 @@ authors: []
 concepts: []
 source_access: excerpt
 edition_consulted: null
+# summary: ""
+# aliases: []
+questions: []
+# applies_when: []
+# limitations: []
 review_status: draft
 human_reviewed: false
 # disciplines: []
@@ -18,6 +23,10 @@ human_reviewed: false
 # Work title
 
 <!--
+Use discovery questions the consulted material addresses. Include
+published title variants as aliases when they identify the same work.
+Keep claims within the limits of source_access.
+
 Keep one entry per work across all disciplines. Copy this template to
 library/works/<plural-format>/<id>.md. Replace work-title with a unique
 English ID in kebab-case. Match the title to the main heading.

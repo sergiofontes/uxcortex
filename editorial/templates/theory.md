@@ -4,6 +4,11 @@ type: theory
 title: Theory name
 authors: []
 sources: []
+# summary: ""
+# aliases: []
+questions: []
+applies_when: []
+limitations: []
 review_status: draft
 human_reviewed: false
 # works: []
@@ -14,6 +19,10 @@ human_reviewed: false
 # Theory name
 
 <!--
+Ask about the phenomenon before naming the theory. Describe the
+conditions the explanation assumes and where competing explanations
+or gaps in the evidence limit its reach.
+
 Use this entry for an explanation of how or why something happens.
 Copy this template to library/theories/<id>.md. Replace theory-name
 with a unique English ID in kebab-case. Match the title to the main heading.

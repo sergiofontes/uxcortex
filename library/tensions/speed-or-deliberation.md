@@ -2,6 +2,17 @@
 id: speed-or-deliberation
 type: tension
 title: Speed or Deliberation?
+summary: Weigh the chance to catch a consequential mistake against the effort and interruptions people experience on every attempt.
+questions:
+  - Should saving a private draft and publishing it to a group take the same number of steps?
+  - How can we check whether a confirmation step still helps people who see it every day?
+  - How can we tell whether a warning prevents harm or discourages intended posts?
+applies_when:
+  - An extra step could reveal a costly mistake but would also interrupt people who understand the consequences.
+  - A team is comparing a persistent cue with a separate moment of review.
+limitations:
+  - A drop in submissions could mean that a warning prevented mistakes or that it discouraged people who meant to publish.
+  - A pause that helps newcomers may lose its effect with repeated use.
 disciplines: [interaction-design]
 concepts: [choice-architecture, cognitive-fluency, framing-effect]
 sources: [design-for-cognitive-bias-2020]

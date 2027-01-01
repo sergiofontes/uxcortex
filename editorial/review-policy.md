@@ -19,6 +19,7 @@ Read the entry alongside the material it cites. Use the questions that apply to 
 | Area | Questions for the reviewer |
 | --- | --- |
 | Purpose | Does the entry answer a clear question? Does it add something distinct to the Library? |
+| Discovery | Are the [fields required for this type](taxonomy.md#discovery-metadata) complete? Does the summary work on its own? Are the aliases equivalent names? Can you point to a passage that addresses each additional question, condition and limitation? |
 | Attribution | Does the entry credit every author, identify what was consulted, and disclose any gaps in access? Can you find the passage behind each attribution? |
 | Theories, frameworks, and methods | Does the entry distinguish an explanation, an organizing model, and a procedure? Can readers tell which version the source describes and where an adaptation begins? |
 | Evidence | Do quotations and paraphrases preserve the original meaning? Can readers distinguish [claims, evidence, interpretation, and application](source-policy.md#04-claims-evidence-and-interpretation)? |
@@ -28,7 +29,7 @@ Read the entry alongside the material it cites. Use the questions that apply to 
 
 ### 03. Review decisions
 
-Keep the entry in draft if a claim exceeds the evidence, an attribution is unclear, or a link is broken. Identify the passage or field that needs attention and explain what would resolve the issue. Check the correction before changing the status.
+Keep the entry in draft if required discovery fields are missing or empty, a claim exceeds the evidence, an attribution is unclear or a link is broken. Identify the passage or field that needs attention and explain what would resolve the issue. Check the correction before changing the status.
 
 An open question can remain in a reviewed entry. Suppose two studies favor different times to display a form error. Check that the entry describes each study’s participants, task, and findings accurately. If the evidence leaves the timing question open, the entry should say so.
 
@@ -51,7 +52,7 @@ The reviewer confirmed the catalog details using only the publisher’s descript
 
 ### 05. Reopening an entry
 
-Return a reviewed entry to draft when a change affects its claims, evidence, attribution, or recommendations. Do the same if a reference breaks or you discover an error that calls the previous review into question. Keep the existing review for spelling or formatting fixes that leave the meaning intact.
+Return a reviewed entry to draft when a change affects its claims, evidence, attribution, or recommendations. This includes discovery edits that change what the entry promises or where it applies. Do the same if a reference breaks or you discover an error that calls the previous review into question. Keep the existing review for spelling or formatting fixes that leave the meaning intact.
 
 Set `review_status` to `draft` and `human_reviewed` to `false`. Remove `reviewed_by` and `reviewed_on` from the current front matter. Git preserves the earlier review. When your [judgment changes](guidelines.md#05-evolution-of-judgment), add a dated note explaining the earlier position, the new evidence, and why you reconsidered.
 

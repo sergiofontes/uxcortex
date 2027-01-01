@@ -2,6 +2,16 @@
 id: metric-interpretation
 type: insight
 title: The Same Metric Can Reward Opposite Experiences
+questions:
+  - How can I tell whether more pageviews mean visitors are getting lost?
+  - Could a higher click rate reward a misleading headline?
+  - What should we observe alongside analytics to tell whether people reached their goal?
+applies_when:
+  - The same recorded behavior could indicate either interest or difficulty.
+  - The team has an incentive to increase a count that stands in for a user outcome.
+limitations:
+  - A verified count may suffice when the question is simply how often an event occurred.
+  - Page depth alone cannot establish what a visitor came to do.
 review_status: draft
 human_reviewed: false
 concepts: [research-questions]

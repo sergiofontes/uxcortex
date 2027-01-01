@@ -3,6 +3,11 @@ id: tension-title
 type: tension
 title: Tension title
 sources: []
+# summary: ""
+# aliases: []
+questions: []
+applies_when: []
+limitations: []
 review_status: draft
 human_reviewed: false
 # works: []
@@ -16,6 +21,10 @@ human_reviewed: false
 # Tension title
 
 <!--
+Frame discovery questions so either priority could prevail. Describe
+the conditions that bring the two aims into conflict and what limits
+the case for each.
+
 Use this entry when a disagreement or trade-off deserves its own analysis.
 Copy this template to library/tensions/<id>.md. Replace tension-title
 with a unique English ID in kebab-case. Match the title to the main heading.

@@ -2,6 +2,11 @@
 id: insight-title
 type: insight
 title: Insight title
+# summary: ""
+# aliases: []
+questions: []
+applies_when: []
+limitations: []
 review_status: draft
 human_reviewed: false
 # concepts: []
@@ -13,13 +18,17 @@ human_reviewed: false
 # Insight title
 
 <!--
+Write questions that might lead a reader to this interpretation. Name
+the circumstances it assumes and what else could explain the observation.
+Keep the review question in the text.
+
 Create a separate entry when the insight needs its own argument or applies
 across several topics. Otherwise, add the perspective and its source to
 the relevant concept entry.
 
 Copy this template to library/insights/<id>.md. Replace insight-title with
 a unique English ID in kebab-case. Match the title to the main heading.
-Uncomment optional fields as needed and list the corresponding entry IDs.
+Use IDs for relationships and plain text for discovery fields.
 Use works for reading notes and sources for bibliographic records.
 
 For a project insight, confirm permission to share the lesson. Keep

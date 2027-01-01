@@ -2,6 +2,9 @@
 id: author-name
 type: author
 name: Author name
+# summary: ""
+# aliases: []
+# questions: []
 review_status: draft
 human_reviewed: false
 # disciplines: []
@@ -11,6 +14,9 @@ human_reviewed: false
 # Author name
 
 <!--
+Use aliases for documented name variants or pseudonyms. If you add
+questions, focus on contributions the profile can attribute to this person.
+
 Keep one profile per person across all disciplines. Copy this template to
 library/authors/<id>.md. Replace author-name with a unique English ID in
 kebab-case. Match the name to the main heading.

@@ -2,6 +2,17 @@
 id: four-ds-of-design-ethnography
 type: framework
 title: Four Ds of Design Ethnography
+summary: Erika Hall’s four Ds connect a close study of everyday activity with analysis and stories a design team can use.
+questions:
+  - What might we miss if we only interview people away from where they work?
+  - How can we turn field observations into a scenario the team can check against the evidence?
+  - What should we look for when we compare observations from different visits?
+applies_when:
+  - Interruptions, tools or relationships shape how people carry out a task.
+  - The team can arrange access with consent and make time to analyze observations together.
+limitations:
+  - A call from the usual setting may leave physical workarounds invisible.
+  - Studying a few people in depth gives little basis for estimating market size.
 authors: [erika-hall]
 sources: [just-enough-research-2013]
 review_status: draft

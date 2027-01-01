@@ -44,7 +44,7 @@ Start each Library entry with YAML front matter. Include `id`, `type`, `title`, 
 
 Give each entry a unique English ID in kebab-case. Save it as `<id>.md` and keep the ID when the title changes. If you also catalog a specific edition of a work, include the edition in the source ID so the two records remain distinct.
 
-The table lists additional fields for each type. Store relationships as lists of IDs for the corresponding entry type. For example, `authors` lists author IDs in credit order and `related_tensions` lists tension IDs. Omit optional fields that do not apply.
+The table lists type-specific identity, attribution and relationship fields. [Discovery metadata](#discovery-metadata) has separate requirements for review. Store relationships as lists of IDs for the corresponding entry type. For example, `authors` lists author IDs in credit order and `related_tensions` lists tension IDs. Omit optional fields that do not apply.
 
 | Type | Required fields | Optional fields |
 | --- | --- | --- |
@@ -68,6 +68,42 @@ For a work, use `book`, `article`, `paper`, `talk`, or `interview` as its `forma
 
 For a method, include `authors` only when the sources establish authorship of the procedure or version described. Credit people who explain or use it through their [works and sources](source-policy.md#01-bibliographic-records).
 
+#### Discovery metadata
+
+Use these five top-level YAML fields for [discovery](guidelines.md#writing-for-discovery). Write plain English text, preserving names and recognized translations. Each list contains distinct, nonempty strings. Keep relationship IDs in their own fields.
+
+| Field | Value | Editorial intent |
+| --- | --- | --- |
+| `summary` | String | A one- or two-sentence override for the opening paragraph. |
+| `aliases` | List | Equivalent names for this entry, including established acronyms or published title variants. |
+| `questions` | List | Additional questions a reader could bring to the entry. Each should address a different need and end with a question mark. |
+| `applies_when` | List | Recognizable conditions, prerequisites or decisions that make the entry relevant. |
+| `limitations` | List | Exceptions, risks or limits on what a reader can infer or transfer to another setting. |
+
+**D** means derived by default, **R** required to complete human review, **O** optional and **—** normally omitted. Drafts can omit any discovery field. In templates such as [Method](templates/method.md), fill the active discovery lists before review and uncomment optional fields as needed. Remove unused placeholders when saving an entry.
+
+| Type | `summary` | `aliases` | `questions` | `applies_when` | `limitations` | Focus for discovery |
+| --- | --- | --- | --- | --- | --- | --- |
+| `discipline` | D | O | R | O | O | Problems the field investigates and where to start learning. |
+| `author` | D | O | O | — | — | Documented name variants and the person’s contributions. |
+| `source` | D | O | — | — | — | The specific publication, edition or version in the citation. |
+| `work` | D | O | R | O | O | Arguments covered by the material actually consulted. |
+| `concept` | D | O | R | R | O | A phenomenon a designer can recognize and the choices it affects. |
+| `theory` | D | O | R | R | R | The explanation, its assumptions and competing accounts. |
+| `framework` | D | O | R | R | R | The problem it organizes, necessary inputs and gaps in coverage. |
+| `method` | D | O | R | R | R | The result sought, resources required and conclusions the procedure supports. |
+| `insight` | D | O | R | R | R | The interpretation, its circumstances and what could challenge it. |
+| `research` | D | O | R | R | R | The comparison, populations, settings, outcomes and gaps in the studies. |
+| `tension` | D | O | R | R | R | Both priorities, who bears the costs and what could favor either side. |
+| `pattern` | D | O | R | R | R | The recurring problem, conditions for success and risks of applying it. |
+| `example` | D | O | R | O | O | One observable detail and what the artifact leaves uncertain. |
+| `case-study` | D | O | R | R | R | The decision, observed results and conditions for transferring the lesson. |
+| `personal-note` | D | O | O | O | O | A dated, personal change of judgment cleared for sharing. |
+
+**Derived content.** Use the first prose paragraph after the main heading as plain text, retaining link labels and skipping comments. An explicit `summary` takes precedence. For example, [Cognitive Fluency](../library/concepts/cognitive-fluency.md) uses its introduction, while [Four Ds of Design Ethnography](../library/frameworks/four-ds-of-design-ethnography.md) supplies a shorter description of the framework.
+
+Preserve the central question separately for discovery. Use the quoted question in the opening section, or the final review question for an `insight`. A `source` needs no central question. Leave it absent if the draft has none. Keep this question in the body only. Count only additional editorial questions toward the `questions` requirement.
+
 ### 04. Source access and review
 
 In a source record, use `citation` for the bibliographic reference and `locator` for a page, section, or timestamp. Use `source_access` to describe what you consulted.
@@ -77,7 +113,7 @@ In a source record, use `citation` for the bibliographic reference and `locator`
 
 Set `edition_consulted` to `null` if you have not consulted an edition or cannot identify it.
 
-Start with `review_status: draft` and `human_reviewed: false`. After a person checks the entry’s accuracy, attribution, and links, use `review_status: reviewed` and `human_reviewed: true`. Record the reviewer in `reviewed_by` and the date in `reviewed_on`. A review confirms the entry’s accuracy within the stated limits of access.
+Start with `review_status: draft` and `human_reviewed: false`. After a person checks the entry’s accuracy, attribution, discovery metadata and links under the [Review Policy](review-policy.md), use `review_status: reviewed` and `human_reviewed: true`. Record the reviewer in `reviewed_by` and the date in `reviewed_on`. A review confirms the entry’s accuracy within the stated limits of access.
 
 ### 05. One work across disciplines
 

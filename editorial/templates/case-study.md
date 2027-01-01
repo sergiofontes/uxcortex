@@ -2,6 +2,11 @@
 id: case-study-title
 type: case-study
 title: Case study title
+# summary: ""
+# aliases: []
+questions: []
+applies_when: []
+limitations: []
 review_status: draft
 human_reviewed: false
 # concepts: []
@@ -15,6 +20,10 @@ human_reviewed: false
 # Case study title
 
 <!--
+Write discovery questions about the team's decision and its outcome.
+In applies_when, name conditions another project would need to share.
+Use limitations for missing results or competing explanations.
+
 Copy this template to library/case-studies/<id>.md. Replace case-study-title
 with a unique English ID in kebab-case. Match the title to the main heading.
 Uncomment optional fields as needed. Link to examples for individual

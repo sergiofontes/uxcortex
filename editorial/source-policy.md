@@ -6,7 +6,7 @@ Readers should be able to [trace an idea to its source](guidelines.md#03-intelle
 
 ### 01. Bibliographic records
 
-Look in `library/sources/` for the publication, edition, or version you consulted. Reuse its record when it exists. Give a different edition its own [stable ID](taxonomy.md#03-identity-and-relationships) so readers can find the passages you cite.
+Look in `library/sources/` for the publication, edition, or version you consulted. Reuse its record when it exists. For a new edition, use the [source template](templates/source.md) and give it its own [stable ID](taxonomy.md#03-identity-and-relationships) so readers can find the passages you cite.
 
 In `citation`, credit all authors in the published order. Include the title, edition or version, publisher or venue, and date when available. Use `source_url` for a direct link to the material and `locator` for a chapter, page, section, or timestamp. If you cannot verify a detail, say what’s missing.
 

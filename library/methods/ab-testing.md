@@ -2,6 +2,21 @@
 id: ab-testing
 type: method
 title: A/B Testing
+summary: Randomly assign visitors to different versions of a design and compare how often they complete the same action.
+aliases:
+  - Split testing
+  - Split test
+questions:
+  - How can we test whether changing a button label leads to more ticket purchases?
+  - What should we decide before we start comparing two live versions of a page?
+  - If we change the whole page, can we tell which detail made a difference?
+applies_when:
+  - The team can randomly assign eligible visitors to viable alternatives.
+  - Both versions measure the same outcome and traffic is sufficient to detect a meaningful change.
+limitations:
+  - An observed difference alone cannot explain why people chose to act.
+  - Comparing two full redesigns leaves the contribution of individual changes uncertain.
+  - More clicks can coincide with fewer completed purchases.
 sources: [just-enough-research-2013]
 review_status: draft
 human_reviewed: false

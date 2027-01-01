@@ -3,6 +3,11 @@ id: note-title
 type: personal-note
 title: Note title
 date: "YYYY-MM-DD"
+# summary: ""
+# aliases: []
+# questions: []
+# applies_when: []
+# limitations: []
 review_status: draft
 human_reviewed: false
 # concepts: []
@@ -13,6 +18,10 @@ human_reviewed: false
 # Note title
 
 <!--
+If you add discovery questions, keep the first-person perspective.
+Describe the circumstances of your change of mind only as far as you
+can share them publicly.
+
 Copy this template to library/personal-notes/<id>.md. Replace note-title
 with a unique English ID in kebab-case. Match the title to the main heading.
 Replace YYYY-MM-DD with the date of the reflection. Keep the original date

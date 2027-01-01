@@ -3,6 +3,11 @@ id: method-name
 type: method
 title: Method name
 sources: []
+# summary: ""
+# aliases: []
+questions: []
+applies_when: []
+limitations: []
 review_status: draft
 human_reviewed: false
 # authors: []
@@ -16,6 +21,10 @@ human_reviewed: false
 # Method name
 
 <!--
+Write questions about the result a designer needs. In applies_when,
+name the participants, materials or conditions the method requires.
+Use limitations for conclusions that need a different procedure.
+
 Use one entry for a reusable procedure, including an individual technique.
 Copy this template to library/methods/<id>.md. Replace method-name with
 a unique English ID in kebab-case. Match the title to the main heading.

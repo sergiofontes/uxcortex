@@ -2,6 +2,17 @@
 id: review-before-commitment
 type: pattern
 title: Review Before Commitment
+summary: Give people a chance to check and change a consequential action before it takes effect. A hypothetical publishing flow illustrates how to handle a change of audience.
+questions:
+  - How can writers catch a change in who will see a post before publishing it?
+  - How can someone return to editing without losing the draft or attachments?
+  - What should happen if a writer submits a post but never receives confirmation?
+applies_when:
+  - The service can show a specific consequence while the person can still change course.
+  - Undoing the action later cannot reverse every consequence, such as someone having seen a private post.
+limitations:
+  - For a reversible private edit, immediate feedback and undo may cost less.
+  - A generic prompt can become routine, especially when it adds no information.
 disciplines: [interaction-design]
 concepts: [choice-architecture, framing-effect]
 related_tensions: [speed-or-deliberation]

@@ -4,6 +4,11 @@ type: framework
 title: Framework name
 authors: []
 sources: []
+# summary: ""
+# aliases: []
+questions: []
+applies_when: []
+limitations: []
 review_status: draft
 human_reviewed: false
 # works: []
@@ -16,6 +21,10 @@ human_reviewed: false
 # Framework name
 
 <!--
+Ask what the designer needs to organize. In applies_when, identify
+the inputs that make the framework useful. Use limitations for decisions
+its structure leaves unresolved.
+
 Use this entry for a model that organizes a problem or decision.
 Copy this template to library/frameworks/<id>.md. Replace framework-name
 with a unique English ID in kebab-case. Match the title to the main heading.

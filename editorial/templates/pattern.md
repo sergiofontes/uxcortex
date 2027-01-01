@@ -2,6 +2,11 @@
 id: pattern-name
 type: pattern
 title: Pattern name
+# summary: ""
+# aliases: []
+questions: []
+applies_when: []
+limitations: []
 review_status: draft
 human_reviewed: false
 # concepts: []
@@ -13,11 +18,14 @@ human_reviewed: false
 # Pattern name
 
 <!--
+Ask about a recurring problem from the reader's perspective. Describe
+when the response helps and when it could add effort or cause harm.
+
 Use this template for a recurring design response or antipattern.
 Copy it to library/patterns/<id>.md. Replace pattern-name with a unique
 English ID in kebab-case. Match the title to the main heading.
 
-Uncomment optional fields as needed and list the corresponding entry IDs.
+Use IDs for relationships and plain text for discovery fields.
 Use sources for bibliographic records. Link to concrete examples in the
 text and cite the evidence behind any claims about outcomes.
 Replace the prompts and remove these comments before human review.

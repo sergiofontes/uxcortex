@@ -2,6 +2,11 @@
 id: discipline-name
 type: discipline
 title: Discipline name
+# summary: ""
+# aliases: []
+questions: []
+# applies_when: []
+# limitations: []
 review_status: draft
 human_reviewed: false
 # sources: []
@@ -10,6 +15,9 @@ human_reviewed: false
 # Discipline name
 
 <!--
+Use discovery questions to help a newcomer recognize problems this
+field investigates. Keep the guiding question for the reading path.
+
 Copy this template to library/disciplines/<id>.md. Replace discipline-name
 with a unique English ID in kebab-case. Match the title to the main heading.
 Replace the prompts with your content and adapt the reading order as needed.

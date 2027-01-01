@@ -2,6 +2,11 @@
 id: example-title
 type: example
 title: Example title
+# summary: ""
+# aliases: []
+questions: []
+# applies_when: []
+# limitations: []
 review_status: draft
 human_reviewed: false
 # concepts: []
@@ -12,6 +17,9 @@ human_reviewed: false
 # Example title
 
 <!--
+Write discovery questions about the specific detail a reader can
+inspect. Flag any effect on people that would need a separate test.
+
 Focus on one detail. Use a case study for a project’s sequence of decisions
 and outcomes. Copy this template to library/examples/<id>.md. Replace
 example-title with a unique English ID in kebab-case. Match the title
