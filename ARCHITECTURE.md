@@ -6,7 +6,7 @@ Designers install **[uxcortex](SKILL.md) as a single [Agent Skill](https://agent
 
 [Design Reasoning](references/design-reasoning/workflow.md) guides how the agent helps with each design decision, on its own or alongside other Skills. [Project Context](references/project-context/workflow.md) helps designers start and resume work. It stores project memory in **`~/.uxcortex/`**, independently of the installed skill and the Project Repositories.
 
-### 01. Responsibilities
+## 01. Responsibilities
 
 | Part | What it owns |
 | --- | --- |
@@ -20,7 +20,7 @@ Designers install **[uxcortex](SKILL.md) as a single [Agent Skill](https://agent
 | Project Repository | The product’s code, components, tokens, tests, and existing documentation. Keep original artifacts with the product. |
 | AI Agent | The host that interprets the request, follows the skill’s instructions, uses the available tools and checks the result. |
 
-#### One portable Agent Skill
+### One portable Agent Skill
 
 The **uxcortex Core** consists of the instructions, knowledge and scripts bundled inside the skill. The package has the same layout wherever it is installed.
 
@@ -73,13 +73,13 @@ Resolve bundled resources relative to the installed skill. Keep host-specific se
 
 The host controls tool and file access. An agent that can read Markdown can consult the Library. To manage persistent records through the helper, it also needs Python and access to the selected memory directory. If storage is unavailable, work from the conversation and tell the designer which updates remain unsaved.
 
-#### Library index and backlinks
+### Library index and backlinks
 
 Markdown entries own the knowledge and declare relationships by stable ID. The [Library Helper](scripts/library.py) validates them and inverts each declared relationship once. It produces a [directory for readers](library/README.md) and a [structured index for agents](library/index.json) from the same data. Each entry links back to its own section in the directory. Changing a relationship updates the affected backlinks on the [next build](editorial/linking-policy.md#regenerating-the-index).
 
 Both files ship with the Agent Skill and can be read offline without running the Helper. The shared index contains only Library data. The private project index in `~/.uxcortex/` has a separate lifecycle.
 
-#### Applying Library knowledge
+### Applying Library knowledge
 
 Every Skill can use the shared [Library protocol](references/library-usage.md). Its contract identifies what the Skill needs to learn and how to check the result. [Design Reasoning](references/design-reasoning/workflow.md#select-knowledge-for-the-decision) uses the phase of each decision to guide discovery. For example, a tension can help compare alternatives, while a method helps check the outcome of the chosen design.
 
@@ -87,17 +87,17 @@ The AI Agent translates the need into search terms. The optional [Helper](script
 
 The AI Agent checks the relevant passages against project evidence, looks for competing explanations and adapts the result to the designer's request. When saving is authorized, [Project Context](references/project-context/decisions.md#trace-library-use) can preserve the entry IDs and how they influenced the decision separately from local observations.
 
-#### Common Skill contract
+### Common Skill contract
 
 Each Skill has a stable ID and a `references/<id>/workflow.md` file. Its opening [contract](references/skill-contract.md#declare-a-workflow) describes when to use or skip it, the inputs and resources it needs, its authority, possible changes, expected result, checks, stopping conditions and handoffs. The procedure that follows belongs to that Skill. Register a new Skill in the [catalog](references/catalog.md) when its workflow is ready.
 
 When [combining Skills](references/skill-contract.md#combine-skills), the AI Agent carries a focused brief between steps. Each Skill returns the requested result, the checks it performed and any unresolved question. For example, Project Context can supply earlier alternatives to Design Reasoning and later save an authorized recommendation while leaving the decision open. Passing a result between Skills preserves the designer’s limits on choosing, editing, saving and sharing.
 
-### 02. Task and autonomy
+## 02. Task and autonomy
 
 Each design brief links to the [Manifesto](MANIFESTO.md). The phase of each design question helps the agent judge what kind of help would be useful. The designer decides how much authority to delegate at any phase.
 
-#### Recognizing the design phase
+### Recognizing the design phase
 
 When design judgment is needed, the agent uses [`design-reasoning`](references/design-reasoning/workflow.md) to identify the open decision, infer the design phase and [choose how to help](#choosing-how-to-help) before selecting a specialized workflow. New evidence or constraints can bring the agent back to that decision. A standalone design question needs no project memory.
 
@@ -114,7 +114,7 @@ The [design phase guide](references/design-reasoning/design-phases.md) connects 
 
 Different decisions can be in different phases at the same time. While implementing a price card, the agent might discover that the total depends on a fee the team assumed was fixed. It can continue checking the layout while helping the designer define which price shoppers need before choosing a plan. On resumption, the agent checks each recorded phase against the current evidence and request.
 
-#### Decisions and actions
+### Decisions and actions
 
 The designer sets the goal and delegates decisions and actions separately. [Autonomy](references/design-reasoning/autonomy.md) can vary within an assignment. In facilitation, collaboration and consultation, the designer retains the choice of direction. Delegated curation lets the agent choose using agreed criteria. Delegated execution lets it implement a chosen direction and resolve details within scope. Saving to Project Context, publishing and sharing a lesson each require their own authorization.
 
@@ -125,7 +125,7 @@ The designer sets the goal and delegates decisions and actions separately. [Auto
 | “Choose the clearest option.” | Explain the trade-off and the strongest objection. Reject both if neither meets the requirements. | After recording the choice in the response. |
 | “Choose, implement, and review the card locally.” | Select a direction, reuse the product’s components, test the change, and recheck any fixes. | At the verified local change, with outstanding questions identified. |
 
-#### Choosing how to help
+### Choosing how to help
 
 The agent selects [interventions](references/design-reasoning/interventions.md) independently of autonomy. It can challenge a premise during delegated work by checking the evidence and considering alternatives. Ask a focused question when reflection is the goal or when the designer’s answer would change the work and an authorized investigation cannot resolve the gap.
 
@@ -133,13 +133,13 @@ Within the delegated scope, weigh the evidence, impact, cost of reversal and cla
 
 For example, a request to remove a confirmation before publishing raises a [tension between speed and deliberation](library/tensions/speed-or-deliberation.md). In a critique, the agent might ask, “If a writer posts to the wrong audience, what can deleting the post undo?” With authority to choose and implement, the agent could remove confirmations for routine edits, keep a [review step](library/patterns/review-before-commitment.md) only when the audience expands, and check that writers can return to editing without losing work.
 
-#### Learning from decisions
+### Learning from decisions
 
 [Design Reasoning](references/design-reasoning/workflow.md#help-the-designer-learn) helps the designer examine a failed prediction, recognize a recurring tension or identify when a delegated choice should change. A useful lesson describes the conditions where it holds and where it could fail. The agent can invite the designer to apply that distinction to a new case when reflection is the goal. A successful task alone cannot demonstrate growth in judgment. Project lessons stay with their evidence and carry no permanent assessment of the designer.
 
 A future Library entry could document Rodrigo Silva’s *Design Automatizado* as a reference for questioning assumptions.
 
-### 03. Local project memory
+## 03. Local project memory
 
 **uxcortex Home** is the designer’s personal data directory. The default is `~/.uxcortex/`. The optional `UXCORTEX_HOME` environment variable selects a different directory. Resolve this location independently of the working directory. Keep it outside the installation, Git working trees and linked product directories. Updating, reinstalling or removing the skill leaves the designer’s data intact.
 
@@ -169,7 +169,7 @@ Local agents with access to the same data directory can resume each other’s wo
 
 The identity block in each `PROJECT.md` records the storage format version separately from source versions and file revisions. A missing version means format 1. The helper reads formats 1, 2 and 3 in place and writes format 4 on the next authorized update or binding change. Earlier decisions retain their history. An unsupported version stops the operation. Update each installation that shares the data before writing in a newer format.
 
-#### Identify the project
+### Identify the project
 
 A design project can exist before it has code, span several repositories or cover a specific directory in a monorepo. Each link records the repository’s role, local path and, when available, a normalized Git remote without credentials. An optional path scope identifies the relevant part of a shared repository.
 
@@ -181,7 +181,7 @@ Confirming the project for a conversation leaves persistent bindings unchanged. 
 
 Lookup verifies each matching header against the private index without opening the rest of the brief. A mismatch stops automatic resumption. [Maintenance operations](references/project-context/maintenance.md#manage-a-project) can edit names, aliases and goals, remove a binding, archive a project or restore it. A project keeps its stable ID. Archiving hides it from lookup and keeps it available read-only by explicit ID.
 
-#### Start and resume a project
+### Start and resume a project
 
 Start with an idea, an existing product or a question about work in progress. For example, “Our museum already sells tickets online. Help me understand why visitors leave before they buy. Keep track of our decisions and what we still need to test.”
 
@@ -193,7 +193,7 @@ On resumption, read the selected project’s `PROJECT.md` and follow only the li
 
 For a large project, [search](references/project-context/maintenance.md#find-the-records-that-matter) by terms, type, feature, flow, audience, platform or artifact. Search scans only the selected project's local records. An artifact can lead to a decision directly or via a linked task. Age identifies candidates for source verification. A focused brief omits the global summary and can retrieve individual evidence items while retaining the topic revision.
 
-#### Design decision lifecycle
+### Design decision lifecycle
 
 Keep [one dated history per design question](references/project-context/decisions.md) in `decisions/<id>.md`. Record choices whose consequences, uncertainty, cost of reversal or effect on other work justify preserving the reasoning. The designer can request a record at any point. A question can begin with a single line, or the designer can bring an established choice.
 
@@ -212,7 +212,7 @@ Several tasks can investigate or implement a decision, and one task can involve 
 
 The [Library contribution](references/project-context/decisions.md#trace-library-use) includes a stable ID, a fingerprint of the cited Markdown and, when relevant, a note about the passage and its influence. Changed citations invalidate a pending preview. On resumption, compare selected references with this installation. A change signals a need to inspect the passage before reuse. Historical decisions stay accessible when a source is unavailable.
 
-#### Record and import updates
+### Record and import updates
 
 At a milestone, the agent can save tasks, decisions, changes and [context records](references/project-context/records.md#save-onboarding-context) together. If onboarding pauses, the open task keeps the question and next action visible in `PROJECT.md`.
 
@@ -226,7 +226,7 @@ Decisions can cite specific internal revisions through `based_on`. Updating evid
 
 Keep private records out of commits, shared indexes, skill packages and test fixtures. A designer can authorize a [separate Library contribution](#04-evidence-and-review).
 
-#### Using Project Context
+### Using Project Context
 
 Run the [helper](scripts/project.py) with Python 3.9 or later. Replace `<skill-root>` with the installed `uxcortex/` directory. A project can start anywhere. Run `link` from the product directory to associate it with the project when authorized.
 
@@ -243,7 +243,7 @@ Use `--task`, `--topic`, `--decision` and `--change` with `brief` to include the
 
 Legacy checkout-local `projects/` directories remain private and untouched. The helper does not import them automatically.
 
-### 04. Evidence and review
+## 04. Evidence and review
 
 A designer, an agent, or both can review a deliverable. Record what was inspected, what was tested, and what remains uncertain. For example, a screenshot can show two price labels. A browser can reveal whether either label disappears at a narrower width. Finding out which price a shopper expects to pay requires [observing the task](library/methods/usability-testing.md).
 

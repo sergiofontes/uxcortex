@@ -9,21 +9,21 @@ The [Manifesto](MANIFESTO.md) reflects convictions about what good design should
 
 ## Structure
 
-The **Library** connects design concepts, methods, and patterns to their sources. Designers can consult it directly and reuse that knowledge across projects. The **Manifesto** guides design decisions and shapes the **Editorial Policy** for writing and reviewing Library entries.
+You and your **AI Agent** can draw on the **Library** for design knowledge and on [Project Context](references/project-context/workflow.md) for what you’ve learned about your product. Say you’re rethinking a confirmation step. The Library can help you weigh [the cost of interrupting people against the risk of a mistake](library/tensions/speed-or-deliberation.md). Project Context can remind you why you added that step and what happened when people tried it.
 
-Designers install [uxcortex](SKILL.md) as a single Agent Skill. The **AI Agent** uses the [Skills catalog](references/catalog.md) to select workflows for the task. [Design Reasoning](references/design-reasoning/workflow.md) guides when to question an assumption, recommend a direction or act on the Designer’s behalf. [Design Review](references/design-review/workflow.md) examines existing work and identifies what to verify. [Project Context](references/project-context/workflow.md) keeps the brief, evidence and decisions in `~/.uxcortex/` so agents with access to the same directory can resume work from any linked repository.
+Sometimes a quick look through the Library is enough. If you’d like a second opinion, your agent can combine **Skills** as needed, using [Design Reasoning](references/design-reasoning/workflow.md) to question whether the prompt really prevents mistakes and [Design Review](references/design-review/workflow.md) to check how easily someone can recover from one.
 
-| Part | How it works with the others |
+| Part | How it fits into your work |
 | --- | --- |
-| **Designer** | Sets the goal and specifies what the agent may decide and what it may do. |
-| [Manifesto](MANIFESTO.md) | Gives designers and agents shared principles for weighing trade-offs. |
-| [Editorial Policy](editorial/guidelines.md) | Defines how contributors credit sources, connect related ideas, and verify Library entries. |
-| [Library](library/README.md) | Helps designers and agents weigh [competing priorities](library/tensions/speed-or-deliberation.md) and find [patterns](library/patterns/review-before-commitment.md) and [methods](library/methods/usability-testing.md) that fit the task. |
-| **Project Repository** | Holds the code, components, tests, and original evidence that Project Context references. |
-| [Project Context](ARCHITECTURE.md#03-local-project-memory) | Links the brief to tasks and evidence. Tracks [design decisions](references/project-context/decisions.md) from open questions through implementation, evaluation and review. |
-| [Skills](references/catalog.md) | Follow a [common contract](references/skill-contract.md) that defines what each workflow needs, what it can change and how to verify and pass on its result. |
-| [AI Agent](ARCHITECTURE.md#02-task-and-autonomy) | Combines the selected workflow with the Library and Project Context within the scope the designer sets. |
-| [Review](ARCHITECTURE.md#04-evidence-and-review) | The designer, the agent, or both assess the deliverable. [Design Review](references/design-review/workflow.md) connects each finding to evidence and a check. Decisions stay local. Sharing a lesson with the Library requires the designer’s permission. |
+| **Designer** | You set the goal and decide which choices and actions to delegate. |
+| [AI Agent](ARCHITECTURE.md#02-task-and-autonomy) | Your agent draws on the Library and relevant project evidence to ask questions, recommend a direction, or carry out a choice. |
+| [Skills](references/catalog.md) | You install [uxcortex](SKILL.md) as a single Agent Skill. Its specialized workflows share a [common contract](references/skill-contract.md) so one can pick up where another leaves off. |
+| [Manifesto](MANIFESTO.md) | Its principles help you and your agent weigh competing goals. They also guide the Editorial Policy. |
+| [Editorial Policy](editorial/guidelines.md) | Contributors follow it when they check sources, connect ideas, and review Library entries. |
+| [Library](library/README.md) | You can follow a design concept to its sources, explore a [pattern](library/patterns/review-before-commitment.md), or find a [method](library/methods/usability-testing.md) to test it. |
+| **Project Repository** | Your code, components, tests, and original evidence stay here. Project Context points back to them. |
+| [Project Context](ARCHITECTURE.md#03-local-project-memory) | Your brief, evidence summaries, and [decisions](references/project-context/decisions.md) live in `~/.uxcortex/`. Agents with access to that directory can resume work from any linked repository. |
+| [Review](ARCHITECTURE.md#04-evidence-and-review) | You can review the work yourself, delegate the review, or do it together. Lessons stay private unless you choose to share them with the Library. |
 
 ```mermaid
 ---

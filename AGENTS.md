@@ -1,5 +1,11 @@
 <img src="assets/logo_symbol.svg" alt="uxcortex" width="100">
 
+# Markdown headings
+
+Use consecutive heading levels when sections typically span several paragraphs, include substantial tables or examples, or have subsections of their own. Follow [Architecture](ARCHITECTURE.md) with H1 for the title, H2 for sections and H3 for subsections. Continue one level at a time.
+
+For a flat series of short sections, typically one brief paragraph each, H3 can follow H1 directly, as in the [Manifesto](MANIFESTO.md). This keeps frequent headings from overwhelming the text. Use the same level for all peer sections, even when one is shorter.
+
 # Project Context
 
 Use [uxcortex](SKILL.md) for project work. Follow the [Project Context workflow](references/project-context/workflow.md) to identify, onboard or resume a project. Scope private reads to the selected project and save only authorized updates.
