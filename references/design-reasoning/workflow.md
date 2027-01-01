@@ -7,11 +7,11 @@
 | Use when | A design question needs judgment, on its own or during another task. |
 | Skip when | For a concept lookup, consult the Library directly. For an existing rationale alone, use [Project Context](../project-context/workflow.md). |
 | Inputs | Start with the designer’s intent and the question or artifact at hand. Infer the phase per decision. A conversation can suffice. |
-| Resources | Use the Manifesto, relevant Library entries and available evidence. Identify assumptions when evidence is missing. |
+| Resources | Use the Manifesto for priorities and the Library for explanations, alternatives and checks that could affect the decision. Skip searches for settled routine details. Use available evidence and state material assumptions if a source is unavailable. |
 | Authority | Question, explore or recommend as requested. Choose only within delegated criteria. The designer retains any reserved choice. |
 | Changes | Reasoning alone changes no files. Carry out and verify product changes only within an authorized execution task. |
 | Result | Return the intervention suited to this decision, with material trade-offs, assumptions and any remaining choice. |
-| Checks | Verify the fit to the goal, criteria and delegation. Separate predictions, inspected behavior and observed outcomes. |
+| Checks | Test the fit of each decisive claim to this audience and situation. Check counterevidence, criteria and delegation. Separate predictions, inspected behavior and observed outcomes. |
 | Stop | End at the requested intervention. Pause a dependent action if a consequential premise or a choice reserved to the designer remains unresolved. |
 | Handoff | Request missing project evidence from Project Context. Return the conclusion and limits to the requesting Skill. Send authorized records to Project Context for verification. |
 
@@ -24,6 +24,21 @@ Use the conversation and authorized materials. If these suffice for a standalone
 ## Recognize the phase
 
 Use the [design phase guide](design-phases.md) to match the gap in each question to the work needed now. Consider what the designer wants, what is established and what could change the next step. Different parts of one task may call for different interventions. Keep the assessment implicit unless explaining it would help the designer.
+
+## Select knowledge for the decision
+
+Follow [Using the Library](../library-usage.md) when a finding could change the work. Use the phase to choose a starting point. Any entry type can help when it answers the actual question.
+
+| Phase | Useful starting points | What to look for |
+| --- | --- | --- |
+| Discovery | Concepts, research, methods, insights | Competing explanations of a symptom and an observation that could separate them. |
+| Definition | Concepts, theories, frameworks, tensions | A more precise problem, affected audience or criterion for success. |
+| Exploration | Patterns, examples, case studies, frameworks | Different mechanisms for meeting the need and what each would cost. |
+| Convergence | Tensions, research, theories, case studies | An objection to the leading option and conditions that would favor another. |
+| Execution | Patterns, examples, concepts, methods | Behavior, exceptions, recovery and concrete checks for the settled direction. |
+| Evaluation | Methods, research, insights, tensions | A way to test the prediction and alternative interpretations of the outcome. |
+
+For instance, the [publication example](interventions.md#one-premise-different-interventions) starts with a trade-off. If the team then reports fewer posts, [metric interpretation](../../library/insights/metric-interpretation.md) suggests checking whether people avoided mistakes or abandoned intended posts. Switch to the evidence needed for that question.
 
 ## Choose how to help
 

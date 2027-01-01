@@ -7,11 +7,11 @@
 | Use when | Identify, onboard or resume a project, retrieve a brief or decision history, link a repository or maintain local records. |
 | Skip when | For a standalone design question that needs no project memory, use [Design Reasoning](../design-reasoning/workflow.md) directly. |
 | Inputs | A goal can start onboarding. Use a name, ID or repository signal to find existing work. Establish the project before opening private records. |
-| Resources | Use the conversation, authorized evidence and [Helpers](../../scripts/project.py) for stored records. If storage is unavailable, work from supplied context and flag unsaved work. |
+| Resources | Use the conversation, authorized evidence and [Helpers](../../scripts/project.py). Retrieve existing rationale without searching the Library. Consult cited entries when checking whether their reasoning still applies. Work from supplied context if storage is unavailable. |
 | Authority | Read the selected project within scope. Establish separate authority for creating a project, saving records and linking or replacing a repository binding. |
 | Changes | Write only authorized updates in the local memory directory. Keep original artifacts in the Project Repository. |
 | Result | Return the requested identity, brief, history or verified update with unresolved questions and the next action when relevant. |
-| Checks | Check project identity and source revisions. For record updates, inspect the preview, apply the authorized batch and verify the refreshed brief. |
+| Checks | Check project identity and evidence revisions. Keep Library contributions distinct from local observations. Verify cited IDs, the preview and the refreshed brief for authorized updates. Flag unsaved work. |
 | Stop | Stop at the requested result. Pause private reads on uncertain identity and writes on conflicts, missing permission or unsupported formats. |
 | Handoff | Supply only the relevant brief to [Design Reasoning](../design-reasoning/workflow.md) when a choice needs judgment. Preserve the distinction between a recommendation and an authorized choice on return. |
 
@@ -58,6 +58,8 @@ Follow the [decision guide](decisions.md) when a choice affects people, is costl
 2. Record an open question as soon as it is useful. Add only what is known. Infer the design phase from the work on that question. A recommendation remains open until an authorized choice is made.
 3. Record who chose what, why, the consequences and the expected outcome. Track implementation separately using artifact locations and revisions. When results arrive, compare them to the expectation and distinguish observations from interpretations.
 4. Reconsider the affected choices with the designer or within explicitly delegated authority. Preserve earlier reasoning, explain what changed and identify the next check. Recheck downstream decisions individually.
+
+When a Library entry influenced a decision, follow [Trace Library use](decisions.md#trace-library-use) to preserve the contribution and its limits. When resuming a judgment, return the relevant references with the brief. Use the [Library protocol](../library-usage.md) to reassess their fit if the question, evidence or source changed.
 
 ## Keep the project current
 

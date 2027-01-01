@@ -1,5 +1,8 @@
 """Exercise the decision lifecycle through the same preview and apply protocol as agents."""
 
+import subprocess
+import sys
+
 from test_project_context import ProjectFixture
 
 
@@ -18,9 +21,22 @@ class DecisionTest(ProjectFixture):
     def brief(self, *args):
         return self.cli("brief", "sample", *args)
 
+    def install_library(self):
+        library = self.checkout / "library"
+        for folder, key, fields in [
+            ("sources", "guide", "type: source\ncitation: Test guide\nsource_access: full"),
+            ("methods", "usability-testing", "type: method\nsources: [guide]"),
+        ]:
+            (library / folder).mkdir(parents=True)
+            (library / folder / f"{key}.md").write_text(
+                f"---\nid: {key}\ntitle: {key}\n{fields}\nreview_status: draft\nhuman_reviewed: false\n---\n"
+                f"# {key}\n\nExample.\n\n[See related entries](../README.md#{key})\n")
+        subprocess.run([sys.executable, str(self.script.with_name("library.py")), "index"],
+                       cwd=self.cwd, check=True, capture_output=True)
+        return library
+
     def test_question_to_implementation_and_evaluation_keeps_history(self):
-        (self.checkout / "library").mkdir()
-        (self.checkout / "library/usability-testing.md").write_text("# Usability Testing\n")
+        self.install_library()
         self.save(dict(self.question, phase="discovery", intent="Avoid invalid bookings",
                        context="Families plan ahead.", constraints=["Small screens"],
                        assumptions=["Guests know their date"], next="Inspect the policy.",
@@ -68,6 +84,48 @@ class DecisionTest(ProjectFixture):
         self.save(dict(self.review, status="active", why="The entry policy stays unchanged."))
         self.assertNotIn("Needs review", self.brief())
         self.assertIn("Four visitors", self.path.read_text())
+
+    def test_library_contribution_stays_local_and_history_survives_a_missing_entry(self):
+        library = self.install_library()
+        index = library / "index.json"
+        before = index.read_bytes()
+        note = "Verification inspired a check of the guest's predicted visit date."
+        item = dict(self.choice, library=["usability-testing"], library_notes={"usability-testing": note},
+                    based_on=[self.evidence_ref()])
+        preview = self.preview(self.base_revision(), self.fact, item)
+        self.assertIn(note, preview)
+        self.assertFalse(self.path.exists())
+        self.apply(preview, self.fact, item)
+        self.save(self.progress)
+        self.assertIn("Library — usability-testing", self.brief())
+        self.assertNotIn(note, self.brief())
+        detail = self.brief("--decision", "date")
+        self.assertIn(f"`usability-testing` — {note}", detail)
+        self.assertIn("**Based on**", detail)
+        self.assertEqual(index.read_bytes(), before)
+        (library / "methods/usability-testing.md").unlink()
+        self.assertIn(note, self.brief("--decision", "date"))
+        self.save(dict(self.progress, library=["usability-testing"]), error=True)
+        index.unlink()
+        self.save(dict(self.progress, library=[]))
+        self.assertNotIn("Library —", self.brief())
+        self.assertIn(note, self.brief("--decision", "date"))
+
+    def test_library_notes_and_ids_are_checked_before_saving(self):
+        library = self.install_library()
+        (library / "methods/unpublished.md").write_text("# Unpublished")
+        before = self.snapshot()
+        for bad in [
+            {"library": ["unpublished"]}, {"library": ["guide", "guide"]},
+            {"library_notes": {"guide": "Missing ID"}},
+            {"library": ["guide"], "library_notes": {"usability-testing": "Wrong ID"}},
+            {"library": ["guide"], "library_notes": {"guide": ""}},
+            {"library": ["guide"], "library_notes": {"guide": "Two\nlines"}},
+            {"library": ["guide"], "library_notes": ["No mapping"]},
+        ]:
+            with self.subTest(bad=bad):
+                self.save(dict(self.question, **bad), error=True)
+        self.assertEqual(before, self.snapshot())
 
     def test_questions_in_one_task_can_change_phase_independently(self):
         self.save(self.task, dict(self.choice, phase="execution", implementation="implemented",

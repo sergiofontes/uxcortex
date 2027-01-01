@@ -13,7 +13,7 @@ IMPLEMENTATION = ("not-started", "in-progress", "partial", "implemented")
 CLOSED = ("retired", "superseded")
 LINKS = {"related_tasks": "tasks", "related_changes": "changes", "depends_on": "decisions"}
 LISTS = ("constraints", "assumptions", "tensions", "alternatives", "criteria", "consequences", "artifacts")
-COMMON = ("phase", "notes", "next", "related_tasks", "related_changes", "library", "artifacts")
+COMMON = ("phase", "notes", "next", "related_tasks", "related_changes", "library", "library_notes", "artifacts")
 INQUIRY = ("context", "intent", "constraints", "assumptions", "tensions", "alternatives",
            "criteria", "recommendation")
 CHOICE = ("choice", "who", "why", "consequences", "expected_outcome", "revisit", "implementation", "replaces")
@@ -22,7 +22,18 @@ ORDER = ("title", "question", "phase", "context", "intent", "constraints", "assu
          "alternatives", "criteria", "recommendation", "choice", "who", "why", "evidence", "revisit",
          "based_on", "replaces", "consequences", "expected_outcome", "implementation", "artifacts",
          "observed_outcome", "observed_in", "notes", "next", "related_tasks", "related_changes",
-         "depends_on", "library")
+         "depends_on", "library", "library_notes")
+
+
+def check_library(ids):
+    """Check new citations only. Historical decisions survive changes of installation."""
+    from library_index import directory
+    from library_search import lookup, read_index
+
+    library = directory(SKILL)
+    entries = read_index(library)
+    for key in ids:
+        lookup(library, entries, key)
 
 
 def validate_decision(record):
@@ -65,10 +76,12 @@ def validate_decision(record):
             require(len(value) == len(set(value)), f"Duplicate ID in {name}.")
             if name == "depends_on":
                 require(key not in value, "A decision cannot depend on itself.")
-            if name == "library":
-                for entry in value:
-                    require(len(list((SKILL / "library").rglob(f"{entry}.md"))) == 1,
-                            f"Missing or ambiguous Library entry {entry}.")
+            if name == "library" and value:
+                check_library(value)
+        elif name == "library_notes":
+            require(isinstance(value, dict) and value and value.keys() <= set(data.get("library", [])),
+                    "Key library_notes by IDs supplied in library in this update.")
+            value = {entry: line(value[entry]) for entry in data["library"] if entry in value}
         elif name in LISTS:
             require(isinstance(value, list) and value, f"{name} needs a nonempty list of descriptions.")
             value = [line(item) for item in value]
@@ -125,6 +138,8 @@ def input_paths(project, data):
 
 def describe(name, value):
     label = name.replace("_", " ")
+    if name == "library_notes":
+        return field(label, "").rstrip() + "".join(f"\n  - `{key}` — {note}" for key, note in value.items())
     if name in LISTS:
         return field(label, "").rstrip() + "".join(f"\n  - {item}" for item in value)
     if name == "replaces":
@@ -169,6 +184,9 @@ def summary(path, text):
         if ids:
             links = ", ".join(f"[{key}]({folder}/{key}.md)" for key in ids)
             parts.append(name.replace("_", " ").capitalize() + " — " + links)
+    citations = related(text, "library")
+    if citations:
+        parts.append("Library — " + ", ".join(citations))
     return "- " + " · ".join(parts)
 
 

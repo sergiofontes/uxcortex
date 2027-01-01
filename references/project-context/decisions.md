@@ -54,6 +54,10 @@ Add dated entries as the investigation advances. Describe the cost of each alter
     "criteria": ["Correct audience predictions", "Time spent on routine edits"],
     "recommendation": "Try confirmation when visibility expands.",
     "library": ["speed-or-deliberation", "review-before-commitment"],
+    "library_notes": {
+      "speed-or-deliberation": "From ‘Ways to decide’ we took a second measure, abandoned intended posts.",
+      "review-before-commitment": "‘Conditions of use’ inspired the audience trigger. This draft example leaves effectiveness here untested."
+    },
     "next": "Ask the designer which risk to prioritize."
   }
 ]
@@ -112,9 +116,19 @@ Use lists of stable IDs. Each supplied list records the current set. Omitting a 
 | `related_tasks` | Tasks investigating or executing the decision. Multiple decisions can share a task. |
 | `related_changes` | Change records explaining a new constraint or why checks need repeating. |
 | `depends_on` | Decisions this direction relies on. Set during inquiry, choice or an active review. Dependencies must be active before confirming a choice. Cycles and missing links stop the batch. |
-| `library` | IDs of bundled Library entries. Keep project details out of shared entries. |
+| `library` | Current set of stable IDs for the [Library entries that influenced this decision](#trace-library-use). |
 
 Use `based_on` for local evidence that supports a choice. Use objects with `topic`, `id` and numeric internal `revision`. The helper checks each revision. When a source changes, check the new version before confirming the direction. Use `artifacts` for a list of textual locators, including design files, repository paths, pull requests or releases. A reference grants no access to the original.
+
+## Trace Library use
+
+When authorized to save, include only entries you read that changed the framing, alternatives, choice or verification. A counterexample can matter as much as the option chosen. Keep search results and unused reading out of the record.
+
+Use `library` for the current set of IDs. For a material contribution, explain it in the rationale or supply `library_notes` as in [Open and explore](#open-and-explore). This optional object maps IDs from the same update's `library` list to one line each. Name the relevant section, how it affected the decision and any material limit. Repeat the full current ID list when adding a note. Notes belong to the dated event and remain in the history if a later update changes the links.
+
+New citations must resolve to indexed files in this installation. The brief lists current IDs and `--decision` shows the dated reasoning. Use `based_on` and `observed_in` for versioned project evidence. A Library entry cannot establish what happened locally.
+
+An ID points to the current edition of an entry. When relying on it again, [check the passage](../library-usage.md#judge-the-fit) against the recorded interpretation. If it changed or is missing, preserve the original rationale, flag the gap and reassess only the affected conclusion. Retrieval alone leaves the choice and history untouched.
 
 ## Reconsider a choice
 

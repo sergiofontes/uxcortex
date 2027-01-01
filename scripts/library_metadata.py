@@ -125,17 +125,23 @@ def is_text(value):
     return isinstance(value, str) and value.strip() and value.splitlines() == [value] and "\0" not in value
 
 
-def validate(data, path):
-    """Validate one entry before resolving its relationships. Return draft omissions."""
-    kind, key = data.get("type"), data.get("id")
+def entry_folder(data):
+    kind = data.get("type")
     require(isinstance(kind, str) and kind in FOLDERS, "unknown entry type")
-    require(isinstance(key, str) and ID.fullmatch(key), "invalid entry ID")
-    require(path.name == key + ".md", f"filename must match id {key}")
     folder = FOLDERS[kind]
     if kind == "work":
         fmt = data.get("format")
         require(isinstance(fmt, str) and fmt in FORMATS, "unknown work format")
         folder += f"/{fmt}s"
+    return folder
+
+
+def validate(data, path):
+    """Validate one entry before resolving its relationships. Return draft omissions."""
+    kind, key = data.get("type"), data.get("id")
+    folder = entry_folder(data)
+    require(isinstance(key, str) and ID.fullmatch(key), "invalid entry ID")
+    require(path.name == key + ".md", f"filename must match id {key}")
     require(path.parent.as_posix() == folder, f"{kind} belongs in {folder}/")
 
     required, optional = (set(names.split()) for names in FIELDS[kind])

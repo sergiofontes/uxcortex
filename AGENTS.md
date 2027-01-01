@@ -15,3 +15,5 @@ Run `python3 scripts/library.py index` after editorial changes. Include both gen
 Follow the [common contract](references/skill-contract.md) when adding or changing an internal workflow. Keep the [catalog](references/catalog.md) aligned with its scope and expected result.
 
 Run `python3 -B -m unittest discover -s tests` to check the Skills, the Library index and the Helpers. Use temporary homes and synthetic projects in tests.
+
+When changing how Skills select or apply knowledge, use the [Library scenarios](tests/library-scenarios.md) to evaluate judgment separately from search results.

@@ -15,7 +15,7 @@ Designers install **[uxcortex](SKILL.md) as a single [Agent Skill](https://agent
 | Library · `library/` | Reusable knowledge, including theories, frameworks, and methods. Each method has one entry that designers and agents can consult. |
 | uxcortex · [`SKILL.md`](SKILL.md) | The single entry point that directs the agent to the instructions and references needed for the request. |
 | [Skills](references/catalog.md) · `references/` | Internal workflows with a [common contract](references/skill-contract.md) for inputs, permitted actions, results, verification and handoffs. |
-| Helpers · `scripts/` | Build and verify the Library index, resolve project identities, prepare briefs, check records for conflicts and write authorized updates. |
+| Helpers · `scripts/` | Build, search and verify the Library index, resolve project identities, prepare briefs, check records for conflicts and write authorized updates. |
 | [Project Context](#03-local-project-memory) · `~/.uxcortex/projects/<id>/` | A local brief, relevant constraints, open work and the history of one project. A project can start with a conversation. |
 | Project Repository | The product’s code, components, tokens, tests, and existing documentation. Keep original artifacts with the product. |
 | AI Agent | The host that interprets the request, follows the skill’s instructions, uses the available tools and checks the result. |
@@ -35,6 +35,7 @@ uxcortex/
 ├── editorial/
 ├── references/
 │   ├── catalog.md
+│   ├── library-usage.md
 │   ├── skill-contract.md
 │   ├── design-reasoning/
 │   │   ├── workflow.md
@@ -51,6 +52,7 @@ uxcortex/
 │   ├── library_index.py
 │   ├── library_markdown.py
 │   ├── library_metadata.py
+│   ├── library_search.py
 │   ├── project.py
 │   ├── project_decisions.py
 │   ├── project_evidence.py
@@ -71,6 +73,14 @@ The host controls tool and file access. An agent that can read Markdown can cons
 Markdown entries own the knowledge and declare relationships by stable ID. The [Library Helper](scripts/library.py) validates them and inverts each declared relationship once. It produces a [directory for readers](library/README.md) and a [structured index for agents](library/index.json) from the same data. Each entry links back to its own section in the directory. Changing a relationship updates the affected backlinks on the [next build](editorial/linking-policy.md#regenerating-the-index).
 
 Both files ship with the Agent Skill and can be read offline without running the Helper. The shared index contains only Library data. The private project index in `~/.uxcortex/` has a separate lifecycle.
+
+#### Applying Library knowledge
+
+Every Skill can use the shared [Library protocol](references/library-usage.md). Its contract identifies what the Skill needs to learn and how to check the result. [Design Reasoning](references/design-reasoning/workflow.md#select-knowledge-for-the-decision) uses the phase of each decision to guide discovery. For example, a tension can help compare alternatives, while a method helps check the outcome of the chosen design.
+
+The AI Agent translates the need into search terms. The optional [Helper](scripts/library.py) reads the bundled index locally. `search` returns a small set of candidates by words, type or direct relationship. `show` returns one full index record. Neither operation writes files or reads Project Context. Agents can also navigate the Markdown directly.
+
+The AI Agent checks the relevant passages against project evidence, looks for competing explanations and adapts the result to the designer's request. When saving is authorized, [Project Context](references/project-context/decisions.md#trace-library-use) can preserve the entry IDs and how they influenced the decision separately from local observations.
 
 #### Common Skill contract
 
@@ -220,9 +230,3 @@ A designer, an agent, or both can review a deliverable. Record what was inspecte
 The planned design review workflow will consult the Manifesto and cite a principle when it helps explain a finding or a trade-off. For example, if a form clears every field after one invalid entry, [principle 10](MANIFESTO.md#10-design-should-forgive-mistakes) supports keeping valid answers so the person can correct just the error.
 
 Project decisions stay local. A designer may delegate the selection of reusable insights. Sharing one requires separate authorization and a draft that stands on its own without private material. Only a person can [mark a Library entry as reviewed](editorial/review-policy.md#01-responsibility-for-review).
-
-### Planned work
-
-| Review item | Next step |
-| --- | --- |
-| 5 | Define how Skills select relevant Library entries, weigh their evidence and apply them to a design decision. |
