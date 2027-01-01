@@ -19,6 +19,8 @@ disciplines: [user-research]
 methods: [affinity-diagramming]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Persona Creation
 
 Build a composite around a recurring pattern of goals and behavior. Use it to represent people whose priorities might otherwise disappear from design decisions.

@@ -19,6 +19,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Red Team, Blue Team
 
 Give an independent group one day to challenge an early design. Thomas describes a design critique adapted from practices he associates with journalism and the military.

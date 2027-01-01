@@ -1,3 +1,5 @@
+<img src="../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Skills
 
 Choose by the result the designer needs. The designer invokes `uxcortex` for all Skills. Each workflow opens with its [contract](skill-contract.md). Use it to check scope, inputs and stopping conditions. [Combine Skills](skill-contract.md#combine-skills) only when the requested work needs more than one.

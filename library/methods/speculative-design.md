@@ -18,6 +18,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Speculative Design
 
 Tell a plausible story about a future use of a proposal. Thomas’s “Black Mirror rule” focuses on harm that could follow even when the feature behaves as specified.

@@ -19,6 +19,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Independent Feedback in Retrospectives
 
 Collect participants’ accounts before anyone hears a public verdict. Thomas proposes written notes and affinity mapping to make disagreement easier to express.

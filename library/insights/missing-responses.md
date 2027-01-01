@@ -17,6 +17,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # A Missing Response Can Be an Outcome of the Design
 
 A feedback channel can filter out the experience it was built to discover. Before interpreting silence, check what a person would have had to do or risk to leave a record.

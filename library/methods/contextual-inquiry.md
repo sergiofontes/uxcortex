@@ -19,6 +19,8 @@ disciplines: [user-research]
 methods: [user-interviews]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Contextual Inquiry
 
 Observe someone carrying out ordinary work in its usual setting. Ask about details while the tools, interruptions and other people that shape the task are still present.

@@ -21,6 +21,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Design for Cognitive Bias
 
 [David Dylan Thomas](../../authors/david-dylan-thomas.md) explores how cognitive biases shape the decisions of users, stakeholders and designers, and how design can reduce the harm those biases cause.

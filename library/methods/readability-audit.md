@@ -19,6 +19,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Readability Audit
 
 Separate a reader’s first impression of difficulty from their ability to use the information. Thomas describes the two audit criteria. The following task-based procedure is an editorial adaptation.

@@ -17,6 +17,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Redesigning a Public Health Funding Meeting
 
 A public health group kept allocating funds much as it had before, even as needs changed. [David Dylan Thomas](../authors/david-dylan-thomas.md) describes how a colleague he calls Frances and her team redesigned the discussion and the room. This account follows [chapter 3](../works/books/design-for-cognitive-bias.md#design-the-conversation), pp. 66–70.

@@ -18,6 +18,8 @@ concepts: [research-questions, research-bias]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Literature Review
 
 Assess whether existing studies can answer a design question or help narrow it. A study can describe a wider trend while leaving a particular organization’s practices unknown.

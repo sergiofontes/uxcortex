@@ -18,6 +18,8 @@ concepts: [research-questions]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Requirements Synthesis
 
 Reconcile accounts of what a project must accomplish. Keep the underlying outcome visible so the team can compare ways of meeting it.

@@ -18,6 +18,8 @@ concepts: [research-questions]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Workflow Mapping
 
 Draw the path of work across roles. Compare the current process with the proposed one to find changes in responsibility, staffing and approval.

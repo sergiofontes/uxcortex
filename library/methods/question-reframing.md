@@ -18,6 +18,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Question Reframing
 
 Turn a debate over a proposed solution into a question about the outcome it should enable. Thomas illustrates this shift with mobility and public procurement.

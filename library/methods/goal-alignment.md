@@ -19,6 +19,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Goal Alignment
 
 Trace competing requests to a shared purpose, then check whether the actions the organization rewards actually serve it.

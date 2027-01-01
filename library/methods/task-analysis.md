@@ -18,6 +18,8 @@ concepts: [mental-models]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Task Analysis
 
 Break a goal into the actions and decisions required to reach it. Look on both sides of the interface for steps that change the information or tools someone needs.

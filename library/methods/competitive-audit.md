@@ -18,6 +18,8 @@ concepts: [research-questions]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Competitive Audit
 
 Compare how other services and existing habits address the same need. A useful audit identifies what a person would have to give up to switch.

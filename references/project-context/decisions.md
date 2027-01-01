@@ -1,3 +1,5 @@
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Design decisions in Project Context
 
 Use a stable ID for a question worth revisiting. Keep the record as short as the decision allows. A question, a trade-off and the next check may be enough. A routine detail that follows the design system can stay in a task.

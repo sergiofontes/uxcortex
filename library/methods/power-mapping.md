@@ -18,6 +18,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Power Mapping
 
 Map interest in a decision against the power to influence it. Use the gap to plan a change in authority. Thomas describes Philadelphia’s Service Design Studio and credits Aditi Joshi for the map concept and Devika Menon for the diagram in fig. 4.4.

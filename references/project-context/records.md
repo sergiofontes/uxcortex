@@ -1,3 +1,5 @@
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Project Context records
 
 Run [project.py](../../scripts/project.py) with Python 3.9 or later. It uses the standard library. Replace `<skill-root>` with the absolute directory containing the installed `SKILL.md`. The examples use fictional projects.

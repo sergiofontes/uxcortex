@@ -19,6 +19,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # 8-Up
 
 Eight people develop ideas independently, then combine them in pairs, quartets and one final group. Thomas calls the exercise 8-Up and credits his mentor David Fiorito for teaching it to him.

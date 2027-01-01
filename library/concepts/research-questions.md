@@ -16,6 +16,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Research Questions
 
 A research question names something a team needs to learn to make a decision. It guides whom to involve, what to observe, and which conclusions the evidence can support.

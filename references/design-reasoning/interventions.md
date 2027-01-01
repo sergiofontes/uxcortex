@@ -1,3 +1,5 @@
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Forms of intervention
 
 Select the move that helps the designer most with the current decision. Combine moves when useful. A critique can end with a question. A delegated choice can include a challenge to the leading option and a check of the alternative.

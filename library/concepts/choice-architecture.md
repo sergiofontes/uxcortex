@@ -16,6 +16,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Choice Architecture
 
 Choice architecture is the arrangement of options and cues around a decision. A designer can influence what someone considers by changing order, prominence, effort or timing while keeping the available options fixed.

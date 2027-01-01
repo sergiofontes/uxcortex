@@ -1,3 +1,5 @@
+<img src="../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Evaluating Library use
 
 Run `python3 -B -m unittest discover -s tests` for candidate retrieval, link integrity and decision history. The [evaluation report](library-evaluation.md) describes how to reproduce the retrieval comparison and records the scenario outcomes. Evaluate the agent's use of the results separately. A good search hit can still lead to a poor intervention.

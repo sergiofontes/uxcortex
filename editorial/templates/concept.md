@@ -14,6 +14,8 @@ human_reviewed: false
 # related_tensions: []
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Concept name
 
 <!--

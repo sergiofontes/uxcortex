@@ -23,6 +23,8 @@ concepts: [research-questions, research-bias]
 methods: [user-interviews, contextual-inquiry, research-synthesis, persona-creation, scenario-writing]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Four Ds of Design Ethnography
 
 [Erika Hall](../authors/erika-hall.md) groups four concerns for designers learning about everyday behavior in [*Just Enough Research*](../works/books/just-enough-research.md), [2013 edition](../sources/just-enough-research-2013.md), pp. 82–84. The credit here refers to Hall’s presentation of the four Ds. Ethnography has a much wider history.

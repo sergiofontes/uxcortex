@@ -17,6 +17,8 @@ works: [just-enough-research]
 sources: [just-enough-research-2013]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Interviews Can Change the Work They Describe
 
 Asking colleagues the same question can prompt them to reconcile conflicting expectations. The next interview may describe an agreement that did not exist when the study began.

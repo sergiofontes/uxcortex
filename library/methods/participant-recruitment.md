@@ -19,6 +19,8 @@ concepts: [research-questions, research-bias]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Participant Recruitment and Screening
 
 Find people whose recent experience fits the question. A convenient recruitment channel can exclude the very people whose difficulties matter.

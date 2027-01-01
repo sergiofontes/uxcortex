@@ -17,6 +17,8 @@ works: [just-enough-research]
 sources: [just-enough-research-2013]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # A Transaction Can End Before the Task Does
 
 A team can record a successful purchase while the buyer still has work to do. Define completion from the perspective of everyone who must use the result.

@@ -18,6 +18,8 @@ concepts: [research-questions, research-bias]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Research Planning
 
 Turn a risky assumption into a study small enough to influence a decision. The deadline matters because a finding that arrives after a commitment may only help with the next release.

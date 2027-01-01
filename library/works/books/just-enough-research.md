@@ -21,6 +21,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Just Enough Research
 
 [Erika Hall](../../authors/erika-hall.md) shows design teams how to test their riskiest assumptions and decide when they have enough evidence to act.

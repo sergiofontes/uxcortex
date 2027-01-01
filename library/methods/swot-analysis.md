@@ -20,6 +20,8 @@ concepts: [research-questions]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # SWOT Analysis
 
 Compare internal capabilities with external conditions to identify a strategic choice. Hall attributes SWOT to Albert S. Humphrey (p. 96). This entry follows her application to design. The historical attribution has not been independently checked.

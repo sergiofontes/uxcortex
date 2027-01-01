@@ -17,6 +17,8 @@ works: [just-enough-research]
 sources: [just-enough-research-2013]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # A Missed Plan May Be a Coordination Problem
 
 Before building reminders for a shared activity, find out whether anyone had a settled plan to remember. A prompt can arrive on time and still leave the group unable to act.

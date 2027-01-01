@@ -11,6 +11,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # David Dylan Thomas
 
 David Dylan Thomas brings content strategy to questions of judgment and power. The [2020 author biography](../sources/design-for-cognitive-bias-2020.md) describes work across retail, publishing, healthcare, entertainment and finance and more than a hundred episodes of his *Cognitive Bias* podcast (PDF p. 115).

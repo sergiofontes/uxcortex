@@ -21,6 +21,8 @@ disciplines: [user-research]
 methods: [participant-recruitment, scenario-writing]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Usability Testing
 
 Watch someone attempt a realistic task with a design. Where do they hesitate, make a mistake, recover, or give up? A session can reveal a barrier worth fixing. Completing the task tells you little about whether someone would choose the product in the first place.

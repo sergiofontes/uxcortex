@@ -1,3 +1,5 @@
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Calibrating autonomy
 
 Determine the working relationship for each decision from the designer’s request. Use the modes below to interpret intent. The designer does not need to select a mode or use these names.

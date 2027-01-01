@@ -17,6 +17,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # User Research
 
 User research helps designers learn how people pursue a goal, what they expect, and where a design gets in their way. The question at hand determines whether to observe an existing routine, discuss a recent experience, or put a proposed solution to the test.

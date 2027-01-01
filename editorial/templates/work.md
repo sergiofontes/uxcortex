@@ -20,6 +20,8 @@ human_reviewed: false
 # related_tensions: []
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Work title
 
 <!--
@@ -30,6 +32,7 @@ Keep claims within the limits of source_access.
 Keep one entry per work across all disciplines. Copy this template to
 library/works/<plural-format>/<id>.md. Replace work-title with a unique
 English ID in kebab-case. Match the title to the main heading.
+In the copied file, change the image path to ../../../assets/logo_symbol.svg.
 
 Choose book, article, paper, talk, or interview as the format. Use the
 matching directory, such as books/ or talks/. List all author IDs in

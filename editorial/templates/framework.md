@@ -18,6 +18,8 @@ human_reviewed: false
 # methods: []
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Framework name
 
 <!--

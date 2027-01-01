@@ -19,6 +19,8 @@ works: [just-enough-research, design-for-cognitive-bias]
 sources: [just-enough-research-2013, design-for-cognitive-bias-2020]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # The Same Metric Can Reward Opposite Experiences
 
 A metric can rise when a design helps people explore and when it makes an answer harder to find. Decide which behavior would distinguish the two before treating the increase as success.

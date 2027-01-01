@@ -21,6 +21,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Review Before Commitment
 
 Before a consequential action, show what is about to happen while the person can still change it. This is an editorial adaptation of the friction-positive examples in [David Dylan Thomas’s *Design for Cognitive Bias*](../works/books/design-for-cognitive-bias.md), pp. 34–39. The interaction below is hypothetical.

@@ -17,6 +17,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Research Bias
 
 The way a team designs, conducts or interprets a study can make one answer easier to obtain than another. Naming the likely direction of that distortion helps a designer decide how much to rely on a finding.

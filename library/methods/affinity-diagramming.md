@@ -20,6 +20,8 @@ concepts: [research-questions, research-bias]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Affinity Diagramming
 
 Group observations by what they reveal about people’s activities. Retain a path from every proposed design change back to the details that suggested it.

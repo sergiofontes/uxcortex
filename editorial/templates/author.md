@@ -11,6 +11,8 @@ human_reviewed: false
 # sources: []
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Author name
 
 <!--

@@ -18,6 +18,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Cognitive Fluency
 
 Cognitive fluency is the felt ease of processing information. People can use that feeling to estimate how difficult a task will be or how credible a statement seems.

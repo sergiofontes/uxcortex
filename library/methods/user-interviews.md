@@ -19,6 +19,8 @@ disciplines: [user-research]
 methods: [participant-recruitment]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # User Interviews
 
 Ask someone to reconstruct a real experience. Listen for events, priorities and language that would be hard to anticipate in a fixed questionnaire.

@@ -18,6 +18,8 @@ concepts: [research-questions]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Web Analytics
 
 Use recorded activity to locate a change in behavior worth explaining. First specify the action that matters, who can take it and what success means for the service.

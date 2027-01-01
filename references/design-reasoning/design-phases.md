@@ -1,3 +1,5 @@
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Recognizing the design phase
 
 Infer the phase of each design question from the work that would move it forward now. A mature product can raise a discovery question. A new project can start with a choice ready to implement.

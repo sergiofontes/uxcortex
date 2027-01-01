@@ -1,3 +1,5 @@
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Onboarding a design project
 
 Begin with what brought the designer here. Reflect the intent in their language. Use this guide to choose what to ask or inspect next. Let the conversation determine the order.

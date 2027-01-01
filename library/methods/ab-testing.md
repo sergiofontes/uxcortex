@@ -25,6 +25,8 @@ concepts: [research-questions, research-bias]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # A/B Testing
 
 A split test randomly assigns traffic to competing designs and compares a specified outcome. It helps choose among versions people actually encounter. The team still has to decide which outcome matters.

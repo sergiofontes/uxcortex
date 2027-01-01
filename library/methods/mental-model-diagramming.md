@@ -21,6 +21,8 @@ disciplines: [user-research]
 methods: [affinity-diagramming]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Mental Model Diagramming
 
 Organize evidence around how people think about an activity and compare it with what the service offers. Hall draws on Indi Young’s work (pp. 127, 151). This entry uses Hall’s account.

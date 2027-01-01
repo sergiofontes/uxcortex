@@ -16,6 +16,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Cognitive Bias
 
 A cognitive bias is a recurring tendency for judgment to go astray. Thomas describes it as an error arising from a shortcut that usually saves effort (pp. 3–4).

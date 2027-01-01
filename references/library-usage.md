@@ -1,3 +1,5 @@
+<img src="../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Using the Library
 
 Any Skill can consult the [Library](../library/README.md) directly. For a lookup, answer from the requested entry. For a design judgment, use [Design Reasoning](design-reasoning/workflow.md) to identify the decision, phase and authority. Keep the search proportional to what could change.

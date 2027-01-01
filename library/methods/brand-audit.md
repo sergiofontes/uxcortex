@@ -18,6 +18,8 @@ concepts: [mental-models]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Brand Audit
 
 Check whether a service’s name, visual identity, language and behavior set expectations it can meet. A distinctive icon can help someone find a service while the service itself undermines the promise.

@@ -19,6 +19,8 @@ disciplines: [user-research]
 methods: [affinity-diagramming]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Research Synthesis and Reporting
 
 Turn session records into findings another person can inspect and use. A proposed change needs a different label from the observation that inspired it.

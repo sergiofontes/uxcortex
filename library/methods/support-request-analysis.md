@@ -19,6 +19,8 @@ disciplines: [user-research]
 methods: [affinity-diagramming]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Support Request Analysis
 
 Use incoming support requests to recover the task behind a requested fix. Hall points to support staff and customer language as sources of evidence. The procedure below applies her analysis guidance to those records.

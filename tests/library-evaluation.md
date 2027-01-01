@@ -1,3 +1,5 @@
+<img src="../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Library evaluation
 
 The [retrieval suite](library_evaluation.py) checks which entries the Helper returns. The [design scenarios](library-scenarios.md) check whether an agent uses them appropriately. Keep both checks when changing discovery metadata, ranking or Skill instructions.

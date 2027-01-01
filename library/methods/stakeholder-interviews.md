@@ -18,6 +18,8 @@ concepts: [research-questions, research-bias]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Stakeholder Interviews
 
 Interview the people who fund, approve, support or carry out the work. Differences in what they stand to gain can explain why an apparently simple change stalls.

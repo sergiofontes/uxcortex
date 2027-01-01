@@ -3,6 +3,8 @@ name: uxcortex
 description: Help designers find and apply design knowledge, identify the phase of a decision, challenge assumptions, compare alternatives, recommend a direction or choose within delegated authority. Use for design concepts and methods, product design questions, project onboarding, resuming work from a repository, preparing briefs and tracking evidence, tasks, changes and decisions through evaluation.
 ---
 
+<img src="assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # uxcortex
 
 Start with the designer's goal, the task at hand and the authority they have delegated. Use the designer's language.

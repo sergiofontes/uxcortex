@@ -11,6 +11,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Just Enough Research
 
 The [reading notes](../works/books/just-enough-research.md) cover the complete 2013 book in PDF. The cover credits Erika Hall as author and Jeffrey Zeldman for the foreword. The copyright page identifies the publisher, year, and ISBN. It gives no explicit edition number.

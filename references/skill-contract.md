@@ -1,3 +1,5 @@
+<img src="../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Skill contract
 
 Each internal Skill describes the work it owns, the authority it needs and what another Skill can rely on. Use the contract to guide the work. Tailor the response to the designer’s request and language. A single question can be a complete result.

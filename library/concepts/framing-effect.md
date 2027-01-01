@@ -16,6 +16,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Framing Effect
 
 The framing effect describes how the presentation of a choice can change judgment. Thomas also uses framing to examine the options a question takes for granted.

@@ -1,3 +1,5 @@
+<img src="assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Project Context
 
 Use [uxcortex](SKILL.md) for project work. Follow the [Project Context workflow](references/project-context/workflow.md) to identify, onboard or resume a project. Scope private reads to the selected project and save only authorized updates.

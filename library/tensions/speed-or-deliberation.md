@@ -21,6 +21,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Speed or Deliberation?
 
 Removing effort can make a task accessible. Adding a moment to reconsider can prevent someone from doing something they would regret. An interruption costs attention each time, including for people who already understand the consequences.

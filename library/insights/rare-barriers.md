@@ -17,6 +17,8 @@ works: [just-enough-research]
 sources: [just-enough-research-2013]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # A Rare Failure Can Expose a Missing Test Condition
 
 A failure observed once may be the only evidence about a specific way of using a product. Check who actually encountered the condition before using overall frequency to set priority.

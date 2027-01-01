@@ -18,6 +18,8 @@ concepts: [mental-models]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Scenario Writing
 
 Place a person with an established goal in a concrete situation. A scenario makes it possible to compare design alternatives against the same circumstances.

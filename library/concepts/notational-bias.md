@@ -16,6 +16,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Notational Bias
 
 Notational bias arises when a team assumes its way of representing something covers everything people need to express. A form, coding scheme or style rule can make a valid answer disappear.

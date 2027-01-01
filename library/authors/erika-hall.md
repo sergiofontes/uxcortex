@@ -11,6 +11,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Erika Hall
 
 Erika Hall cofounded Mule Design Studio in 2001. The [2013 author biography](../sources/just-enough-research-2013.md) describes her work there in research, interaction design, and strategy (PDF p. 163). Her writing gives designers a way to decide which uncertainties deserve investigation when time and access are limited.

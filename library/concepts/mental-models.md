@@ -16,6 +16,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Mental Models
 
 A mental model is a person’s working explanation of how something behaves. It helps them predict what an action will do. Designers can use those predictions to decide when a familiar convention helps and when a consequence needs to be explicit.

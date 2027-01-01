@@ -19,6 +19,8 @@ disciplines: [user-research]
 methods: [ab-testing, web-analytics, contextual-inquiry]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Optimization or Exploration?
 
 A team with a working service can spend its next round improving a familiar path or exploring a different way to meet the need. Existing customers benefit from predictability. People poorly served by the current design may never appear in the conversion figures.

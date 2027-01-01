@@ -11,6 +11,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Design for Cognitive Bias
 
 The [reading notes](../works/books/design-for-cognitive-bias.md) cover the complete 115-page PDF. The cover gives the series number and credits. The copyright page (PDF p. 4) gives the year, imprint and ISBN without a numbered edition. The author biography appears on PDF p. 115.

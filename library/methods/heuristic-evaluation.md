@@ -18,6 +18,8 @@ concepts: [mental-models]
 disciplines: [user-research]
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Heuristic Evaluation
 
 Inspect an interface against usability principles to identify potential barriers early. Hall credits Jakob Nielsen and Rolf Molich for the method and describes Nielsen’s ten heuristics (pp. 103–104).

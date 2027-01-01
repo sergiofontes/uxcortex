@@ -17,6 +17,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Collecting a Fact and Showing It Are Separate Decisions
 
 A team may need a fact to investigate unequal outcomes while a reviewer has no reason to see it during an individual decision. Decide separately whether to ask, who can use the answer and when.

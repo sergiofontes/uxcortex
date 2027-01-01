@@ -16,6 +16,8 @@ review_status: draft
 human_reviewed: false
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Interaction Design
 
 Interaction design concerns what people can do with a product or service, how they anticipate each consequence and how the system responds. The order of a few controls can shape what someone believes they have agreed to.

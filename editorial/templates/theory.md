@@ -16,6 +16,8 @@ human_reviewed: false
 # disciplines: []
 ---
 
+<img src="../../assets/logo_symbol.svg" alt="uxcortex" width="100">
+
 # Theory name
 
 <!--
