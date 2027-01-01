@@ -14,7 +14,7 @@ Designers install **[uxcortex](SKILL.md) as a single [Agent Skill](https://agent
 | [Editorial Policy](editorial/guidelines.md) | How to organize, attribute, link, and review shared knowledge. |
 | Library · `library/` | Reusable knowledge, including theories, frameworks, and methods. Each method has one entry that designers and agents can consult. |
 | uxcortex · [`SKILL.md`](SKILL.md) | The single entry point that directs the agent to the instructions and references needed for the request. |
-| [Skills](references/catalog.md) · `references/` | Internal instructions for specific tasks, including inputs, permitted actions, expected results and stopping conditions. |
+| [Skills](references/catalog.md) · `references/` | Internal workflows with a [common contract](references/skill-contract.md) for inputs, permitted actions, results, verification and handoffs. |
 | Helpers · `scripts/` | Resolve project identities, prepare briefs, check records for conflicts and write authorized updates. |
 | [Project Context](#03-local-project-memory) · `~/.uxcortex/projects/<id>/` | A local brief, relevant constraints, open work and the history of one project. A project can start with a conversation. |
 | Project Repository | The product’s code, components, tokens, tests, and existing documentation. Keep original artifacts with the product. |
@@ -32,6 +32,7 @@ uxcortex/
 ├── editorial/
 ├── references/
 │   ├── catalog.md
+│   ├── skill-contract.md
 │   ├── design-reasoning/
 │   │   ├── workflow.md
 │   │   ├── design-phases.md
@@ -54,11 +55,15 @@ uxcortex/
 
 Each host discovers one `SKILL.md` in its skills directory. It describes how to select Skills and sets boundaries that apply to all of them. The [catalog](references/catalog.md) maps tasks to workflows and expected results. For example, resuming a project takes the agent to [Project Context](references/project-context/workflow.md). The agent opens the onboarding guide only if the brief has a material gap.
 
-Each of the Skills has its own `references/<id>/` directory. Its `workflow.md` defines the inputs, actions, expected result and stopping conditions. Add a catalog entry and a workflow directory when a new specialization is ready. A task can involve several Skills. Pass along only the relevant evidence, decisions, permissions and open questions between steps.
-
 Resolve bundled resources relative to the installed skill. Keep host-specific setup outside the core so the same package can serve Codex, Claude Code, Antigravity and other compatible agents. The Project Repository needs no uxcortex files.
 
 The host controls tool and file access. An agent that can read Markdown can consult the Library. To manage persistent records through the helper, it also needs Python and access to the selected memory directory. If storage is unavailable, work from the conversation and tell the designer which updates remain unsaved.
+
+#### Common Skill contract
+
+Each Skill has a stable ID and a `references/<id>/workflow.md` file. Its opening [contract](references/skill-contract.md#declare-a-workflow) describes when to use or skip it, the inputs and resources it needs, its authority, possible changes, expected result, checks, stopping conditions and handoffs. The procedure that follows belongs to that Skill. Register a new Skill in the [catalog](references/catalog.md) when its workflow is ready.
+
+When [combining Skills](references/skill-contract.md#combine-skills), the AI Agent carries a focused brief between steps. Each Skill returns the requested result, the checks it performed and any unresolved question. For example, Project Context can supply earlier alternatives to Design Reasoning and later save an authorized recommendation while leaving the decision open. Passing a result between Skills preserves the designer’s limits on choosing, editing, saving and sharing.
 
 ### 02. Task and autonomy
 
@@ -101,8 +106,6 @@ Within the delegated scope, weigh the evidence, impact, cost of reversal and cla
 For example, a request to remove a confirmation before publishing raises a [tension between speed and deliberation](library/tensions/speed-or-deliberation.md). In a critique, the agent might ask, “If a writer posts to the wrong audience, what can deleting the post undo?” With authority to choose and implement, the agent could remove confirmations for routine edits, keep a [review step](library/patterns/review-before-commitment.md) only when the audience expands, and check that writers can return to editing without losing work.
 
 A future Library entry could document Rodrigo Silva’s *Design Automatizado* as a reference for questioning assumptions.
-
-Across Skills, carry the goal, delegated scope, decisions, artifact revision, evidence and open questions between steps. This working brief can stay in the conversation. When the designer authorizes a [decision record](#design-decision-lifecycle), `project-context` preserves the choice or open question and its rationale.
 
 ### 03. Local project memory
 
@@ -209,5 +212,4 @@ Project decisions stay local. A designer may delegate the selection of reusable 
 
 | Review item | Next step |
 | --- | --- |
-| 4 | Define a common contract for Skills. |
 | 5 | Improve how agents find and apply knowledge from the Library. |

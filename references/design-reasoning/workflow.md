@@ -1,6 +1,19 @@
 # Design Reasoning
 
-Use this Skill whenever a design choice needs judgment, including during another Skill’s workflow. Calibrate your help for each decision. The designer may delegate the details of an interaction while keeping the underlying product policy open.
+## Contract
+
+| Field | Design Reasoning |
+| --- | --- |
+| Use when | A design question needs judgment, on its own or during another task. |
+| Skip when | For a concept lookup, consult the Library directly. For an existing rationale alone, use [Project Context](../project-context/workflow.md). |
+| Inputs | Start with the designer’s intent and the question or artifact at hand. Infer the phase per decision. A conversation can suffice. |
+| Resources | Use the Manifesto, relevant Library entries and available evidence. Identify assumptions when evidence is missing. |
+| Authority | Question, explore or recommend as requested. Choose only within delegated criteria. The designer retains any reserved choice. |
+| Changes | Reasoning alone changes no files. Carry out and verify product changes only within an authorized execution task. |
+| Result | Return the intervention suited to this decision, with material trade-offs, assumptions and any remaining choice. |
+| Checks | Verify the fit to the goal, criteria and delegation. Separate predictions, inspected behavior and observed outcomes. |
+| Stop | End at the requested intervention. Pause a dependent action if a consequential premise or a choice reserved to the designer remains unresolved. |
+| Handoff | Request missing project evidence from Project Context. Return the conclusion and limits to the requesting Skill. Send authorized records to Project Context for verification. |
 
 ## Identify the decision
 
@@ -23,7 +36,7 @@ Keep this assessment proportional. For a familiar, reversible detail covered by 
 
 ## Continue across Skills
 
-If another [Skill](../catalog.md) is needed, pass along only the relevant outcome, question and phase, settled choices, evidence, constraints, trade-offs, criteria, permissions and stopping point. This working brief can stay in the conversation.
+Follow the [common contract](../skill-contract.md#combine-skills) when working across Skills. If another Skill supplied the relevant brief, use it directly. Carry forward the criteria, who owns the choice and what would change the conclusion.
 
 [Reassess the phase](design-phases.md#adjust-as-the-work-changes) when the question changes. Adapt the intervention and revisit any checks that depended on the earlier premise. Continue independent work. Resume the authorized scope once the issue is resolved.
 

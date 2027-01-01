@@ -1,6 +1,23 @@
 # Project Context
 
-Keep original artifacts in the Project Repository. A conversation can supply the first goal. Follow the [local memory model](../../ARCHITECTURE.md#03-local-project-memory).
+## Contract
+
+| Field | Project Context |
+| --- | --- |
+| Use when | Identify, onboard or resume a project, retrieve a brief or decision history, link a repository or maintain local records. |
+| Skip when | For a standalone design question that needs no project memory, use [Design Reasoning](../design-reasoning/workflow.md) directly. |
+| Inputs | A goal can start onboarding. Use a name, ID or repository signal to find existing work. Establish the project before opening private records. |
+| Resources | Use the conversation, authorized evidence and [Helpers](../../scripts/project.py) for stored records. If storage is unavailable, work from supplied context and flag unsaved work. |
+| Authority | Read the selected project within scope. Establish separate authority for creating a project, saving records and linking or replacing a repository binding. |
+| Changes | Write only authorized updates in the local memory directory. Keep original artifacts in the Project Repository. |
+| Result | Return the requested identity, brief, history or verified update with unresolved questions and the next action when relevant. |
+| Checks | Check project identity and source revisions. For record updates, inspect the preview, apply the authorized batch and verify the refreshed brief. |
+| Stop | Stop at the requested result. Pause private reads on uncertain identity and writes on conflicts, missing permission or unsupported formats. |
+| Handoff | Supply only the relevant brief to [Design Reasoning](../design-reasoning/workflow.md) when a choice needs judgment. Preserve the distinction between a recommendation and an authorized choice on return. |
+
+## Access local memory
+
+Follow the [local memory model](../../ARCHITECTURE.md#03-local-project-memory) and the [common contract](../skill-contract.md#combine-skills) when other Skills need context. Keep Helper revisions in this workflow for the duration of the assignment.
 
 Run [project.py](../../scripts/project.py) with Python 3.9 or later. Replace `<skill-root>` with the absolute directory containing the installed `SKILL.md`. Stay in the product's working directory. The helper uses `~/.uxcortex/` or the designer's absolute `UXCORTEX_HOME` override. If Python or storage is unavailable, continue in the conversation and say what remains unsaved.
 
@@ -33,7 +50,7 @@ Distill the goal, audience, current situation, constraints, relevant decisions, 
 
 ## Track a design decision
 
-When the task calls for judgment about the choice, use [Design Reasoning](../design-reasoning/workflow.md) with the relevant brief and current delegation. Retrieving or recording an established choice alone requires no new deliberation.
+Retrieving or recording an established choice alone requires no new deliberation. Reuse a judgment already supplied for this assignment while its evidence and scope still hold.
 
 Follow the [decision guide](decisions.md) when a choice affects people, is costly to reverse, involves significant uncertainty or disagreement, or matters to other work. Respect explicit requests to record or omit a decision. Keep routine details in the task. Save only with authority to maintain local memory.
 
