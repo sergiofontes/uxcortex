@@ -27,7 +27,8 @@ def revision(name, content):
 
 
 def token(project):
-    files = {path: revision(path, content) for path, content in project.original.items()}
+    files = {path: revision(path, content) for path, content in project.original.items()
+             if not path.startswith("history/")}
     return encode(project.root.name, files)
 
 

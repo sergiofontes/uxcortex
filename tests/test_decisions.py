@@ -6,7 +6,7 @@ import sys
 from test_project_context import ProjectFixture
 
 
-class DecisionTest(ProjectFixture):
+class DecisionFixture(ProjectFixture):
     def setUp(self):
         super().setUp()
         self.question = dict(kind="decision", id="date", status="open", question="How should we show validity?")
@@ -35,6 +35,8 @@ class DecisionTest(ProjectFixture):
                        cwd=self.cwd, check=True, capture_output=True)
         return library
 
+
+class DecisionTest(DecisionFixture):
     def test_question_to_implementation_and_evaluation_keeps_history(self):
         self.install_library()
         self.save(dict(self.question, phase="discovery", intent="Avoid invalid bookings",
@@ -256,7 +258,7 @@ class DecisionTest(ProjectFixture):
 
     def test_format_two_reads_as_active_and_upgrades_on_authorized_update(self):
         project = self.project / "PROJECT.md"
-        project.write_text(project.read_text().replace('"format_version": 3', '"format_version": 2'))
+        project.write_text(project.read_text().replace('"format_version": 4', '"format_version": 2'))
         previous = ("# Show a date\n\n## 2026-01-01\n\n- **Who** Designer\n- **Why** Set expectations\n"
                     "- **Evidence** Guide v1\n- **Revisit** Flexible dates\n- **Status** active\n")
         self.path.write_text(previous)
@@ -264,6 +266,6 @@ class DecisionTest(ProjectFixture):
         preview = self.preview(self.base_revision("--decision", "date"), self.progress)
         self.assertEqual(self.snapshot(), before)
         self.apply(preview, self.progress)
-        self.assertIn('"format_version": 3', project.read_text())
+        self.assertIn('"format_version": 4', project.read_text())
         self.assertTrue(self.path.read_text().startswith(previous))
         self.assertIn("Implementation — partial", self.brief())

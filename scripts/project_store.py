@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 SKILL = Path(__file__).resolve().parents[1]
-FORMAT_VERSION = 3
+FORMAT_VERSION = 4
 
 
 def require(condition, message):
@@ -36,9 +36,20 @@ def home_path():
     require(home.is_absolute(), "UXCORTEX_HOME must be an absolute path.")
     require(not home.is_symlink(), "Refusing a symlink at uxcortex Home.")
     home = home.resolve()
-    require(not home.is_relative_to(SKILL), "Keep uxcortex Home outside the installed skill.")
+    require(not home.is_relative_to(SKILL) and not SKILL.is_relative_to(home), "Keep uxcortex Home outside the installed skill.")
     require(not (home / "projects").is_symlink(), "Refusing a symlink at projects.")
+    for directory in (home, *home.parents):
+        marker = directory / ".git"
+        require(not marker.exists() and not marker.is_symlink(),
+                "Keep uxcortex Home outside Git repositories.")
     return home
+
+
+def check_location(home, links):
+    for link in links:
+        root = Path(link["path"]).resolve()
+        require(not home.is_relative_to(root) and not root.is_relative_to(home),
+                "Keep uxcortex Home separate from the Project Repository.")
 
 
 def project_path(home, project_id):
@@ -64,6 +75,8 @@ def write_file(path, text):
     try:
         with tmp:
             tmp.write(text)
+            tmp.flush()
+            os.fsync(tmp.fileno())
         os.replace(tmp.name, path)
     finally:
         Path(tmp.name).unlink(missing_ok=True)
@@ -71,12 +84,22 @@ def write_file(path, text):
 
 @contextmanager
 def locked(directory):
-    lock = directory / ".updating"
-    lock.mkdir()
-    try:
+    # An OS lock is released even if a writer dies before it can run finally.
+    require(not (directory / ".updating").exists(), "Project update in progress. Retry.")
+    path = directory / ".writer"
+    regular_file(path)
+    with path.open("a+b") as lock:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            raise ValueError("Project update in progress. Retry.") from error
         yield
-    finally:
-        lock.rmdir()
 
 
 def git(directory, *args):
@@ -142,7 +165,8 @@ def repository_link(path, role, scope):
 
 
 def validate_identity(data, project_id):
-    require(isinstance(data, dict) and set(data) == {"id", "name", "aliases", "repositories"}
+    require(isinstance(data, dict) and set(data) - {"archived"} == {"id", "name", "aliases", "repositories"}
+            and isinstance(data.get("archived", False), bool)
             and data["id"] == slug(project_id), "Invalid project identity. Check the ID and fields.")
     line(data["name"])
     require(isinstance(data["aliases"], list) and isinstance(data["repositories"], list),
@@ -184,7 +208,7 @@ def read_header(stream, project_id):
             fields = json.loads("".join(lines))
             require(isinstance(fields, dict) and "name" not in fields, "Invalid project metadata.")
             version = fields.pop("format_version", 1)
-            require(type(version) is int and version in (1, 2, FORMAT_VERSION),
+            require(type(version) is int and version in (1, 2, 3, FORMAT_VERSION),
                     "Unsupported Project Context format. Use a compatible uxcortex installation.")
             return validate_identity({"name": title[2:], **fields}, project_id)
         lines.append(row)
@@ -203,6 +227,8 @@ def load_index(home):
 
 
 def save_index(home, index):
+    for item in index.values():
+        check_location(home, item["repositories"])
     write_file(home / "index.json", json.dumps(index, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
 
@@ -271,6 +297,7 @@ def repository_matches(index, path):
 
 def resolve(home, query, path):
     index = load_index(home)
+    index = {key: item for key, item in index.items() if not item.get("archived")}
     reasons = {}
     if query:
         key = line(query).casefold()
@@ -283,6 +310,13 @@ def resolve(home, query, path):
     matches = repository_matches(index, path)
     for pid, _, signals in matches:
         reasons.setdefault(pid, set()).update(signals)
+    for pid in reasons:
+        root = project_path(home, pid)
+        path = root / "PROJECT.md"
+        require(regular_file(path), "Missing project identity. Run reindex.")
+        with path.open(encoding="utf-8") as stream:
+            require(read_header(stream, pid) == index[pid], "Project identity changed. Run reindex.")
+        check_location(home, index[pid]["repositories"])
     statuses = {status for _, status, _ in matches}
     if not reasons:
         status = "unmatched"

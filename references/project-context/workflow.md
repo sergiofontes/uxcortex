@@ -37,6 +37,12 @@ Run `python3 "<skill-root>/scripts/project.py" brief <id>` for the selected proj
 
 Check source revisions, prior decisions and unresolved changes against the current request. Treat old permissions as history. If an affected decision needs review, explain what changed and [assess its impact](decisions.md#reconsider-a-choice) before relying on it. Resume from the relevant open question without repeating what the designer has covered.
 
+## Manage and inspect a project
+
+Use the [maintenance and search guide](maintenance.md) for focused retrieval, checking a project, recovering interrupted writes, editing identity or goals, removing links, archiving and restoring. Verify the selected ID before inspecting records. For an archived project use the explicit ID and confirm the designer wants it restored before resuming writes.
+
+For large projects find relevant items first, then open a focused brief with the selected IDs. Search results are leads. Keep the brief revisions for any later update. When the work depends on an earlier Library contribution, request a citation comparison and inspect changed passages.
+
 ## Onboard a project
 
 Use the [onboarding guide](onboarding.md) when starting a project or filling a material gap in an existing brief. A first conversation about a mature product may require substantial discovery. A new idea may already have strong evidence.
@@ -58,7 +64,7 @@ Follow the [decision guide](decisions.md) when a choice affects people, is costl
 
 1. Recover the relevant question, alternatives, evidence and prior choices. Use `--decision <id>` to read the dated history. A task describes the work. A decision explains a choice that may affect several tasks.
 2. Record an open question as soon as it is useful. Add only what is known. Infer the design phase from the work on that question. A recommendation remains open until an authorized choice is made.
-3. Record who chose what, why, the consequences and the expected outcome. Track implementation separately using artifact locations and revisions. When results arrive, compare them to the expectation and distinguish observations from interpretations.
+3. Record who chose what, why, the consequences and the expected outcome. Track implementation separately using artifact locations and revisions. When results arrive, compare them to the expectation, distinguish observations from interpretations and record the [evaluation and lesson](decisions.md#evaluate-a-prediction) within scope. Recheck corrected observations before reusing prior conclusions.
 4. Reconsider the affected choices with the designer or within explicitly delegated authority. Preserve earlier reasoning, explain what changed and identify the next check. Recheck downstream decisions individually.
 
 When a Library entry influenced a decision, follow [Trace Library use](decisions.md#trace-library-use) to preserve the contribution and its limits. When resuming a judgment, return the relevant references with the brief. Use the [Library protocol](../library-usage.md) to reassess their fit if the question, evidence or source changed.

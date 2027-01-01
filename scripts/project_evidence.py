@@ -40,9 +40,10 @@ def block(key, entry, *, labelled=True, numbered=True):
     kind = entry["kind"]
     label = field("kind", TOPIC_KINDS[kind]) + "\n" if labelled else ""
     number = field("evidence revision", entry["evidence_revision"]) + "\n" if numbered else ""
+    labels = field("tags", entry["tags"]) + "\n" if "tags" in entry else ""
     return (f"<!-- {kind} {key} -->\n### {key}\n\n{entry['text']}\n\n{label}"
             f"{field('source', entry['source'])}\n{field('revision', entry['revision'])}\n"
-            f"{number}<!-- end {kind} {key} -->")
+            f"{number}{labels}<!-- end {kind} {key} -->")
 
 
 def series(project, topic, key):
@@ -90,7 +91,9 @@ def record_evidence(project, data):
     if entries:
         latest = entries[-1]
         require(latest["kind"] == data["kind"], f"Keep the original evidence kind for {key}.")
-        if all(latest[k] == data[k] for k in SOURCE_FIELDS):
+        if "tags" in latest:
+            data.setdefault("tags", latest["tags"])
+        if all(latest[k] == data[k] for k in SOURCE_FIELDS) and latest.get("tags") == data.get("tags"):
             return
         require(previous and all(previous[k] == latest[k] for k in SOURCE_FIELDS)
                 and previous["source"] == data["source"], f"Conflict on {key}. Check the last import.")
@@ -110,7 +113,7 @@ def record_evidence(project, data):
 
 
 def references(refs):
-    require(isinstance(refs, list) and refs, "Supply a list of evidence references in based_on.")
+    require(isinstance(refs, list), "Supply a list of evidence references.")
     result = {}
     for ref in refs:
         require(isinstance(ref, dict) and set(ref) == {"topic", "id", "revision"}
@@ -122,8 +125,8 @@ def references(refs):
     return result
 
 
-def dependencies(text):
-    raw = last_field(text, "based on")
+def dependencies(text, label="based on"):
+    raw = last_field(text, label)
     return references(json.loads(raw)) if raw else {}
 
 

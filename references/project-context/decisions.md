@@ -10,13 +10,14 @@ Run [project.py](../../scripts/project.py) from the product directory. Read the 
 
 Use the [milestone protocol](records.md#save-a-milestone) for every example below. Each JSON array is a separate milestone. Preview against the brief revision, inspect the effects, apply the same batch using the preview revision when authorized, then read the refreshed brief. Keep one update per decision ID in each batch.
 
-Three independent questions guide the record.
+Four independent questions guide the record.
 
 | Question | Field | Values |
 | --- | --- | --- |
 | What work are we doing on this question? | `phase` | `discovery`, `definition`, `exploration`, `convergence`, `execution`, `evaluation` |
 | Has someone made a choice, and is it still applicable? | `status` | `open`, `active`, `needs-review`, `superseded`, `retired` |
 | How much of the choice is in the product? | `implementation` | `not-started`, `in-progress`, `partial`, `implemented` |
+| How does the result compare with the prediction? | `evaluation` | `pending`, `supported`, `contradicted`, `inconclusive`, `needs-recheck` |
 
 [Infer the phase](../design-reasoning/design-phases.md) for each question from the work at hand. On resumption, the brief shows the last phase recorded for that question. Reassess it against the current request and evidence. An approved choice can await implementation. A shipped choice can return to exploration.
 
@@ -109,6 +110,27 @@ Append `decision-update` entries after a choice. Keep artifact references local,
 ]
 ```
 
+## Evaluate a prediction
+
+Record the prediction before interpreting results. A new expectation or observation defaults to `pending`. Earlier records without an assessment remain unassessed. A test plan or a working prototype alone cannot establish success with people.
+
+When evaluating, supply the observed outcome, a conclusion and a short `learning` together. Explain the comparison, the audience and version it covers and what remains uncertain. Use `supported` or `contradicted` for a clear comparison and `inconclusive` when the evidence cannot distinguish alternatives. For instance, after predicting that writers would identify the new audience before sending, an evaluation could read as follows.
+
+```json
+[
+  {
+    "kind": "decision-update", "id": "publication-confirmation", "phase": "evaluation",
+    "observed_outcome": "Two of five writers missed the wider audience on web v4.",
+    "observed_in": [{"topic":"research","id":"audience-test","revision":1}],
+    "evaluation": "contradicted",
+    "learning": "The prompt did not ensure recognition in this sample. We have not isolated the cause.",
+    "next": "Check which audience label the two writers relied on."
+  }
+]
+```
+
+A revision to the current `observed_in` evidence flags the evaluation as `needs-recheck`. This signal belongs to the Helper. Reassess with current observation references before using the result. If the evidence is also a premise, its revision independently flags the choice for review. Keep implementation, prediction and earlier assessments in the history. A surprising observation can justify a [review](#reconsider-a-choice) without automatically reversing the choice. Use [Design Reasoning](../design-reasoning/workflow.md#help-the-designer-learn) to frame the next useful intervention.
+
 ## Connect records
 
 Use lists of stable IDs. Each supplied list records the current set. Omitting a field preserves the previous links. Use an empty list to explicitly remove obsolete links. All prior entries remain in the decision file.
@@ -130,7 +152,9 @@ Use `library` for the current set of IDs. For a material contribution, explain i
 
 New citations must resolve to indexed files in this installation. The brief lists current IDs and `--decision` shows the dated reasoning. Use `based_on` and `observed_in` for versioned project evidence. A Library entry cannot establish what happened locally.
 
-An ID points to the current edition of an entry. When relying on it again, [check the passage](../library-usage.md#judge-the-fit) against the recorded interpretation. If it changed or is missing, preserve the original rationale, flag the gap and reassess only the affected conclusion. Retrieval alone leaves the choice and history untouched.
+The Helper fingerprints the Markdown of each newly supplied citation using SHA-256. An edit between preview and apply invalidates the preview. Repeating the full ID list preserves earlier fingerprints. Supply a new note for a previously cited entry when a new reading should replace its current fingerprint. The dated record keeps the fingerprints, rationale and notes. A fingerprint identifies the consulted text without keeping a private copy of the Library.
+
+Use `brief museum --decision validity --check-library` to compare the current references. A result can be `unchanged`, `changed`, `unavailable` or `unversioned` for older records. A formatting change can also change the fingerprint. An ID points to the current edition of an entry. When relying on it again, [check the passage](../library-usage.md#judge-the-fit) against the recorded interpretation. If it changed or is missing, preserve the original rationale, flag the gap and reassess only the affected conclusion. Retrieval alone leaves the choice and history untouched.
 
 ## Reconsider a choice
 
@@ -147,8 +171,23 @@ To request reconsideration based on results, a changed audience or a designer's 
 ]
 ```
 
-- **Retain** the direction with an `active` review, `who`, `why` and current revisions for all previously cited evidence. Update `depends_on` if a prerequisite was replaced and `revisit` if the conditions have changed. Reassess downstream choices individually.
+- **Retain** the direction with an `active` review, `who`, `why` and current revisions for all continuing evidence. Explicitly release obsolete premises as described below. Update `depends_on` if a prerequisite was replaced and `revisit` if the conditions have changed. Reassess downstream choices individually.
 - **Replace** it with an authorized active decision under a new ID and `replaces` pointing to the earlier ID. Both files link to each other. The earlier choice becomes `superseded`.
 - **Retire** an obsolete question or choice with a `retired` review, `who` and `why`. Retired and superseded records remain accessible with `--decision` and leave the current index.
 
 Use `notes` and `next` for relevant context and follow-up. Keep the choice with the designer whenever they have retained it.
+
+## Release an obsolete premise
+
+When the direction still holds but its basis has changed, use an active review. Explain the change in `why`. List the exact previous references being removed in `release_evidence` and the complete remaining basis, including any replacements at their current revisions, in `based_on`. Include the affected topics in the brief. Use `based_on: []` only when releasing the entire prior basis. The Helper checks the difference and preserves the historical references.
+
+```json
+[
+  {
+    "kind": "review", "id": "publication-confirmation", "status": "active", "who": "Designer",
+    "why": "The release policy now governs audience expansion. The prototype guide is obsolete.",
+    "release_evidence": [{"topic":"design","id":"prototype-guide","revision":1}],
+    "based_on": [{"topic":"business","id":"release-policy","revision":2}]
+  }
+]
+```

@@ -137,13 +137,17 @@ class ProjectContextTest(ProjectFixture):
         self.assertIn("reindex", self.cli("resolve", "sample", error=True))
         self.cli("reindex")
         self.assertEqual(json.loads(index.read_text()), expected)
-        (self.home / "projects/museum/PROJECT.md").rename(self.base / "stored.md")
+        path = self.home / "projects/museum/PROJECT.md"
+        # Lookup only parses the header. A damaged brief must remain unread.
+        path.write_bytes(path.read_bytes() + b" " * 16384 + b"\xff")
         for query in ("MUSEUM", "Museu de Arte", "exposições", "gallery"):
             match = self.resolve(query)
             self.assertEqual(match["status"], "match")
             self.assertEqual([m["name"] for m in match["matches"]], ["Museu de Arte"])
             self.assertEqual(set(match["matches"][0]), {"id", "name", "signals"})
         self.assertEqual(self.resolve(), {"status": "unmatched", "matches": []})
+        path.rename(self.base / "stored.md")
+        self.assertIn("reindex", self.cli("resolve", "museum", error=True))
         original = index.read_bytes()
         self.cli("reindex", error=True)
         self.assertEqual(original, index.read_bytes())
@@ -533,7 +537,7 @@ class ProjectContextTest(ProjectFixture):
 
     def test_legacy_format_upgrades_only_on_write_and_future_formats_are_rejected(self):
         path = self.project / "PROJECT.md"
-        path.write_text(path.read_text().replace('  "format_version": 3,\n', ''))
+        path.write_text(path.read_text().replace('  "format_version": 4,\n', ''))
         (self.project / "history/evidence").rmdir()
         (self.project / "history").rmdir()
         topic = self.project / "context/BUSINESS.md"
@@ -543,12 +547,12 @@ class ProjectContextTest(ProjectFixture):
         preview = self.preview(self.base_revision("--topic", "business"), self.revised_fact())
         self.assertEqual(before, self.snapshot())
         self.apply(preview, self.revised_fact())
-        self.assertIn('"format_version": 3', path.read_text())
+        self.assertIn('"format_version": 4', path.read_text())
         old = json.loads(self.cli("history", "sample", "business", "days"))[0]
         self.assertIsNone(old["recorded_on"])
         self.assertEqual(old["text"], "One day.")
         base = self.base_revision()
-        path.write_text(path.read_text().replace('"format_version": 3', '"format_version": 99'))
+        path.write_text(path.read_text().replace('"format_version": 4', '"format_version": 99'))
         before = self.snapshot()
         self.cli("brief", "sample", error=True)
         self.cli("link", "sample", "--role", "web", error=True)

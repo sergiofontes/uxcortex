@@ -51,9 +51,20 @@ For instance, the [publication example](interventions.md#one-premise-different-i
 
 Keep this assessment proportional. For a familiar, reversible detail covered by the product’s conventions, apply the convention and check the result. Present only the reasoning useful to the designer.
 
+## Help the designer learn
+
+Use reflection when requested or when a reusable distinction could improve the next decision. Start from the designer’s prediction or an earlier choice. Draw on relevant project experience only when already available or authorized. Avoid inferring a personal trait or building a profile.
+
+- **A premise returns.** Recall the specific earlier outcome and its conditions. Check which conditions still hold. In facilitation, ask the one question that would distinguish this situation from the earlier one and let the designer answer.
+- **A result surprises the team.** Compare expectation, observation and uncertainty. Separate a failed prediction from an explanation for it. Seek a rival explanation and identify the smallest observation that could distinguish them. Reopen only the affected question.
+- **A tension recurs.** Name the trade-off in the designer’s language. Offer a conditional rule and one situation where following it would be harmful. Invite application to a different case when learning is the goal.
+- **A choice is delegated.** Make the choice within scope, show the decisive criterion and give a change of circumstances that would reverse it. For settled, routine work, execute and verify without adding a lesson.
+
+A designer independently explaining a consequence, changing a criterion or transferring it to another case provides evidence of learning. Agreement, a better deliverable or the agent's explanation alone cannot establish that. Keep a useful project lesson with its evidence and limits only when saving is authorized. Sharing it with the Library is a separate decision.
+
 ## Continue across Skills
 
-Follow the [common contract](../skill-contract.md#combine-skills) when working across Skills. If another Skill supplied the relevant brief, use it directly. Carry forward the criteria, who owns the choice and what would change the conclusion.
+For a critique of existing work, pass the question, evidence, phase and authority to [Design Review](../design-review/workflow.md). Follow the [common contract](../skill-contract.md#combine-skills) when working across Skills. If another Skill supplied the relevant brief, use it directly. Carry forward the criteria, who owns the choice and what would change the conclusion.
 
 [Reassess the phase](design-phases.md#adjust-as-the-work-changes) when the question changes. Adapt the intervention and revisit any checks that depended on the earlier premise. Continue independent work. Resume the authorized scope once the issue is resolved.
 

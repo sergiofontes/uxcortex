@@ -1,5 +1,6 @@
 """Append the history of a design question and reconcile explicit dependencies."""
 
+import hashlib
 import json
 from datetime import date
 from graphlib import CycleError, TopologicalSorter
@@ -10,6 +11,7 @@ from project_store import SKILL, line, require, slug
 KINDS = ("decision", "decision-update", "review")
 PHASES = ("discovery", "definition", "exploration", "convergence", "execution", "evaluation")
 IMPLEMENTATION = ("not-started", "in-progress", "partial", "implemented")
+EVALUATIONS = ("pending", "supported", "contradicted", "inconclusive")
 CLOSED = ("retired", "superseded")
 LINKS = {"related_tasks": "tasks", "related_changes": "changes", "depends_on": "decisions"}
 LISTS = ("constraints", "assumptions", "tensions", "alternatives", "criteria", "consequences", "artifacts")
@@ -17,12 +19,12 @@ COMMON = ("phase", "notes", "next", "related_tasks", "related_changes", "library
 INQUIRY = ("context", "intent", "constraints", "assumptions", "tensions", "alternatives",
            "criteria", "recommendation")
 CHOICE = ("choice", "who", "why", "consequences", "expected_outcome", "revisit", "implementation", "replaces")
-PROGRESS = ("implementation", "expected_outcome", "observed_outcome", "observed_in")
-ORDER = ("title", "question", "phase", "context", "intent", "constraints", "assumptions", "tensions",
+PROGRESS = ("implementation", "expected_outcome", "observed_outcome", "observed_in", "evaluation", "learning")
+ORDER = ("title", "tags", "question", "phase", "context", "intent", "constraints", "assumptions", "tensions",
          "alternatives", "criteria", "recommendation", "choice", "who", "why", "evidence", "revisit",
-         "based_on", "replaces", "consequences", "expected_outcome", "implementation", "artifacts",
-         "observed_outcome", "observed_in", "notes", "next", "related_tasks", "related_changes",
-         "depends_on", "library", "library_notes")
+         "based_on", "release_evidence", "replaces", "consequences", "expected_outcome", "implementation", "artifacts",
+         "observed_outcome", "observed_in", "evaluation", "learning", "notes", "next", "related_tasks", "related_changes",
+         "depends_on", "library", "library_revisions", "library_notes")
 
 
 def check_library(ids):
@@ -32,8 +34,33 @@ def check_library(ids):
 
     library = directory(SKILL)
     entries = read_index(library)
+    versions = {}
     for key in ids:
-        lookup(library, entries, key)
+        item = lookup(library, entries, key)
+        text = (library / item["path"]).read_text(encoding="utf-8")
+        versions[key] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return versions
+
+
+def saved_citations(text):
+    raw = last_field(text, "library revisions")
+    saved = json.loads(raw) if raw else {}
+    require(isinstance(saved, dict), "Invalid Library revisions.")
+    return saved
+
+
+def citation_status(text):
+    saved = saved_citations(text)
+    results = {}
+    for key in related(text, "library"):
+        try:
+            current = check_library([key])[key]
+        except (OSError, ValueError):
+            results[key] = "unavailable"
+        else:
+            results[key] = ("unversioned" if key not in saved else
+                            "unchanged" if current == saved[key] else "changed")
+    return results
 
 
 def validate_decision(record):
@@ -57,7 +84,7 @@ def validate_decision(record):
                 "A review needs active, retired or needs-review, plus who and why.")
         allowed.update(("status", "who", "why"))
         if status == "active":
-            allowed.update(("based_on", "depends_on", "revisit"))
+            allowed.update(("based_on", "depends_on", "revisit", "release_evidence"))
     else:
         allowed.update(INQUIRY)
         allowed.update(PROGRESS)
@@ -68,16 +95,18 @@ def validate_decision(record):
         if name not in record:
             continue
         value = record[name]
-        if name in ("based_on", "observed_in"):
+        if name in ("based_on", "observed_in", "release_evidence"):
             references(value)
+            require(value or (name == "based_on" and record.get("release_evidence")),
+                    "Only a review releasing evidence can clear its basis.")
         elif name in LINKS or name == "library":
             require(isinstance(value, list), f"{name} needs a list of IDs.")
             value = [slug(item) for item in value]
             require(len(value) == len(set(value)), f"Duplicate ID in {name}.")
             if name == "depends_on":
                 require(key not in value, "A decision cannot depend on itself.")
-            if name == "library" and value:
-                check_library(value)
+            if name == "library":
+                data["library_revisions"] = check_library(value) if value else {}
         elif name == "library_notes":
             require(isinstance(value, dict) and value and value.keys() <= set(data.get("library", [])),
                     "Key library_notes by IDs supplied in library in this update.")
@@ -88,6 +117,12 @@ def validate_decision(record):
         else:
             value = line(value)
         data[name] = value
+    if "release_evidence" in data:
+        require("based_on" in data, "Supply the remaining evidence, even if empty.")
+    if "evaluation" in data:
+        require(data["evaluation"] in EVALUATIONS, f"Choose an evaluation from {EVALUATIONS}.")
+    if "observed_in" in data:
+        require("observed_outcome" in data, "Explain what the observations showed.")
     if "phase" in data:
         require(data["phase"] in PHASES, f"Choose a design phase from {PHASES}.")
     if "implementation" in data:
@@ -144,7 +179,7 @@ def describe(name, value):
         return field(label, "").rstrip() + "".join(f"\n  - {item}" for item in value)
     if name == "replaces":
         value = f"[{value}]({value}.md)"
-    if isinstance(value, list):
+    if isinstance(value, (list, dict)):
         value = json.dumps(value, ensure_ascii=False, sort_keys=True)
     return field(label, value)
 
@@ -172,10 +207,12 @@ def summary(path, text):
         impact = last_field(text.rsplit("- **Based on** ", 1)[-1], "impact")
         if impact:
             parts.append("Recheck — " + impact)
-    for label in ("phase", "implementation", "revisit"):
+    for label in ("phase", "implementation", "evaluation", "revisit"):
         value = last_field(text, label)
         if value:
             parts.append(f"{label.capitalize()} — {value}")
+    if last_field(text, "evaluation") == "needs-recheck":
+        parts.append("Recheck result — " + last_field(text, "result impact"))
     action = last_field(text.rsplit("\n## ", 1)[-1], "next")
     if action:
         parts.append("Next — " + action)
@@ -211,6 +248,29 @@ def record_decision(project, data):
         if name in data:
             check_references(project, data[name])
 
+    if "library_revisions" in data:
+        # Repeating the full ID list to cite another entry must not redate old citations.
+        previous = saved_citations(current)
+        for entry in related(current, "library"):
+            if entry in data["library_revisions"] and entry not in data.get("library_notes", {}):
+                if entry in previous:
+                    data["library_revisions"][entry] = previous[entry]
+                else:
+                    data["library_revisions"].pop(entry)
+    if "observed_outcome" in data:
+        # An uncited observation must not inherit an older study's references.
+        data.setdefault("observed_in", [])
+    if "observed_outcome" in data or "expected_outcome" in data:
+        data.setdefault("evaluation", "pending")
+    if "evaluation" in data and last_field(current, "evaluation") == "needs-recheck":
+        require(data.get("observed_in"), "Recheck corrected observations before updating the evaluation.")
+    if data.get("evaluation") in ("supported", "contradicted", "inconclusive"):
+        require(data.get("expected_outcome") or last_field(current, "expected outcome"),
+                "Identify the expected outcome before evaluating it.")
+        require(data.get("observed_outcome") and data.get("learning"),
+                "Record the observation and explain what it means for the prediction.")
+        if dependencies(current, "observed in"):
+            require(data["observed_in"], "Cite current observations when re-evaluating a study.")
     lines = [describe(name, data[name]) for name in ORDER if name in data and name != "title"]
     if kind == "review":
         lines.insert(0, field("status", status))
@@ -231,9 +291,10 @@ def record_decision(project, data):
         require(before in ("active", "needs-review"), "Record a choice before tracking implementation or outcomes.")
     if status == "active":
         prior_refs = dependencies(current)
-        if prior_refs:
-            require("based_on" in data and prior_refs.keys() <= references(data["based_on"]).keys(),
-                    "Recheck all prior evidence before choosing or retaining a decision.")
+        retained = references(data.get("based_on", []))
+        released = references(data.get("release_evidence", []))
+        removed = {key: version for key, version in prior_refs.items() if key not in retained}
+        require(removed == released, "Recheck all prior evidence or explicitly release its prior revisions.")
     if "replaces" in data:
         prior = data["replaces"]
         old_path = decision_path(prior)
@@ -266,6 +327,14 @@ def reconcile(project, records):
             latest = project.evidence_changes.get((topic, item))
             if latest and latest != prior:
                 reasons.append(f"{topic}/{item} r{prior} → r{latest}")
+        results = []
+        for (topic, item), prior in dependencies(text, "observed in").items():
+            latest = project.evidence_changes.get((topic, item))
+            if latest and latest != prior:
+                results.append(f"{topic}/{item} r{prior} → r{latest}")
+        if results:
+            text = append(text, [field("evaluation", "needs-recheck"), field("result impact", ", ".join(results))])
+            texts[key] = project.pending[decision_path(key)] = text
         for parent in graph[key]:
             parent_state = state(texts[parent])
             if parent_state == "active":

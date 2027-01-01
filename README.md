@@ -11,7 +11,7 @@ The [Manifesto](MANIFESTO.md) reflects convictions about what good design should
 
 The **Library** connects design concepts, methods, and patterns to their sources. Designers can consult it directly and reuse that knowledge across projects. The **Manifesto** guides design decisions and shapes the **Editorial Policy** for writing and reviewing Library entries.
 
-Designers install [uxcortex](SKILL.md) as a single Agent Skill. The **AI Agent** uses the [Skills catalog](references/catalog.md) to select workflows for the task. [Design Reasoning](references/design-reasoning/workflow.md) guides when to question an assumption, recommend a direction or act on the Designer’s behalf. [Project Context](references/project-context/workflow.md) keeps the brief, evidence and decisions in `~/.uxcortex/` so agents with access to the same directory can resume work from any linked repository.
+Designers install [uxcortex](SKILL.md) as a single Agent Skill. The **AI Agent** uses the [Skills catalog](references/catalog.md) to select workflows for the task. [Design Reasoning](references/design-reasoning/workflow.md) guides when to question an assumption, recommend a direction or act on the Designer’s behalf. [Design Review](references/design-review/workflow.md) examines existing work and identifies what to verify. [Project Context](references/project-context/workflow.md) keeps the brief, evidence and decisions in `~/.uxcortex/` so agents with access to the same directory can resume work from any linked repository.
 
 | Part | How it works with the others |
 | --- | --- |
@@ -23,7 +23,7 @@ Designers install [uxcortex](SKILL.md) as a single Agent Skill. The **AI Agent**
 | [Project Context](ARCHITECTURE.md#03-local-project-memory) | Links the brief to tasks and evidence. Tracks [design decisions](references/project-context/decisions.md) from open questions through implementation, evaluation and review. |
 | [Skills](references/catalog.md) | Follow a [common contract](references/skill-contract.md) that defines what each workflow needs, what it can change and how to verify and pass on its result. |
 | [AI Agent](ARCHITECTURE.md#02-task-and-autonomy) | Combines the selected workflow with the Library and Project Context within the scope the designer sets. |
-| [Review](ARCHITECTURE.md#04-evidence-and-review) | The designer, the agent, or both assess the deliverable. Decisions stay local. Sharing a lesson with the Library requires the designer’s permission. |
+| [Review](ARCHITECTURE.md#04-evidence-and-review) | The designer, the agent, or both assess the deliverable. [Design Review](references/design-review/workflow.md) connects each finding to evidence and a check. Decisions stay local. Sharing a lesson with the Library requires the designer’s permission. |
 
 ```mermaid
 ---

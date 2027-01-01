@@ -13,9 +13,9 @@ python3 "<skill-root>/scripts/project.py" brief museum
 
 The first `init` creates `~/.uxcortex/config.json`, a private `index.json` and the project under `projects/<id>/` in that home. An absolute `UXCORTEX_HOME` overrides the default for all commands. Use the same home across agents. Keep it outside the installed skill and Project Repositories.
 
-Edit the goal and project notes in `PROJECT.md` above the generated index. The index links to topic files, active or waiting tasks, current decisions and unresolved changes. The helper creates records only as needed. Keep IDs stable. Use lowercase letters, digits and hyphens.
+Use [project maintenance](maintenance.md#manage-a-project) to update the goal. Keep project notes in `PROJECT.md` above the generated index. The index links to topic files, active or waiting tasks, current decisions and unresolved changes. The helper creates records only as needed. Keep IDs stable. Use lowercase letters, digits and hyphens.
 
-The project header carries `format_version`. A missing version means format 1. Reads and previews leave formats 1 and 2 in place. The next authorized update or binding change writes format 3. Use compatible versions of the Helpers across agents before upgrading. Stop on an unsupported version.
+The project header carries `format_version`. A missing version means format 1. Reads and previews leave formats 1, 2 and 3 in place. The next authorized update or binding change writes format 4. Use compatible versions of the Helpers across agents before upgrading. Stop on an unsupported version.
 
 ## Identify and link a project
 
@@ -37,7 +37,7 @@ Use `link` only for an authorized association. It records the Git root, role, no
 
 If the designer explicitly authorizes replacing the binding at the same path and scope, repeat `link` with `--replace --base "$brief_revision"`. A new checkout can be added separately. Keep the confirmed project ID in the conversation even if the designer declines to save a link.
 
-The heading and first JSON block in each `PROJECT.md` hold the display name, stable ID, aliases and repository links. To correct a name, add an alias or remove an obsolete link, edit those fields with permission, preserve the ID and run `python3 "<skill-root>/scripts/project.py" reindex`. This explicitly rebuilds the private lookup index from the project headers, excluding briefs and evidence. Use it to repair a missing index as well.
+The heading and first JSON block in each `PROJECT.md` hold the display name, stable ID, aliases and repository links. Use [project maintenance](maintenance.md) to change the goal, edit aliases, remove a binding or archive a project. Lookup checks the matching headers against the index before opening a brief. Stop on disagreement and repair the index from verified headers.
 
 ## Choose the relevant context
 
@@ -151,7 +151,7 @@ Use a list of objects in `based_on` with `topic`, `id` and the **numeric interna
 
 When an item changes, the helper marks dependent choices `needs-review` and lists them in the brief. Unanswered questions remain open with a reminder to recheck the premise. Use `--decision` and the relevant `--topic` options to check the rationale, current evidence and what needs retesting. Compare previous revisions when relevant. Follow the [decision guide](decisions.md#reconsider-a-choice) for changes to other decisions and manual review requests.
 
-- To retain the choice, record an `active` review that cites the current revisions of all prior dependencies. This can also connect an older decision to evidence for the first time.
+- To retain the choice, record an `active` review that cites the current revisions of all continuing dependencies and [explicitly releases](decisions.md#release-an-obsolete-premise) any obsolete ones. This can also connect an older decision to evidence for the first time.
 - To supersede it, create a new decision with `replaces`. The previous decision becomes `superseded`.
 - To retire it, record a `retired` review without `based_on`. Retired and superseded decisions keep their history and leave the current brief.
 

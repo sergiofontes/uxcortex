@@ -42,10 +42,13 @@ uxcortex/
 │   │   ├── design-phases.md
 │   │   ├── interventions.md
 │   │   └── autonomy.md
+│   ├── design-review/
+│   │   └── workflow.md
 │   └── project-context/
 │       ├── workflow.md
 │       ├── onboarding.md
 │       ├── decisions.md
+│       ├── maintenance.md
 │       └── records.md
 ├── scripts/
 │   ├── library.py
@@ -57,7 +60,9 @@ uxcortex/
 │   ├── project_decisions.py
 │   ├── project_evidence.py
 │   ├── project_revisions.py
-│   └── project_store.py
+│   ├── project_inspection.py
+│   ├── project_store.py
+│   └── project_transaction.py
 ├── agents/
 └── assets/
 ```
@@ -128,11 +133,15 @@ Within the delegated scope, weigh the evidence, impact, cost of reversal and cla
 
 For example, a request to remove a confirmation before publishing raises a [tension between speed and deliberation](library/tensions/speed-or-deliberation.md). In a critique, the agent might ask, “If a writer posts to the wrong audience, what can deleting the post undo?” With authority to choose and implement, the agent could remove confirmations for routine edits, keep a [review step](library/patterns/review-before-commitment.md) only when the audience expands, and check that writers can return to editing without losing work.
 
+#### Learning from decisions
+
+[Design Reasoning](references/design-reasoning/workflow.md#help-the-designer-learn) helps the designer examine a failed prediction, recognize a recurring tension or identify when a delegated choice should change. A useful lesson describes the conditions where it holds and where it could fail. The agent can invite the designer to apply that distinction to a new case when reflection is the goal. A successful task alone cannot demonstrate growth in judgment. Project lessons stay with their evidence and carry no permanent assessment of the designer.
+
 A future Library entry could document Rodrigo Silva’s *Design Automatizado* as a reference for questioning assumptions.
 
 ### 03. Local project memory
 
-**uxcortex Home** is the designer’s personal data directory. The default is `~/.uxcortex/`. The optional `UXCORTEX_HOME` environment variable selects a different directory. Resolve this location independently of the installed skill and the current working directory. Updating, reinstalling or removing the skill leaves the designer’s data intact.
+**uxcortex Home** is the designer’s personal data directory. The default is `~/.uxcortex/`. The optional `UXCORTEX_HOME` environment variable selects a different directory. Resolve this location independently of the working directory. Keep it outside the installation, Git working trees and linked product directories. Updating, reinstalling or removing the skill leaves the designer’s data intact.
 
 ```text
 ~/.uxcortex/
@@ -158,7 +167,7 @@ The first project initializes `config.json` as an empty object reserved for pers
 
 Local agents with access to the same data directory can resume each other’s work, even when each has its own copy of the skill. For example, a designer could start a project in Codex and open the same brief in Claude Code. Both agents must check for intervening edits before saving. A remote session needs access to the same storage to see those records.
 
-The identity block in each `PROJECT.md` records the storage format version separately from source versions and file revisions. A missing version means format 1. The helper reads formats 1 and 2 in place and writes format 3 on the next authorized update or binding change. Earlier decisions retain their history. An unsupported version stops the operation. Update each installation that shares the data before writing in a newer format.
+The identity block in each `PROJECT.md` records the storage format version separately from source versions and file revisions. A missing version means format 1. The helper reads formats 1, 2 and 3 in place and writes format 4 on the next authorized update or binding change. Earlier decisions retain their history. An unsupported version stops the operation. Update each installation that shares the data before writing in a newer format.
 
 #### Identify the project
 
@@ -170,6 +179,8 @@ A design project can exist before it has code, span several repositories or cove
 
 Confirming the project for a conversation leaves persistent bindings unchanged. Adding or replacing a link requires separate authorization. Identifying a project grants no additional access to its repositories. The current request and the host’s permissions determine what the agent may read, change or share.
 
+Lookup verifies each matching header against the private index without opening the rest of the brief. A mismatch stops automatic resumption. [Maintenance operations](references/project-context/maintenance.md#manage-a-project) can edit names, aliases and goals, remove a binding, archive a project or restore it. A project keeps its stable ID. Archiving hides it from lookup and keeps it available read-only by explicit ID.
+
 #### Start and resume a project
 
 Start with an idea, an existing product or a question about work in progress. For example, “Our museum already sells tickets online. Help me understand why visitors leave before they buy. Keep track of our decisions and what we still need to test.”
@@ -180,6 +191,8 @@ During [onboarding](references/project-context/onboarding.md), the agent explore
 
 On resumption, read the selected project’s `PROJECT.md` and follow only the links relevant to the task. Check the current request and the revisions behind earlier findings. Past permissions apply only to the assignment that granted them.
 
+For a large project, [search](references/project-context/maintenance.md#find-the-records-that-matter) by terms, type, feature, flow, audience, platform or artifact. Search scans only the selected project's local records. An artifact can lead to a decision directly or via a linked task. Age identifies candidates for source verification. A focused brief omits the global summary and can retrieve individual evidence items while retaining the topic revision.
+
 #### Design decision lifecycle
 
 Keep [one dated history per design question](references/project-context/decisions.md) in `decisions/<id>.md`. Record choices whose consequences, uncertainty, cost of reversal or effect on other work justify preserving the reasoning. The designer can request a record at any point. A question can begin with a single line, or the designer can bring an established choice.
@@ -189,16 +202,23 @@ Keep [one dated history per design question](references/project-context/decision
 | Design phase | The work currently needed on this question. Infer it from the [decision at hand](#recognizing-the-design-phase) and record it when useful. |
 | Decision status | An `open` question becomes `active` when an authorized choice is made. A choice can need review, be superseded or be retired. An unanswered question can also be retired. |
 | Implementation | How far the product reflects the choice. Track `not-started`, `in-progress`, `partial` or `implemented` with relevant artifact revisions. |
+| Evaluation | How observations compare with the prediction. A result can be pending, supported, contradicted or inconclusive. A correction can require a fresh comparison. |
 
 During investigation and exploration, preserve useful constraints, assumptions, tensions, alternatives and criteria. Keep an agent recommendation open until the person or agent with authority chooses. Append the choice, rationale, accepted consequences, expected outcome and conditions for review. During evaluation, compare observed results with the expectation. A deployed choice can remain implemented while the designer reconsiders it.
 
 Several tasks can investigate or implement a decision, and one task can involve several decisions. The decision owns its [links](references/project-context/decisions.md#connect-records) to tasks, changes, Library entries and prerequisites. Artifacts stay in their original locations. Prerequisite links form an acyclic graph. Replacing, retiring or questioning a prerequisite flags affected choices for individual review, including indirect dependents.
+
+[Evaluate a prediction](references/project-context/decisions.md#evaluate-a-prediction) by comparing the intended result with observations and recording the lesson within its scope. A change to the current `observed_in` reference flags the evaluation as `needs-recheck`. A change to a premise in `based_on` flags the decision itself. An authorized review can explicitly release obsolete premises while preserving them in history.
+
+The [Library contribution](references/project-context/decisions.md#trace-library-use) includes a stable ID, a fingerprint of the cited Markdown and, when relevant, a note about the passage and its influence. Changed citations invalidate a pending preview. On resumption, compare selected references with this installation. A change signals a need to inspect the passage before reuse. Historical decisions stay accessible when a source is unavailable.
 
 #### Record and import updates
 
 At a milestone, the agent can save tasks, decisions, changes and [context records](references/project-context/records.md#save-onboarding-context) together. If onboarding pauses, the open task keeps the question and next action visible in `PROJECT.md`.
 
 Each brief supplies content revisions for the selected records and the editable parts of `PROJECT.md`. The helper checks these revisions before previewing a batch. The preview binds the proposed updates and their effects to those inputs. Applying it checks the inputs and effects again under the project lock. The generated index is rebuilt from current records so unrelated updates can proceed independently. On conflict, the agent reconciles changes before proposing another update.
+
+Multi-file updates write a private undo journal under a process lock before replacing records. A failed write triggers rollback. After abrupt termination, the Helper blocks reads and writes until authorized [recovery](references/project-context/maintenance.md#check-and-recover). Recovery checks every affected file before restoring the prior batch and stops on independent edits. A read-only check validates the project summary, evidence archives, links and outstanding review signals. The separate Home index can be rebuilt from canonical headers after an interrupted identity change.
 
 For imports, the agent records the source, version and wording. The helper skips identical imports and checks replacements against the previous account. Each item has a stable topic and ID and a sequence of internal revisions. A correction can advance this sequence even when the source version stays the same. Topic files show the current account. The archive retains earlier versions and known recording dates.
 
@@ -227,6 +247,6 @@ Legacy checkout-local `projects/` directories remain private and untouched. The 
 
 A designer, an agent, or both can review a deliverable. Record what was inspected, what was tested, and what remains uncertain. For example, a screenshot can show two price labels. A browser can reveal whether either label disappears at a narrower width. Finding out which price a shopper expects to pay requires [observing the task](library/methods/usability-testing.md).
 
-The planned design review workflow will consult the Manifesto and cite a principle when it helps explain a finding or a trade-off. For example, if a form clears every field after one invalid entry, [principle 10](MANIFESTO.md#10-design-should-forgive-mistakes) supports keeping valid answers so the person can correct just the error.
+[Design Review](references/design-review/workflow.md) inspects an existing artifact against a task, prioritizes consequences and pairs each material finding with a way to check it. Design Reasoning guides the intervention and Project Context supplies relevant prior choices when needed. Review alone leaves the product and memory unchanged. The workflow consults the Manifesto and cites a principle when it helps explain a finding or trade-off. For example, if a form clears every field after one invalid entry, [principle 10](MANIFESTO.md#10-design-should-forgive-mistakes) supports keeping valid answers so the person can correct just the error.
 
 Project decisions stay local. A designer may delegate the selection of reusable insights. Sharing one requires separate authorization and a draft that stands on its own without private material. Only a person can [mark a Library entry as reviewed](editorial/review-policy.md#01-responsibility-for-review).

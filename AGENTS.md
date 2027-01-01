@@ -19,3 +19,5 @@ Follow the [common contract](references/skill-contract.md) when adding or changi
 Run `python3 -B -m unittest discover -s tests` to check the Skills, the Library index and the Helpers. Use temporary homes and synthetic projects in tests.
 
 When changing how Skills select or apply knowledge, use the [Library scenarios](tests/library-scenarios.md) to evaluate judgment separately from search results.
+
+When changing Skill routing, review behavior or Project Context handoffs, run the [agent trials](tests/agent-trials.md) in isolated conversations with synthetic records. Keep the evaluation criteria separate from the tested Skill.
