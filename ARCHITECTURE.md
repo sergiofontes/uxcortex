@@ -2,7 +2,7 @@
 
 # Architecture
 
-Designers install **[uxcortex](SKILL.md) as a single [Agent Skill](https://agentskills.io/specification)**. The agent selects specialized **[Skills](references/catalog.md)** by task. Each one has its own workflow and supporting material. Designers can also consult the [Library](library/README.md) directly.
+The goal of uxcortex is to help designers decide what to build and turn those decisions into working interfaces. Designers install **[uxcortex](SKILL.md) as a single [Agent Skill](https://agentskills.io/specification)**. The agent selects specialized **[Skills](references/catalog.md)** by task. Each one has its own workflow and supporting material. Designers can also consult the [Library](library/README.md) directly.
 
 [Design Reasoning](references/design-reasoning/workflow.md) guides how the agent helps with each design decision, on its own or alongside other Skills. [Project Context](references/project-context/workflow.md) helps designers start and resume work. It stores project memory in **`~/.uxcortex/`**, independently of the installed skill and the Project Repositories.
 
@@ -124,6 +124,12 @@ The designer sets the goal and delegates decisions and actions separately. [Auto
 | “Explore two options. Implement the one I choose.” | Compare alternatives against the same criteria and wait for the designer’s choice. | After implementing and checking the chosen option. |
 | “Choose the clearest option.” | Explain the trade-off and the strongest objection. Reject both if neither meets the requirements. | After recording the choice in the response. |
 | “Choose, implement, and review the card locally.” | Select a direction, reuse the product’s components, test the change, and recheck any fixes. | At the verified local change, with outstanding questions identified. |
+
+### Prototyping and front-end development
+
+The planned prototyping Skill will let the agent build interactive versions of a flow around a question the designer wants to explore. For example, when people remove an item from a list, would they rather confirm first or have a chance to undo the action?
+
+The planned front-end development Skill will let the agent implement a chosen design in the Project Repository using the product’s existing components and conventions. If the designer chooses Undo, the agent could verify that restoring an item puts it back in its original position. The designer can request either task independently and decides when to change the product code.
 
 ### Choosing how to help
 

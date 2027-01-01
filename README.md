@@ -13,6 +13,8 @@ You and your **AI Agent** can draw on the **Library** for design knowledge and o
 
 Sometimes a quick look through the Library is enough. If you’d like a second opinion, your agent can combine **Skills** as needed, using [Design Reasoning](references/design-reasoning/workflow.md) to question whether the prompt really prevents mistakes and [Design Review](references/design-review/workflow.md) to check how easily someone can recover from one.
 
+We’re also planning [Skills for prototyping and front-end development](ARCHITECTURE.md#prototyping-and-front-end-development). You could ask your agent to build two interactive prototypes, one that asks for confirmation and another that lets people undo the action. Once you’ve tried both, you could have your agent implement the version you choose in your product’s codebase.
+
 | Part | How it fits into your work |
 | --- | --- |
 | **Designer** | You set the goal and decide which choices and actions to delegate. |
