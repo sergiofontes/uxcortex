@@ -70,3 +70,7 @@ Describe an example in which the concept helps someone complete a task. Identify
 1. **Set a criterion.** What should someone be able to do, and what would count as success?
 2. **Describe the implementation.** Identify the design choice that supports the criterion. Explain what needs to hold as content, devices, or access needs change.
 3. **Check the outcome.** Compare alternatives on the same task. What would you observe, and which result would make you reconsider your approach?
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#concept-name)`
+-->

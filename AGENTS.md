@@ -4,8 +4,14 @@ Use [uxcortex](SKILL.md) for project work. Follow the [Project Context workflow]
 
 Keep `~/.uxcortex/`, any custom `UXCORTEX_HOME` and legacy checkout-local `projects/` out of shared searches, packages, tests and commits.
 
+# Library
+
+Follow the [Linking Policy](editorial/linking-policy.md#regenerating-the-index) when adding, changing, moving or removing entries. Keep the stable footer from the template. Only add new entries to Git when they are intended for sharing.
+
+Run `python3 scripts/library.py index` after editorial changes. Include both generated files with the entries they describe. Use `python3 scripts/library.py index --check` for a read-only check.
+
 # Skills
 
 Follow the [common contract](references/skill-contract.md) when adding or changing an internal workflow. Keep the [catalog](references/catalog.md) aligned with its scope and expected result.
 
-Run `python3 -B -m unittest discover -s tests` to check the Skills and test the helper with temporary homes and synthetic projects.
+Run `python3 -B -m unittest discover -s tests` to check the Skills, the Library index and the Helpers. Use temporary homes and synthetic projects in tests.

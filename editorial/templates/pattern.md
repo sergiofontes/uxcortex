@@ -65,3 +65,7 @@ Describe the semantics, labels, focus behavior, and feedback the interaction nee
 1. **Complete the task.** Define the starting conditions and the observable signs of success.
 2. **Exercise an exception.** Trigger an error or interruption. Check what the person can understand, recover, and undo.
 3. **Vary the conditions.** Repeat with a different input method or access need. Record the barriers you observe and what remains untested.
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#pattern-name)`
+-->

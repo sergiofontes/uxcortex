@@ -43,3 +43,5 @@ Keep a path from each recommendation to its underlying sessions. For example, a 
 ### 05. Variations and limits
 
 A small team may use an annotated diagram and a short note. A distant decision maker may need the sampling rationale and evidence behind a disputed finding (p. 55). Set aside an out-of-scope case only with a recorded reason. A surprising case within scope should challenge the explanation.
+
+[See related entries](../README.md#research-synthesis)

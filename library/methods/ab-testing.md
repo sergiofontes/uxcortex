@@ -61,3 +61,5 @@ Hall’s example aims to move ticket clicks from 5% to 7% (p. 139). That is a ta
 Hall mentions A/B/n and multivariate testing alongside a two-version comparison (p. 138). Testing additional versions or combinations requires a plan for interpreting multiple comparisons.
 
 Hall discusses a 95% confidence threshold and a two-week period as guidance (p. 139). As an editorial precaution, specify a suitable analysis and stopping plan before launch. A threshold alone cannot determine when to stop or guarantee the winner. [Revisit the underlying offer](../tensions/optimization-or-exploration.md) if incremental gains stall (pp. 141–142).
+
+[See related entries](../README.md#ab-testing)

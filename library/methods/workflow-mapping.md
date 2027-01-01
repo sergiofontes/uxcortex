@@ -41,3 +41,5 @@ Walk both maps with the people involved. In Hall’s campaign diagram, copy and 
 ### 05. Variations and limits
 
 A current map describes reported practice. A proposed map expresses an agreement to test. A single clean path can hide rework, so add an exception path when the team can point to an example (pp. 73–75).
+
+[See related entries](../README.md#workflow-mapping)

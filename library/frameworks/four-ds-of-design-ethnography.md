@@ -57,3 +57,5 @@ Hall names the following dimensions on pp. 83–84. The linked methods show how 
 ### 05. Variations and limits
 
 Hall suggests a call from the usual setting when a visit is impractical (pp. 83–84). That can preserve the circumstances of a conversation while leaving physical workarounds invisible. If the decision depends on those details, identify the missing observation before relying on the story.
+
+[See related entries](../README.md#four-ds-of-design-ethnography)

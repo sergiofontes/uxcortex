@@ -47,3 +47,5 @@ Hall’s six activities cover defining the problem, choosing an approach, prepar
 ### 05. Variations and limits
 
 On a short release cycle, reserve recurring participant slots for either upcoming questions or testing work already built (pp. 26–27). Revisit the plan when the audience changes. Complex or sensitive studies may require specialist support (p. 32).
+
+[See related entries](../README.md#research-planning)

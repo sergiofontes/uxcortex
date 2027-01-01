@@ -41,3 +41,5 @@ A temporary outage could produce the same failure across all input methods. Chec
 > Does the obstacle follow the access condition, the task or a transient fault?
 
 Repeat the [usability test](../methods/usability-testing.md) under comparable conditions. Record affected counts alongside the number who attempted each route. Change the explanation if the barrier follows a different condition.
+
+[See related entries](../README.md#rare-barriers)

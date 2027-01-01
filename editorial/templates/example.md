@@ -63,3 +63,7 @@ Link to the artifact or include the relevant excerpt. Identify exactly where to 
 ### 05. What carries over
 
 State the lesson a designer could apply elsewhere. Describe one change in context that would make you question it. Which part of the example remains unexplained?
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#example-title)`
+-->

@@ -43,3 +43,5 @@ One way to read her argument is to ask who can contradict the team. A staff memb
 Hall recalls how a research director at her first agency involved colleagues from different disciplines in interviews and tests (p. 11). She later recommends collaborative analysis and cautions that teams can see patterns they hope to find (pp. 36, 51–53).
 
 An editorial concern is that colleagues can share the same blind spot. If everyone attended the same sessions with experienced customers, agreement tells us little about first-time use. Compare interpretations independently, then look for an observation that challenges the preferred explanation. A session with a newcomer may change the question the team needs to ask.
+
+[See related entries](../README.md#erika-hall)

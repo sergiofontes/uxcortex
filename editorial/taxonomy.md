@@ -42,6 +42,8 @@ Keep a method’s published variants together and identify the sources for each.
 
 Start each Library entry with YAML front matter. Include `id`, `type`, `title`, `review_status`, and `human_reviewed`. Author profiles use `name` in place of `title`.
 
+The [index generator](linking-policy.md#regenerating-the-index) reads a flat subset of YAML. Use one top-level key per line and one-line strings, lowercase `true` or `false`, or `null` for an unknown edition. Write flat lists in brackets or with one dash per item. Quote text containing a colon followed by a space, a comment marker or a comma inside a bracketed list. Use single quotes with doubled apostrophes or JSON-style double quotes. Keep comments on separate lines.
+
 Give each entry a unique English ID in kebab-case. Save it as `<id>.md` and keep the ID when the title changes. If you also catalog a specific edition of a work, include the edition in the source ID so the two records remain distinct.
 
 The table lists type-specific identity, attribution and relationship fields. [Discovery metadata](#discovery-metadata) has separate requirements for review. Store relationships as lists of IDs for the corresponding entry type. For example, `authors` lists author IDs in credit order and `related_tensions` lists tension IDs. Omit optional fields that do not apply.

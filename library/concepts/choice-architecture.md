@@ -33,3 +33,5 @@ In Thomas’s example an optional email field sits between two familiar requirem
 1. **Name the choice.** List what the person must do and what they may decline.
 2. **Inspect each route.** Check grouping, reading order and labels. Try proceeding without optional information.
 3. **Test both intentions.** Ask different people to complete the task with or without the optional service. Record predicted consequences and successful refusals as well as acceptances.
+
+[See related entries](../README.md#choice-architecture)

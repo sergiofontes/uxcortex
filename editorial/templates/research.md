@@ -71,3 +71,7 @@ Which people or situations are missing? Identify alternative explanations and de
 3. **Check the outcome.** Describe what to measure, what could go wrong, and which result would make you reconsider.
 
 <!-- Faster error recovery may come with more interruptions. Observe both before recommending when to display a warning. -->
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#research-question)`
+-->

@@ -44,3 +44,5 @@ The response record and final step extend Thomas’s one-day review. For a hypot
 ### 05. Variations and limits
 
 Thomas also suggests ethical prompts and tools (pp. 96–98). A prompt can broaden a review, but the original team may share the same assumptions. If the objection concerns who can decide, use [power mapping](power-mapping.md) and involve those affected directly.
+
+[See related entries](../README.md#red-team-blue-team)

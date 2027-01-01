@@ -70,3 +70,7 @@ What do the perspectives agree on? Identify whether the disagreement concerns ev
 ### 05. Current position
 
 Explain which approach you would favor in this situation and why. If the question remains open, identify what would help resolve it. What evidence or change in circumstances would lead you to reconsider?
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#tension-title)`
+-->

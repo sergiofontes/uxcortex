@@ -42,3 +42,5 @@ Hall suggests two or three pages at most. Check the agreement for a common purpo
 ### 05. Variations and limits
 
 Pair the agreement with a [workflow map](workflow-mapping.md) if responsibilities change. Use quotations only within agreed disclosure limits. A recognizable quote can identify someone even without a name (pp. 67, 75).
+
+[See related entries](../README.md#requirements-synthesis)

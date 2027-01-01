@@ -64,3 +64,7 @@ Choose a starting point and explain what each additional work brings to the disc
 Compare the author’s position with another perspective on the same question. Cite evidence of direct influence or debate when it exists. Make clear when the comparison is your own.
 
 Where does the author’s reasoning hold up? Describe a case that exposes a limitation, explain whose needs might be overlooked, and identify what evidence would help resolve the question.
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#author-name)`
+-->

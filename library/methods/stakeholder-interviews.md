@@ -44,3 +44,5 @@ Confirm what happens next and whether you can follow up (p. 67). Produce a priva
 ### 05. Variations and limits
 
 For a group interview, give quieter colleagues a private follow-up. Email can recover essential answers from an unavailable person. If someone feels ambushed, restate the purpose, invite their most important concern and end early if necessary (pp. 65–69).
+
+[See related entries](../README.md#stakeholder-interviews)

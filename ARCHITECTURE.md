@@ -2,7 +2,7 @@
 
 # Architecture
 
-Designers install **[uxcortex](SKILL.md) as a single [Agent Skill](https://agentskills.io/specification)**. The agent selects specialized **[Skills](references/catalog.md)** by task. Each one has its own workflow and supporting material. Designers can also consult the [Library](library/disciplines/user-research.md) directly.
+Designers install **[uxcortex](SKILL.md) as a single [Agent Skill](https://agentskills.io/specification)**. The agent selects specialized **[Skills](references/catalog.md)** by task. Each one has its own workflow and supporting material. Designers can also consult the [Library](library/README.md) directly.
 
 [Design Reasoning](references/design-reasoning/workflow.md) guides how the agent helps with each design decision, on its own or alongside other Skills. [Project Context](references/project-context/workflow.md) helps designers start and resume work. It stores project memory in **`~/.uxcortex/`**, independently of the installed skill and the Project Repositories.
 
@@ -15,7 +15,7 @@ Designers install **[uxcortex](SKILL.md) as a single [Agent Skill](https://agent
 | Library · `library/` | Reusable knowledge, including theories, frameworks, and methods. Each method has one entry that designers and agents can consult. |
 | uxcortex · [`SKILL.md`](SKILL.md) | The single entry point that directs the agent to the instructions and references needed for the request. |
 | [Skills](references/catalog.md) · `references/` | Internal workflows with a [common contract](references/skill-contract.md) for inputs, permitted actions, results, verification and handoffs. |
-| Helpers · `scripts/` | Resolve project identities, prepare briefs, check records for conflicts and write authorized updates. |
+| Helpers · `scripts/` | Build and verify the Library index, resolve project identities, prepare briefs, check records for conflicts and write authorized updates. |
 | [Project Context](#03-local-project-memory) · `~/.uxcortex/projects/<id>/` | A local brief, relevant constraints, open work and the history of one project. A project can start with a conversation. |
 | Project Repository | The product’s code, components, tokens, tests, and existing documentation. Keep original artifacts with the product. |
 | AI Agent | The host that interprets the request, follows the skill’s instructions, uses the available tools and checks the result. |
@@ -29,6 +29,9 @@ uxcortex/
 ├── SKILL.md
 ├── MANIFESTO.md
 ├── library/
+│   ├── README.md
+│   ├── index.json
+│   └── … (entries by type)
 ├── editorial/
 ├── references/
 │   ├── catalog.md
@@ -44,6 +47,10 @@ uxcortex/
 │       ├── decisions.md
 │       └── records.md
 ├── scripts/
+│   ├── library.py
+│   ├── library_index.py
+│   ├── library_markdown.py
+│   ├── library_metadata.py
 │   ├── project.py
 │   ├── project_decisions.py
 │   ├── project_evidence.py
@@ -58,6 +65,12 @@ Each host discovers one `SKILL.md` in its skills directory. It describes how to 
 Resolve bundled resources relative to the installed skill. Keep host-specific setup outside the core so the same package can serve Codex, Claude Code, Antigravity and other compatible agents. The Project Repository needs no uxcortex files.
 
 The host controls tool and file access. An agent that can read Markdown can consult the Library. To manage persistent records through the helper, it also needs Python and access to the selected memory directory. If storage is unavailable, work from the conversation and tell the designer which updates remain unsaved.
+
+#### Library index and backlinks
+
+Markdown entries own the knowledge and declare relationships by stable ID. The [Library Helper](scripts/library.py) validates them and inverts each declared relationship once. It produces a [directory for readers](library/README.md) and a [structured index for agents](library/index.json) from the same data. Each entry links back to its own section in the directory. Changing a relationship updates the affected backlinks on the [next build](editorial/linking-policy.md#regenerating-the-index).
+
+Both files ship with the Agent Skill and can be read offline without running the Helper. The shared index contains only Library data. The private project index in `~/.uxcortex/` has a separate lifecycle.
 
 #### Common Skill contract
 
@@ -212,4 +225,4 @@ Project decisions stay local. A designer may delegate the selection of reusable 
 
 | Review item | Next step |
 | --- | --- |
-| 5 | Improve how agents find and apply knowledge from the Library. |
+| 5 | Define how Skills select relevant Library entries, weigh their evidence and apply them to a design decision. |

@@ -45,3 +45,5 @@ Use the notes to reconstruct a [task path](task-analysis.md). If a visitor check
 To study first use, arrange to observe setup before someone has learned the steps. Hall describes Scott Cook’s “Follow Me Home” visits to see where buyers struggled to set up Quicken (p. 90). Arrange access and consent in advance.
 
 An interview from the usual setting can help when travel is impractical (pp. 83–84). Mark what remains unseen. A disagreement at the end of a visit warrants a closer look at both the observation and the interpretation.
+
+[See related entries](../README.md#contextual-inquiry)

@@ -66,3 +66,7 @@ Describe a decision a designer could make in practice. Link to a relevant patter
 4. **Revisit the question.** What would support the reader’s initial judgment? What would lead them to reconsider?
 
 <!-- Typography example. Keep the prices, wording, and layout fixed. Vary the weight of the current price. Ask shoppers how much they would pay and record which cues they used. -->
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#discipline-name)`
+-->

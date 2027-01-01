@@ -42,3 +42,5 @@ Produce a short comparison table. Preserve disagreements between studies until y
 ### 05. Variations and limits
 
 With direct access, use a report to improve an interview guide or challenge a local result. With only a summary, disclose [the limits of access](../../editorial/source-policy.md#02-scope-of-access) and leave unavailable sampling details unknown.
+
+[See related entries](../README.md#literature-review)

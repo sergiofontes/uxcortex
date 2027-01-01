@@ -52,3 +52,5 @@ If the decision concerns whether someone can cancel an existing reminder, an acc
 1. **Set a criterion.** The team should be able to describe the point at which a plan changed and explain which evidence supports that account.
 2. **Choose the approach.** Compare a recent outing that went ahead with one that fell through. Ask the same open questions about timing, people involved, and next steps.
 3. **Check the outcome.** If plans repeatedly fail after everyone remembers the date, reconsider the reminder proposal. If accounts conflict, record what remains uncertain and which observation could distinguish the explanations.
+
+[See related entries](../README.md#research-questions)

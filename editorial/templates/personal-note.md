@@ -65,3 +65,7 @@ State what you now believe. Which part of your earlier view still holds? Explain
 3. **Set a condition for reconsideration.** What result would change my mind?
 
 <!-- Append later reflections with their own dates. Preserve the earlier reasoning so you can follow how your judgment evolved. -->
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#note-title)`
+-->

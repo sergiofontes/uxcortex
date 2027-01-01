@@ -71,3 +71,7 @@ Describe a situation where the insight might lead to a poor decision. Which chan
 > What evidence would lead you to revise or set aside this insight?
 
 Describe how you could gather that evidence. If your judgment changes, add a dated note that preserves your earlier position and explains what changed your mind.
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#insight-title)`
+-->

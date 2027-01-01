@@ -50,3 +50,5 @@ Compare the recruited group with the intended audience before the first session.
 ### 05. Variations and limits
 
 Returning participants can describe a change. Their familiarity makes them poor proxies for first encounters (p. 109). Keep contact details separate from analysis notes and restrict access to the recruiting team. This separation is an editorial privacy precaution.
+
+[See related entries](../README.md#participant-recruitment)

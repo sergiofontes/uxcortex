@@ -41,3 +41,5 @@ A single reservation may be sufficient when the group always enters together. Fo
 > Where do people themselves consider the task complete?
 
 Ask buyers and recipients to reconstruct the last visit. If no exchange occurs or the venue manages it reliably, reconsider the need for a transfer feature.
+
+[See related entries](../README.md#task-boundaries)

@@ -43,3 +43,5 @@ Suppose a traveler expects a timetable to be hard but finds the right train. Tes
 ### 05. Variations and limits
 
 Thomas’s timetable and app show different amounts of information (figs. 2.1–2.2). To isolate typography, hold content and task fixed. A short preview may itself encourage attention, so use separate sessions to investigate spontaneous engagement. For screen reader users, ask about the initial spoken structure instead of requiring a visual glance.
+
+[See related entries](../README.md#readability-audit)

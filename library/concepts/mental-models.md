@@ -45,3 +45,5 @@ For a free event with open admission, that same instruction would invent a barri
 1. **Set a criterion.** After saving an event, a visitor can explain whether they have a seat and what remains to be done.
 2. **Compare confirmations.** Keep the event and calendar action fixed. Add a sentence about reservation status to one version. Make the status available when the confirmation is read aloud.
 3. **Check the prediction.** Ask what the visitor would do next and what they expect at the door. If they know a ticket is required but cannot find where to get one, investigate the route to booking. Another explanation of the policy may add little.
+
+[See related entries](../README.md#mental-models)

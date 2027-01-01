@@ -33,3 +33,5 @@ Suppose a team credits a redesigned payment button for rising orders. A seasonal
 1. **State rival accounts.** Write what each predicts for comparable days without the sale.
 2. **Seek a difference.** Choose an observation that would count against the preferred explanation. Ask an [independent team](../methods/red-team-blue-team.md) to suggest one.
 3. **Reassess.** If the records cover only sale days, keep both explanations open. Label the uncertainty before changing the checkout.
+
+[See related entries](../README.md#cognitive-bias)

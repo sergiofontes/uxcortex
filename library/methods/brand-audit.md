@@ -42,3 +42,5 @@ For each mismatch, identify the first point where a person might form a misleadi
 ### 05. Variations and limits
 
 An icon that works alongside a full name may be indistinct on a crowded phone screen. Give more weight to isolated recognition where the mark regularly appears alone. Hall contrasts those conditions with services usually identified by name (p. 100).
+
+[See related entries](../README.md#brand-audit)

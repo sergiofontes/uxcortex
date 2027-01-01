@@ -53,3 +53,5 @@ Use the [method guide](../works/books/just-enough-research.md#choose-a-method-by
 | Conclusion | 143 | 150 |
 | Resources and tools listed in 2013 | 144–148 | 151–155 |
 | References and acknowledgments | 149–152 | 156–159 |
+
+[See related entries](../README.md#just-enough-research-2013)

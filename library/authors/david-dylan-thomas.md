@@ -33,3 +33,5 @@ Thomas separates perceived readability from comprehension in his content audits 
 ### 05. Influence and criticism
 
 Thomas describes framing a presentation so a client discovers an option the team already favors (p. 52). His later discussion of participation gives affected people a say in the outcome (pp. 81–84). An editorial test for the first approach follows from the second. If the client or the public chose a different direction, what evidence would the team accept, and who could make that choice stick?
+
+[See related entries](../README.md#david-dylan-thomas)

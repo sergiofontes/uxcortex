@@ -41,3 +41,5 @@ Colleagues may have followed the same process all along and used different words
 > Did the process change, or did our description become more accurate?
 
 With authorized access, compare handoffs in dated work records before and after the conversations. If the routes match, revise the interpretation and focus on terminology.
+
+[See related entries](../README.md#interviews-can-change-work)

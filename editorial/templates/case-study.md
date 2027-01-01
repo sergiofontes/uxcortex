@@ -68,3 +68,7 @@ Compare the observed results with the original criteria. Cite the evidence, iden
 ### 05. Lessons for other projects
 
 What would you repeat or change? Identify which conditions another project would need for the lesson to apply. Link to relevant concepts or patterns and explain what a designer should verify before adopting the approach.
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#case-study-title)`
+-->

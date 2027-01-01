@@ -43,3 +43,5 @@ Both approaches need a clear account of success. The difference is how much conf
 ### 05. Current position
 
 For the hypothetical museum, first establish whether the obstacle occurs before visitors choose a date. Favor a focused experiment when the desired action is clear and traffic supports it. Reopen the offer if improvements in clicks repeatedly fail to carry through to attendance.
+
+[See related entries](../README.md#optimization-or-exploration)

@@ -54,3 +54,5 @@ Use explicit action labels and programmatically associate the audience with the 
 1. **Publish intentionally.** Ask a writer to identify the audience before acting and verify the resulting visibility.
 2. **Change course.** Return to editing, confirm the draft survives and simulate a lost response after submission. Check for duplicate posts.
 3. **Repeat.** Try keyboard, screen reader and repeated use. Record mistaken publications and intended posts that people could no longer complete.
+
+[See related entries](../README.md#review-before-commitment)

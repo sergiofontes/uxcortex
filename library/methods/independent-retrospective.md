@@ -43,3 +43,5 @@ Close when participants can check the summary and know how to add a correction. 
 ### 05. Variations and limits
 
 In the foreword, Yasmine Mustafa convened hotel workers separately from managers (PDF pp. 7–8). Use separate sessions if presence alone makes participation costly. A lack of criticism cannot establish that everyone felt free to speak.
+
+[See related entries](../README.md#independent-retrospective)

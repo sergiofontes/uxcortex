@@ -94,3 +94,7 @@ Identify a question the work leaves open. What evidence would make you reconside
 3. **Test your interpretation.** Compare two alternatives. What would you observe to decide whether the change helped?
 
 <!-- For a work on visual hierarchy, try varying the weight of a discounted price while keeping the wording and layout fixed. Ask shoppers which price they would pay. -->
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../../README.md#work-title)`
+-->

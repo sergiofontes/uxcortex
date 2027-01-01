@@ -41,3 +41,5 @@ A solo visitor who has already chosen a date may need only a reminder. Introduci
 > Did the person forget a commitment or never reach one?
 
 Compare a completed outing and a missed one in a [recent-event interview](../methods/user-interviews.md). If the dates were consistently settled before being forgotten, reconsider the coordination explanation.
+
+[See related entries](../README.md#coordination-before-reminders)

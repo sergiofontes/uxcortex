@@ -69,3 +69,5 @@ For a [competitive benchmark](competitive-audit.md), use a small set of shared t
 For remote mobile testing, verify that the observer can see the relevant interaction and that the recording setup leaves the task feasible (fig. 7.1, p. 112). Hall treats eye tracking as a specialized way to study gaze. Looking at a control leaves open whether the participant understood it.
 
 Try the [price label exercise](../disciplines/user-research.md#05-practice-exercise) to practice distinguishing a participant’s answer from your explanation of it.
+
+[See related entries](../README.md#usability-testing)

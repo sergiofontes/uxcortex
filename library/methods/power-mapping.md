@@ -53,3 +53,5 @@ For example, a hypothetical library might consult visitors on opening hours but 
 ### 05. Variations and limits
 
 Different decisions can warrant different commitments. A workshop can support collaboration while the sponsor retains final authority. Avoid inferring low interest from low attendance. Check meeting access, timing and whether earlier contributions received a response.
+
+[See related entries](../README.md#power-mapping)

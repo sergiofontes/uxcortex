@@ -40,3 +40,5 @@ Context can be essential to assessing a proposal. Removing every reference to a 
 > Does separating access still allow people to explain their work and challenge unfair outcomes?
 
 Compare decisions on fictional samples with and without the disputed cue. Revisit the separation if reviewers lose relevant context or the service cannot keep its stated commitments.
+
+[See related entries](../README.md#collection-and-disclosure)

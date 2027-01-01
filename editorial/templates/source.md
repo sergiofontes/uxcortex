@@ -38,3 +38,7 @@ Identify the publication and the material you consulted. Explain any limits on a
 | Topic | Page, section or timestamp |
 | --- | --- |
 | Identify a topic you checked. | Give its location in this edition or version. |
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#publication-edition)`
+-->

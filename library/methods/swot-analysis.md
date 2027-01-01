@@ -41,3 +41,5 @@ In Hall’s museum example, strong exhibit expertise coexists with limited digit
 ### 05. Variations and limits
 
 Revisit the grid when a new alternative appears or resources change (p. 101). An outside observer can describe a rival’s offer. Treat the staffing or motives behind it as unknown until supported (p. 96).
+
+[See related entries](../README.md#swot-analysis)

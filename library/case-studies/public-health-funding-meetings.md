@@ -40,3 +40,5 @@ Thomas reports more informal conversation before and after meetings and an oppor
 ### 05. Lessons for other projects
 
 An editorial follow-up would compare the needs raised, those discussed at budget time and those eventually funded. Check who cannot stay for the longer meeting. Provide a way to contribute in advance and report which decisions changed. A shift in spending alone would leave the relevance of the new priorities open.
+
+[See related entries](../README.md#public-health-funding-meetings)

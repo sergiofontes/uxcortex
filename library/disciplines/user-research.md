@@ -49,3 +49,5 @@ Use [usability testing](../methods/usability-testing.md) to check how shoppers i
 2. **Compare alternatives.** Predict whether changing “Now” to “Price today” will help. Keep the old price label, amounts, typography, positions, and viewport fixed. Use a fresh participant for each first encounter.
 3. **Observe the result.** Record the first amount named and ask how the person reached it. Separate a spontaneous correction from one made after a hint.
 4. **Revisit the question.** If people interpret the labels correctly but miss one amount, investigate prominence. If both versions produce the same mistaken explanation, revisit the assumption about what the offer means. Keep the result open if the observations conflict.
+
+[See related entries](../README.md#user-research)

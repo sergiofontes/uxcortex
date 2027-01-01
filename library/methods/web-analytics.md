@@ -42,3 +42,5 @@ Report the count as well as the rate. In a hypothetical comparison, fewer sign-u
 ### 05. Variations and limits
 
 A before-and-after comparison can flag movement. A simultaneous campaign could also explain it. Consider a [split test](ab-testing.md) when the decision concerns two viable designs and there is sufficient traffic. Hall’s analytics examples reflect 2013 terminology.
+
+[See related entries](../README.md#web-analytics)

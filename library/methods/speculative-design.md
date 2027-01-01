@@ -42,3 +42,5 @@ Thomas recalls roughly forty workshop participants imagining a neighborhood repo
 ### 05. Variations and limits
 
 Anab Jain and Superflux made possible future air conditions tangible in an energy project (p. 86). Thomas reports a later investment announcement. The timing leaves the project’s contribution uncertain. For a documented present-day task, use [scenario writing](scenario-writing.md) and distinguish observed details from invented ones.
+
+[See related entries](../README.md#speculative-design)

@@ -42,3 +42,5 @@ Consolidate repeat findings by state and consequence. An unexplained error code 
 ### 05. Variations and limits
 
 A fast review can catch obvious omissions. An expert may overestimate an unfamiliar feature’s difficulty or miss a problem that only arises in context. Keep conflicting ratings visible and choose an observation that could resolve them (p. 104).
+
+[See related entries](../README.md#heuristic-evaluation)

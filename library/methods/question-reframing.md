@@ -42,3 +42,5 @@ Thomas moves from deciding whether an older person should drive to adapting the 
 ### 05. Variations and limits
 
 Thomas contrasts specifying streetlights with asking for visibility at night (pp. 57–58). Where equipment is fixed, invite alternatives within that constraint. If the issue is whether to undertake the project at all, preserve that decision before moving to [8-Up](8-up.md).
+
+[See related entries](../README.md#question-reframing)

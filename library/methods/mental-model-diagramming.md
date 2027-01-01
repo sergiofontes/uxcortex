@@ -42,3 +42,5 @@ For a new service, turn the groups into a conceptual map. Connect planning a vis
 ### 05. Variations and limits
 
 For an existing service, perform a gap analysis. Hall’s commuter might need to adjust a route for an unexpected delay. A service optimized for ideal conditions misses that need. Extra entertainment suggestions could also obstruct the task (pp. 129–130). Check each mismatch before adding features.
+
+[See related entries](../README.md#mental-model-diagramming)

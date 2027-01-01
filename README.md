@@ -18,7 +18,7 @@ Designers install [uxcortex](SKILL.md) as a single Agent Skill. The **AI Agent**
 | **Designer** | Sets the goal and specifies what the agent may decide and what it may do. |
 | [Manifesto](MANIFESTO.md) | Gives designers and agents shared principles for weighing trade-offs. |
 | [Editorial Policy](editorial/guidelines.md) | Defines how contributors credit sources, connect related ideas, and verify Library entries. |
-| [Library](library/disciplines/user-research.md) | Helps designers and agents weigh [competing priorities](library/tensions/speed-or-deliberation.md) and find [patterns](library/patterns/review-before-commitment.md) and [methods](library/methods/usability-testing.md) that fit the task. |
+| [Library](library/README.md) | Helps designers and agents weigh [competing priorities](library/tensions/speed-or-deliberation.md) and find [patterns](library/patterns/review-before-commitment.md) and [methods](library/methods/usability-testing.md) that fit the task. |
 | **Project Repository** | Holds the code, components, tests, and original evidence that Project Context references. |
 | [Project Context](ARCHITECTURE.md#03-local-project-memory) | Links the brief to tasks and evidence. Tracks [design decisions](references/project-context/decisions.md) from open questions through implementation, evaluation and review. |
 | [Skills](references/catalog.md) | Follow a [common contract](references/skill-contract.md) that defines what each workflow needs, what it can change and how to verify and pass on its result. |
@@ -71,9 +71,10 @@ flowchart TD
 
 Place the `uxcortex/` folder in a personal skills directory supported by your agent, with [SKILL.md](SKILL.md) at its root. Compatible agents can share one installation or use separate copies. The [Project Context helper](ARCHITECTURE.md#using-project-context) uses Python 3.9 or later and initializes local storage when you create your first project.
 
-To package a committed version from the repository root, run
+To verify the [Library index](editorial/linking-policy.md#regenerating-the-index) and package the latest commit, run these commands from the root of a clean checkout.
 
 ```sh
+python3 scripts/library.py index --check &&
 git archive --prefix=uxcortex/ --output=../uxcortex.zip HEAD \
   SKILL.md MANIFESTO.md ARCHITECTURE.md README.md LICENSE agents assets editorial library references scripts
 ```

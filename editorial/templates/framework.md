@@ -72,3 +72,7 @@ Preserve the authors’ terminology. Describe how the parts relate and whether t
 Compare documented variants and identify who introduced each change and why. Which assumptions matter most in deciding whether to use or adapt the framework? Describe a situation where another approach would be more useful.
 
 <!-- Link to related concepts and methods. Distinguish the authors’ stated limitations from your own assessment. -->
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#framework-name)`
+-->

@@ -41,3 +41,5 @@ In Hall’s example, a parent notices an exhibit and later searches on a phone t
 ### 05. Variations and limits
 
 Use a short narrative, sequence or storyboard. Change the circumstances while keeping the underlying persona stable to expose new requirements. When adapting the scenario for [usability testing](usability-testing.md), remove clues that disclose the intended route (pp. 107–108, 125).
+
+[See related entries](../README.md#scenario-writing)

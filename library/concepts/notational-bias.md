@@ -33,3 +33,5 @@ Suppose a service asks for one preferred contact channel, although a person need
 1. **Justify the field.** Determine which decision needs the answer and [who needs to see it](../insights/collection-and-disclosure.md).
 2. **Trace the record.** With people it describes, follow a difficult answer through validation, storage, export and reporting.
 3. **Check meaning.** Ask whether the final interpretation still matches the intended answer. Revise the categories or drop the question if the distinction cannot be used responsibly.
+
+[See related entries](../README.md#notational-bias)

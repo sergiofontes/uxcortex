@@ -9,7 +9,7 @@ Start with the designer's goal, the task at hand and the authority they have del
 
 ## Select the relevant Skills
 
-- For a concept or method lookup, consult the [Manifesto](MANIFESTO.md) or relevant [Library](library/disciplines/user-research.md) entries directly.
+- For a concept or method lookup, consult the [Manifesto](MANIFESTO.md) or the [Library](library/README.md). Use the [structured index](library/index.json) to locate entries by ID and follow their relationships. Read the relevant entries before applying them.
 - When a request calls for design judgment, use [Design Reasoning](references/design-reasoning/workflow.md) to recognize the phase of each question and decide how to help before selecting a specialized Skill. Revisit it when a new finding calls a decision into question.
 - Use the [Skills catalog](references/catalog.md) for task-specific work, including project identification, onboarding, resumption and authorized updates. Read the contract at the start of each selected workflow, even for a specific section. Load supporting material only as needed.
 - When several Skills contribute, follow the [common contract](references/skill-contract.md#combine-skills). Carry forward relevant results, evidence, permissions and open questions. If no specialized workflow fits, explain what you can do with the available material.

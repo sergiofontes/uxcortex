@@ -54,3 +54,5 @@ When the question is simply how often a recorded event occurred, a verified coun
 > Would fewer pageviews count as an improvement for this audience?
 
 Pair entry-page data with [task observations](../methods/usability-testing.md). Revise the interpretation if the visitors reading more pages consistently achieve the intended goal with less effort.
+
+[See related entries](../README.md#metric-interpretation)

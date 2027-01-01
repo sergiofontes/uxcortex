@@ -43,3 +43,5 @@ Pair a compact profile with a [scenario](scenario-writing.md). For example, a pa
 ### 05. Variations and limits
 
 A brief sketch can work as well as a poster if people use it (p. 121). Hall discusses photos and quotations (pp. 122–123). As a privacy precaution, avoid identifiable participants and omit unsupported decoration. Revise the composite when new behavior undermines it.
+
+[See related entries](../README.md#persona-creation)

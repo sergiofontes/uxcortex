@@ -43,3 +43,5 @@ In Thomas’s pharmaceutical project, improving patient outcomes gave the team g
 ### 05. Variations and limits
 
 Broken commitments may explain resistance better than conflicting targets. In a taxonomy project, Thomas brought both groups together to build the structure openly (p. 44). If a team lacks authority to change rewards, record that constraint. See [how metrics can reward opposite experiences](../insights/metric-interpretation.md).
+
+[See related entries](../README.md#goal-alignment)

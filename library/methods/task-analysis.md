@@ -42,3 +42,5 @@ In Hall’s ticket diagram, the buyer checks numbers with friends before paying 
 ### 05. Variations and limits
 
 A linear list can capture a single episode. A branching diagram makes dependencies easier to discuss. If the model represents only the intended interface path, compare it with a second real episode before using it as a requirement.
+
+[See related entries](../README.md#task-analysis)

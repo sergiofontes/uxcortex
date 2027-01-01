@@ -206,3 +206,5 @@ Thomas links time of day and weekly rhythms to risk taking (pp. 53–56). The st
 2. **Change one cue.** In two prototypes, use the same clearly optional label, consent text and download action. Place the email field among required items in one version and in its own section in the other. Preserve the same reading order and use fictitious data.
 3. **Observe a first encounter.** Give each participant one version. Record whether they volunteer an address, pause, abandon or download. Ask what they thought was required and what they expect next. Repeat with keyboard and screen reader users.
 4. **Decide and revisit.** Favor the arrangement that supports intentional choices in both directions. If people still feel obliged to subscribe, test moving the invitation after download. Include people who stopped before completion when checking [whose experience the records omit](../../insights/missing-responses.md).
+
+[See related entries](../../README.md#design-for-cognitive-bias)

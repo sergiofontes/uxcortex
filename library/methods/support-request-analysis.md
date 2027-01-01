@@ -43,3 +43,5 @@ In Hall’s example, a request for a better error message comes from someone try
 ### 05. Variations and limits
 
 If access to messages is limited, start with staff interviews (p. 24). Keep secondhand accounts labeled. Verify the suspected problem through [usability testing](usability-testing.md) before treating a suggested fix as sufficient.
+
+[See related entries](../README.md#support-request-analysis)

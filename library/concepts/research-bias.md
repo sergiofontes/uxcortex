@@ -49,3 +49,5 @@ The museum sample could be appropriate for a study of membership renewal. Its li
 1. **Specify the risk.** State who may be missing and which conclusion depends on their experience.
 2. **Change one condition.** For an entrance study, [recruit](../methods/participant-recruitment.md) first-time visitors before they arrive and avoid showing them the route.
 3. **Compare evidence.** Record the first cue each visitor follows. If the groups differ, check arrival route and prior directions before attributing the difference to membership.
+
+[See related entries](../README.md#research-bias)

@@ -43,3 +43,5 @@ Stop after the group names its candidate. Check it against the original question
 ### 05. Variations and limits
 
 Frances’s team used progressively larger groups to collect needs before allocating funds (p. 67). The [funding case](../case-studies/public-health-funding-meetings.md) retains several needs. Follow that variation when a single winner would erase a distinct group’s concern. Offer more writing time or another input format if the timed round excludes someone and record the adaptation.
+
+[See related entries](../README.md#8-up)

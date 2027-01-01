@@ -43,3 +43,5 @@ A short trip form may look manageable to a traveler seeking the next departure. 
 1. **Separate criteria.** Estimate willingness to start, accuracy after reading and confidence in the answer.
 2. **Vary one feature.** Try short headings while keeping instructions and exceptions intact. Preserve heading structure for spoken navigation.
 3. **[Audit readability](../methods/readability-audit.md).** If confidence rises while errors persist, correct the information or its organization before polishing further.
+
+[See related entries](../README.md#cognitive-fluency)

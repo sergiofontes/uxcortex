@@ -42,3 +42,5 @@ In Hall’s fictional museum diagram, interruptions and forgotten plans suggest 
 ### 05. Variations and limits
 
 Grouping by task can feed [task analysis](task-analysis.md). Grouping by recurring behavior can support [personas](persona-creation.md). If the proposed groups merely repeat departmental categories, try sorting the original cards without those labels (p. 53).
+
+[See related entries](../README.md#affinity-diagramming)

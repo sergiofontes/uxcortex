@@ -67,3 +67,7 @@ Explain when to repeat a step or stop. Link to component methods and describe wh
 Compare a documented variation with the approach above. What changes in the audience, setting, or available materials would favor it? Describe a likely source of error and how to check for it.
 
 <!-- Use a published or explicitly hypothetical example. Keep local task records, participant data, and agent instructions out of this entry. -->
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#method-name)`
+-->

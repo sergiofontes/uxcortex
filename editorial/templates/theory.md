@@ -65,3 +65,7 @@ Describe another way to account for the same observation. Where would the explan
 1. **Choose a decision.** Describe a situation where the explanation could change a design choice.
 2. **Derive a prediction.** Explain what you expect to happen and under which conditions. Identify this as your application.
 3. **Challenge the prediction.** Link to a suitable method and specify an observation that would make you reconsider.
+
+<!-- Replace this comment with the link below. Use the entry’s stable ID after #.
+`[See related entries](../README.md#theory-name)`
+-->

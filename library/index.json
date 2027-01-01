@@ -1,0 +1,2054 @@
+{
+  "entries": {
+    "8-up": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "public-health-funding-meetings"
+        ]
+      },
+      "guiding_question": "How can each person develop an idea before the most vocal participant sets the direction?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/8-up.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "framing-effect",
+          "cognitive-bias"
+        ],
+        "disciplines": [
+          "interaction-design"
+        ],
+        "methods": [
+          "question-reframing"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Eight people develop ideas independently, then combine them in pairs, quartets and one final group. Thomas calls the exercise 8-Up and credits his mentor David Fiorito for teaching it to him.",
+      "title": "8-Up",
+      "type": "method"
+    },
+    "ab-testing": {
+      "aliases": [
+        "Split testing",
+        "Split test"
+      ],
+      "applies_when": [
+        "The team can randomly assign eligible visitors to viable alternatives.",
+        "Both versions measure the same outcome and traffic is sufficient to detect a meaningful change."
+      ],
+      "backlinks": {
+        "methods": [
+          "optimization-or-exploration"
+        ]
+      },
+      "guiding_question": "Does a variation improve a defined outcome enough to justify changing the current experience?",
+      "human_reviewed": false,
+      "limitations": [
+        "An observed difference alone cannot explain why people chose to act.",
+        "Comparing two full redesigns leaves the contribution of individual changes uncertain.",
+        "More clicks can coincide with fewer completed purchases."
+      ],
+      "path": "methods/ab-testing.md",
+      "questions": [
+        "How can we test whether changing a button label leads to more ticket purchases?",
+        "What should we decide before we start comparing two live versions of a page?",
+        "If we change the whole page, can we tell which detail made a difference?"
+      ],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Randomly assign visitors to different versions of a design and compare how often they complete the same action.",
+      "title": "A/B Testing",
+      "type": "method"
+    },
+    "affinity-diagramming": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "independent-retrospective",
+          "mental-model-diagramming",
+          "persona-creation",
+          "research-synthesis",
+          "support-request-analysis"
+        ]
+      },
+      "guiding_question": "Which experiences recur, and what else could explain the pattern?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/affinity-diagramming.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Group observations by what they reveal about people’s activities. Retain a path from every proposed design change back to the details that suggested it.",
+      "title": "Affinity Diagramming",
+      "type": "method"
+    },
+    "brand-audit": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Which expectations does the brand create at each encounter?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/brand-audit.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "mental-models"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Check whether a service’s name, visual identity, language and behavior set expectations it can meet. A distinctive icon can help someone find a service while the service itself undermines the promise.",
+      "title": "Brand Audit",
+      "type": "method"
+    },
+    "choice-architecture": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "concepts": [
+          "collection-and-disclosure",
+          "design-for-cognitive-bias",
+          "power-mapping",
+          "public-health-funding-meetings",
+          "review-before-commitment",
+          "speculative-design",
+          "speed-or-deliberation"
+        ]
+      },
+      "guiding_question": "Whose purpose does the easiest action serve?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "concepts/choice-architecture.md",
+      "questions": [],
+      "relationships": {
+        "disciplines": [
+          "interaction-design"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Choice architecture is the arrangement of options and cues around a decision. A designer can influence what someone considers by changing order, prominence, effort or timing while keeping the available options fixed.",
+      "title": "Choice Architecture",
+      "type": "concept"
+    },
+    "cognitive-bias": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "concepts": [
+          "8-up",
+          "design-for-cognitive-bias",
+          "goal-alignment",
+          "independent-retrospective",
+          "missing-responses",
+          "public-health-funding-meetings",
+          "red-team-blue-team",
+          "speculative-design"
+        ]
+      },
+      "guiding_question": "What cue might be influencing a decision more than the evidence warrants?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "concepts/cognitive-bias.md",
+      "questions": [],
+      "relationships": {
+        "disciplines": [
+          "interaction-design",
+          "user-research"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "A cognitive bias is a recurring tendency for judgment to go astray. Thomas describes it as an error arising from a shortcut that usually saves effort (pp. 3–4).",
+      "title": "Cognitive Bias",
+      "type": "concept"
+    },
+    "cognitive-fluency": {
+      "aliases": [],
+      "applies_when": [
+        "Readers decide whether to start a task based on how the instructions look.",
+        "People judge the same information differently when its wording or presentation changes."
+      ],
+      "backlinks": {
+        "concepts": [
+          "design-for-cognitive-bias",
+          "readability-audit",
+          "speed-or-deliberation"
+        ]
+      },
+      "guiding_question": "Can the reader judge the task accurately from the way it is presented?",
+      "human_reviewed": false,
+      "limitations": [
+        "A layout that makes one departure easy to find can make a week of departures harder to compare.",
+        "Familiarity varies across readers, so an apparent gain in ease may apply to only part of the audience."
+      ],
+      "path": "concepts/cognitive-fluency.md",
+      "questions": [
+        "Why does the same task look harder in one layout than in another?",
+        "Can a claim seem more credible just because it is easier to read?",
+        "How can we tell whether clearer headings improve accuracy or just confidence?"
+      ],
+      "relationships": {
+        "disciplines": [
+          "interaction-design",
+          "user-research"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Cognitive fluency is the felt ease of processing information. People can use that feeling to estimate how difficult a task will be or how credible a statement seems.",
+      "title": "Cognitive Fluency",
+      "type": "concept"
+    },
+    "collection-and-disclosure": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Does separating access still allow people to explain their work and challenge unfair outcomes?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "insights/collection-and-disclosure.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "notational-bias",
+          "choice-architecture"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "A team may need a fact to investigate unequal outcomes while a reviewer has no reason to see it during an individual decision. Decide separately whether to ask, who can use the answer and when.",
+      "title": "Collecting a Fact and Showing It Are Separate Decisions",
+      "type": "insight"
+    },
+    "competitive-audit": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Which alternatives compete for this activity, and where could our offer improve on them?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/competitive-audit.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Compare how other services and existing habits address the same need. A useful audit identifies what a person would have to give up to switch.",
+      "title": "Competitive Audit",
+      "type": "method"
+    },
+    "contextual-inquiry": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "four-ds-of-design-ethnography",
+          "optimization-or-exploration"
+        ]
+      },
+      "guiding_question": "What happens in the course of the activity that someone might omit from an account?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/contextual-inquiry.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "mental-models",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "methods": [
+          "user-interviews"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Observe someone carrying out ordinary work in its usual setting. Ask about details while the tools, interruptions and other people that shape the task are still present.",
+      "title": "Contextual Inquiry",
+      "type": "method"
+    },
+    "coordination-before-reminders": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Did the person forget a commitment or never reach one?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "insights/coordination-before-reminders.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "mental-models"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Before building reminders for a shared activity, find out whether anyone had a settled plan to remember. A prompt can arrive on time and still leave the group unable to act.",
+      "title": "A Missed Plan May Be a Coordination Problem",
+      "type": "insight"
+    },
+    "david-dylan-thomas": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "authors": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "guiding_question": "What responsibility does a designer have for the decisions a product encourages?",
+      "human_reviewed": false,
+      "limitations": [],
+      "name": "David Dylan Thomas",
+      "path": "authors/david-dylan-thomas.md",
+      "questions": [],
+      "relationships": {
+        "disciplines": [
+          "interaction-design",
+          "user-research"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "David Dylan Thomas brings content strategy to questions of judgment and power. The 2020 author biography describes work across retail, publishing, healthcare, entertainment and finance and more than a hundred episodes of his Cognitive Bias podcast (PDF p. 115).",
+      "title": "David Dylan Thomas",
+      "type": "author"
+    },
+    "design-for-cognitive-bias": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "works": [
+          "8-up",
+          "collection-and-disclosure",
+          "goal-alignment",
+          "independent-retrospective",
+          "metric-interpretation",
+          "missing-responses",
+          "power-mapping",
+          "question-reframing",
+          "readability-audit",
+          "red-team-blue-team",
+          "speculative-design",
+          "speed-or-deliberation",
+          "user-interviews"
+        ]
+      },
+      "edition_consulted": "A Book Apart, 2020",
+      "format": "book",
+      "guiding_question": "How can designers help people make decisions when the people using, commissioning and designing a service all bring their own biases?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "works/books/design-for-cognitive-bias.md",
+      "questions": [],
+      "relationships": {
+        "authors": [
+          "david-dylan-thomas"
+        ],
+        "concepts": [
+          "cognitive-bias",
+          "choice-architecture",
+          "cognitive-fluency",
+          "framing-effect",
+          "notational-bias",
+          "research-bias",
+          "mental-models"
+        ],
+        "disciplines": [
+          "interaction-design",
+          "user-research"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "source_access": "full",
+      "summary": "David Dylan Thomas explores how cognitive biases shape the decisions of users, stakeholders and designers, and how design can reduce the harm those biases cause.",
+      "title": "Design for Cognitive Bias",
+      "type": "work"
+    },
+    "design-for-cognitive-bias-2020": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "sources": [
+          "8-up",
+          "choice-architecture",
+          "cognitive-bias",
+          "cognitive-fluency",
+          "collection-and-disclosure",
+          "david-dylan-thomas",
+          "design-for-cognitive-bias",
+          "framing-effect",
+          "goal-alignment",
+          "independent-retrospective",
+          "interaction-design",
+          "mental-models",
+          "metric-interpretation",
+          "missing-responses",
+          "notational-bias",
+          "power-mapping",
+          "public-health-funding-meetings",
+          "question-reframing",
+          "readability-audit",
+          "red-team-blue-team",
+          "research-bias",
+          "review-before-commitment",
+          "speculative-design",
+          "speed-or-deliberation",
+          "user-interviews",
+          "user-research"
+        ]
+      },
+      "citation": "David Dylan Thomas. Design for Cognitive Bias. Foreword by Yasmine Mustafa. A Book Apart, no. 33. New York, 2020. ISBN 978-1-937557-98-0.",
+      "edition_consulted": "A Book Apart, 2020",
+      "guiding_question": null,
+      "human_reviewed": false,
+      "limitations": [],
+      "locator": "Introduction and chapters 1–4, pp. 1–93. Resources, references and index, pp. 94–105.",
+      "path": "sources/design-for-cognitive-bias-2020.md",
+      "questions": [],
+      "relationships": {},
+      "review_status": "draft",
+      "source_access": "full",
+      "summary": "The reading notes cover the complete 115-page PDF. The cover gives the series number and credits. The copyright page (PDF p. 4) gives the year, imprint and ISBN without a numbered edition. The author biography appears on PDF p. 115.",
+      "title": "Design for Cognitive Bias",
+      "type": "source"
+    },
+    "erika-hall": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "authors": [
+          "four-ds-of-design-ethnography",
+          "just-enough-research"
+        ]
+      },
+      "guiding_question": "How could a web team make room for inquiry while shipping work in short cycles?",
+      "human_reviewed": false,
+      "limitations": [],
+      "name": "Erika Hall",
+      "path": "authors/erika-hall.md",
+      "questions": [],
+      "relationships": {
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Erika Hall cofounded Mule Design Studio in 2001. The 2013 author biography describes her work there in research, interaction design, and strategy (PDF p. 163). Her writing gives designers a way to decide which uncertainties deserve investigation when time and access are limited.",
+      "title": "Erika Hall",
+      "type": "author"
+    },
+    "four-ds-of-design-ethnography": {
+      "aliases": [],
+      "applies_when": [
+        "Interruptions, tools or relationships shape how people carry out a task.",
+        "The team can arrange access with consent and make time to analyze observations together."
+      ],
+      "backlinks": {},
+      "guiding_question": "How can a team carry the circumstances of someone’s daily life into a design decision?",
+      "human_reviewed": false,
+      "limitations": [
+        "A call from the usual setting may leave physical workarounds invisible.",
+        "Studying a few people in depth gives little basis for estimating market size."
+      ],
+      "path": "frameworks/four-ds-of-design-ethnography.md",
+      "questions": [
+        "What might we miss if we only interview people away from where they work?",
+        "How can we turn field observations into a scenario the team can check against the evidence?",
+        "What should we look for when we compare observations from different visits?"
+      ],
+      "relationships": {
+        "authors": [
+          "erika-hall"
+        ],
+        "concepts": [
+          "research-questions",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "methods": [
+          "user-interviews",
+          "contextual-inquiry",
+          "research-synthesis",
+          "persona-creation",
+          "scenario-writing"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Erika Hall’s four Ds connect a close study of everyday activity with analysis and stories a design team can use.",
+      "title": "Four Ds of Design Ethnography",
+      "type": "framework"
+    },
+    "framing-effect": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "concepts": [
+          "8-up",
+          "design-for-cognitive-bias",
+          "goal-alignment",
+          "question-reframing",
+          "review-before-commitment",
+          "speed-or-deliberation"
+        ]
+      },
+      "guiding_question": "What becomes easier to choose, or impossible to propose, under this description?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "concepts/framing-effect.md",
+      "questions": [],
+      "relationships": {
+        "disciplines": [
+          "interaction-design",
+          "user-research"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "The framing effect describes how the presentation of a choice can change judgment. Thomas also uses framing to examine the options a question takes for granted.",
+      "title": "Framing Effect",
+      "type": "concept"
+    },
+    "goal-alignment": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Could every team hit its target while the person using the service still fails?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/goal-alignment.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "framing-effect",
+          "cognitive-bias"
+        ],
+        "disciplines": [
+          "interaction-design"
+        ],
+        "methods": [
+          "stakeholder-interviews"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Trace competing requests to a shared purpose, then check whether the actions the organization rewards actually serve it.",
+      "title": "Goal Alignment",
+      "type": "method"
+    },
+    "heuristic-evaluation": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Where might the interface break a familiar convention or make recovery difficult?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/heuristic-evaluation.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "mental-models"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Inspect an interface against usability principles to identify potential barriers early. Hall credits Jakob Nielsen and Rolf Molich for the method and describes Nielsen’s ten heuristics (pp. 103–104).",
+      "title": "Heuristic Evaluation",
+      "type": "method"
+    },
+    "independent-retrospective": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "What might participants leave unsaid after hearing colleagues praise the project?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/independent-retrospective.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-bias",
+          "cognitive-bias"
+        ],
+        "disciplines": [
+          "interaction-design",
+          "user-research"
+        ],
+        "methods": [
+          "affinity-diagramming"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Collect participants’ accounts before anyone hears a public verdict. Thomas proposes written notes and affinity mapping to make disagreement easier to express.",
+      "title": "Independent Feedback in Retrospectives",
+      "type": "method"
+    },
+    "interaction-design": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "disciplines": [
+          "8-up",
+          "choice-architecture",
+          "cognitive-bias",
+          "cognitive-fluency",
+          "david-dylan-thomas",
+          "design-for-cognitive-bias",
+          "framing-effect",
+          "goal-alignment",
+          "independent-retrospective",
+          "mental-models",
+          "notational-bias",
+          "power-mapping",
+          "question-reframing",
+          "readability-audit",
+          "red-team-blue-team",
+          "review-before-commitment",
+          "speculative-design",
+          "speed-or-deliberation"
+        ]
+      },
+      "guiding_question": "How can a person tell what will happen before committing to a choice?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "disciplines/interaction-design.md",
+      "questions": [],
+      "relationships": {
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Interaction design concerns what people can do with a product or service, how they anticipate each consequence and how the system responds. The order of a few controls can shape what someone believes they have agreed to.",
+      "title": "Interaction Design",
+      "type": "discipline"
+    },
+    "interviews-can-change-work": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Did the process change, or did our description become more accurate?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "insights/interviews-can-change-work.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-bias",
+          "research-questions"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Asking colleagues the same question can prompt them to reconcile conflicting expectations. The next interview may describe an agreement that did not exist when the study began.",
+      "title": "Interviews Can Change the Work They Describe",
+      "type": "insight"
+    },
+    "just-enough-research": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "works": [
+          "ab-testing",
+          "affinity-diagramming",
+          "brand-audit",
+          "competitive-audit",
+          "contextual-inquiry",
+          "coordination-before-reminders",
+          "four-ds-of-design-ethnography",
+          "heuristic-evaluation",
+          "interviews-can-change-work",
+          "literature-review",
+          "mental-model-diagramming",
+          "metric-interpretation",
+          "optimization-or-exploration",
+          "participant-recruitment",
+          "persona-creation",
+          "rare-barriers",
+          "requirements-synthesis",
+          "research-planning",
+          "research-synthesis",
+          "scenario-writing",
+          "stakeholder-interviews",
+          "support-request-analysis",
+          "swot-analysis",
+          "task-analysis",
+          "task-boundaries",
+          "usability-testing",
+          "user-interviews",
+          "web-analytics",
+          "workflow-mapping"
+        ]
+      },
+      "edition_consulted": "A Book Apart, 2013",
+      "format": "book",
+      "guiding_question": "How much do we need to learn before we can make the next design decision?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "works/books/just-enough-research.md",
+      "questions": [],
+      "relationships": {
+        "authors": [
+          "erika-hall"
+        ],
+        "concepts": [
+          "research-questions",
+          "mental-models",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ]
+      },
+      "review_status": "draft",
+      "source_access": "full",
+      "summary": "Erika Hall shows design teams how to test their riskiest assumptions and decide when they have enough evidence to act.",
+      "title": "Just Enough Research",
+      "type": "work"
+    },
+    "just-enough-research-2013": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "sources": [
+          "ab-testing",
+          "affinity-diagramming",
+          "brand-audit",
+          "competitive-audit",
+          "contextual-inquiry",
+          "coordination-before-reminders",
+          "erika-hall",
+          "four-ds-of-design-ethnography",
+          "heuristic-evaluation",
+          "interviews-can-change-work",
+          "just-enough-research",
+          "literature-review",
+          "mental-model-diagramming",
+          "mental-models",
+          "metric-interpretation",
+          "optimization-or-exploration",
+          "participant-recruitment",
+          "persona-creation",
+          "rare-barriers",
+          "requirements-synthesis",
+          "research-bias",
+          "research-planning",
+          "research-questions",
+          "research-synthesis",
+          "scenario-writing",
+          "stakeholder-interviews",
+          "support-request-analysis",
+          "swot-analysis",
+          "task-analysis",
+          "task-boundaries",
+          "usability-testing",
+          "user-interviews",
+          "user-research",
+          "web-analytics",
+          "workflow-mapping"
+        ]
+      },
+      "citation": "Erika Hall. Just Enough Research. A Book Apart, no. 9. New York, 2013. ISBN 978-1-9375571-1-9.",
+      "edition_consulted": "A Book Apart, 2013",
+      "guiding_question": null,
+      "human_reviewed": false,
+      "limitations": [],
+      "locator": "Chapters 1–9 and conclusion, pp. 1–143",
+      "path": "sources/just-enough-research-2013.md",
+      "questions": [],
+      "relationships": {},
+      "review_status": "draft",
+      "source_access": "full",
+      "summary": "The reading notes cover the complete 2013 book in PDF. The cover credits Erika Hall as author and Jeffrey Zeldman for the foreword. The copyright page identifies the publisher, year, and ISBN. It gives no explicit edition number.",
+      "title": "Just Enough Research",
+      "type": "source"
+    },
+    "literature-review": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Which parts of someone else’s finding travel to our decision?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/literature-review.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Assess whether existing studies can answer a design question or help narrow it. A study can describe a wider trend while leaving a particular organization’s practices unknown.",
+      "title": "Literature Review",
+      "type": "method"
+    },
+    "mental-model-diagramming": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Where does the service’s organization depart from the way people approach their goal?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/mental-model-diagramming.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "mental-models"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "methods": [
+          "affinity-diagramming"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Organize evidence around how people think about an activity and compare it with what the service offers. Hall draws on Indi Young’s work (pp. 127, 151). This entry uses Hall’s account.",
+      "title": "Mental Model Diagramming",
+      "type": "method"
+    },
+    "mental-models": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "concepts": [
+          "brand-audit",
+          "contextual-inquiry",
+          "coordination-before-reminders",
+          "design-for-cognitive-bias",
+          "heuristic-evaluation",
+          "just-enough-research",
+          "mental-model-diagramming",
+          "persona-creation",
+          "scenario-writing",
+          "task-analysis",
+          "task-boundaries",
+          "usability-testing",
+          "user-interviews"
+        ]
+      },
+      "guiding_question": "What does someone expect to happen next, and where does the system behave differently?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "concepts/mental-models.md",
+      "questions": [],
+      "relationships": {
+        "disciplines": [
+          "user-research",
+          "interaction-design"
+        ],
+        "sources": [
+          "just-enough-research-2013",
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "A mental model is a person’s working explanation of how something behaves. It helps them predict what an action will do. Designers can use those predictions to decide when a familiar convention helps and when a consequence needs to be explicit.",
+      "title": "Mental Models",
+      "type": "concept"
+    },
+    "metric-interpretation": {
+      "aliases": [],
+      "applies_when": [
+        "The same recorded behavior could indicate either interest or difficulty.",
+        "The team has an incentive to increase a count that stands in for a user outcome."
+      ],
+      "backlinks": {},
+      "guiding_question": "Would fewer pageviews count as an improvement for this audience?",
+      "human_reviewed": false,
+      "limitations": [
+        "A verified count may suffice when the question is simply how often an event occurred.",
+        "Page depth alone cannot establish what a visitor came to do."
+      ],
+      "path": "insights/metric-interpretation.md",
+      "questions": [
+        "How can I tell whether more pageviews mean visitors are getting lost?",
+        "Could a higher click rate reward a misleading headline?",
+        "What should we observe alongside analytics to tell whether people reached their goal?"
+      ],
+      "relationships": {
+        "concepts": [
+          "research-questions"
+        ],
+        "sources": [
+          "just-enough-research-2013",
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "just-enough-research",
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "A metric can rise when a design helps people explore and when it makes an answer harder to find. Decide which behavior would distinguish the two before treating the increase as success.",
+      "title": "The Same Metric Can Reward Opposite Experiences",
+      "type": "insight"
+    },
+    "missing-responses": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Does the missing experience reappear when the cost of responding changes?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "insights/missing-responses.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-bias",
+          "cognitive-bias",
+          "notational-bias"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "A feedback channel can filter out the experience it was built to discover. Before interpreting silence, check what a person would have had to do or risk to leave a record.",
+      "title": "A Missing Response Can Be an Outcome of the Design",
+      "type": "insight"
+    },
+    "notational-bias": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "concepts": [
+          "collection-and-disclosure",
+          "design-for-cognitive-bias",
+          "missing-responses"
+        ]
+      },
+      "guiding_question": "What experience cannot survive the journey from input to report?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "concepts/notational-bias.md",
+      "questions": [],
+      "relationships": {
+        "disciplines": [
+          "interaction-design",
+          "user-research"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Notational bias arises when a team assumes its way of representing something covers everything people need to express. A form, coding scheme or style rule can make a valid answer disappear.",
+      "title": "Notational Bias",
+      "type": "concept"
+    },
+    "optimization-or-exploration": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "When should a team stop testing variations and reconsider the offer itself?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "tensions/optimization-or-exploration.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "methods": [
+          "ab-testing",
+          "web-analytics",
+          "contextual-inquiry"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "A team with a working service can spend its next round improving a familiar path or exploring a different way to meet the need. Existing customers benefit from predictability. People poorly served by the current design may never appear in the conversion figures.",
+      "title": "Optimization or Exploration?",
+      "type": "tension"
+    },
+    "participant-recruitment": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "usability-testing",
+          "user-interviews"
+        ]
+      },
+      "guiding_question": "Who could give us direct evidence about this activity?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/participant-recruitment.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Find people whose recent experience fits the question. A convenient recruitment channel can exclude the very people whose difficulties matter.",
+      "title": "Participant Recruitment and Screening",
+      "type": "method"
+    },
+    "persona-creation": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "four-ds-of-design-ethnography"
+        ]
+      },
+      "guiding_question": "Which differences among people would actually change what we design?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/persona-creation.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "mental-models",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "methods": [
+          "affinity-diagramming"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Build a composite around a recurring pattern of goals and behavior. Use it to represent people whose priorities might otherwise disappear from design decisions.",
+      "title": "Persona Creation",
+      "type": "method"
+    },
+    "power-mapping": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Who lives with the consequences yet has little say in the decision?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/power-mapping.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "choice-architecture",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research",
+          "interaction-design"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Map interest in a decision against the power to influence it. Use the gap to plan a change in authority. Thomas describes Philadelphia’s Service Design Studio and credits Aditi Joshi for the map concept and Devika Menon for the diagram in fig. 4.4.",
+      "title": "Power Mapping",
+      "type": "method"
+    },
+    "public-health-funding-meetings": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "How could a group consider emerging needs before last year’s allocations set the agenda?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "case-studies/public-health-funding-meetings.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "cognitive-bias",
+          "choice-architecture"
+        ],
+        "methods": [
+          "8-up"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "A public health group kept allocating funds much as it had before, even as needs changed. David Dylan Thomas describes how a colleague he calls Frances and her team redesigned the discussion and the room. This account follows chapter 3, pp. 66–70.",
+      "title": "Redesigning a Public Health Funding Meeting",
+      "type": "case-study"
+    },
+    "question-reframing": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "8-up"
+        ]
+      },
+      "guiding_question": "Which useful alternatives have we ruled out by how we asked the question?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/question-reframing.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "framing-effect"
+        ],
+        "disciplines": [
+          "interaction-design"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Turn a debate over a proposed solution into a question about the outcome it should enable. Thomas illustrates this shift with mobility and public procurement.",
+      "title": "Question Reframing",
+      "type": "method"
+    },
+    "rare-barriers": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Does the obstacle follow the access condition, the task or a transient fault?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "insights/rare-barriers.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-bias",
+          "research-questions"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "A failure observed once may be the only evidence about a specific way of using a product. Check who actually encountered the condition before using overall frequency to set priority.",
+      "title": "A Rare Failure Can Expose a Missing Test Condition",
+      "type": "insight"
+    },
+    "readability-audit": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Does the content discourage people before they start, or fail them once they begin?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/readability-audit.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "cognitive-fluency"
+        ],
+        "disciplines": [
+          "interaction-design",
+          "user-research"
+        ],
+        "methods": [
+          "usability-testing"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Separate a reader’s first impression of difficulty from their ability to use the information. Thomas describes the two audit criteria. The following task-based procedure is an editorial adaptation.",
+      "title": "Readability Audit",
+      "type": "method"
+    },
+    "red-team-blue-team": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "What would we expect to see if our preferred explanation were wrong?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/red-team-blue-team.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "cognitive-bias",
+          "research-bias"
+        ],
+        "disciplines": [
+          "interaction-design"
+        ],
+        "methods": [
+          "speculative-design"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Give an independent group one day to challenge an early design. Thomas describes a design critique adapted from practices he associates with journalism and the military.",
+      "title": "Red Team, Blue Team",
+      "type": "method"
+    },
+    "requirements-synthesis": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "What would count as success, and what has the team agreed to deliver?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/requirements-synthesis.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Reconcile accounts of what a project must accomplish. Keep the underlying outcome visible so the team can compare ways of meeting it.",
+      "title": "Requirements Synthesis",
+      "type": "method"
+    },
+    "research-bias": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "concepts": [
+          "ab-testing",
+          "affinity-diagramming",
+          "contextual-inquiry",
+          "design-for-cognitive-bias",
+          "four-ds-of-design-ethnography",
+          "independent-retrospective",
+          "interviews-can-change-work",
+          "just-enough-research",
+          "literature-review",
+          "missing-responses",
+          "participant-recruitment",
+          "persona-creation",
+          "power-mapping",
+          "rare-barriers",
+          "red-team-blue-team",
+          "research-planning",
+          "research-synthesis",
+          "stakeholder-interviews",
+          "support-request-analysis",
+          "usability-testing",
+          "user-interviews"
+        ]
+      },
+      "guiding_question": "What about this study might have produced the answer we hoped to hear?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "concepts/research-bias.md",
+      "questions": [],
+      "relationships": {
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013",
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "The way a team designs, conducts or interprets a study can make one answer easier to obtain than another. Naming the likely direction of that distortion helps a designer decide how much to rely on a finding.",
+      "title": "Research Bias",
+      "type": "concept"
+    },
+    "research-planning": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Which uncertainty is worth investigating before we commit?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/research-planning.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Turn a risky assumption into a study small enough to influence a decision. The deadline matters because a finding that arrives after a commitment may only help with the next release.",
+      "title": "Research Planning",
+      "type": "method"
+    },
+    "research-questions": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "concepts": [
+          "ab-testing",
+          "affinity-diagramming",
+          "competitive-audit",
+          "contextual-inquiry",
+          "coordination-before-reminders",
+          "four-ds-of-design-ethnography",
+          "interviews-can-change-work",
+          "just-enough-research",
+          "literature-review",
+          "metric-interpretation",
+          "optimization-or-exploration",
+          "participant-recruitment",
+          "rare-barriers",
+          "requirements-synthesis",
+          "research-planning",
+          "research-synthesis",
+          "stakeholder-interviews",
+          "support-request-analysis",
+          "swot-analysis",
+          "task-boundaries",
+          "usability-testing",
+          "user-interviews",
+          "web-analytics",
+          "workflow-mapping"
+        ]
+      },
+      "guiding_question": "What could we learn that would change what we design next?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "concepts/research-questions.md",
+      "questions": [],
+      "relationships": {
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "A research question names something a team needs to learn to make a decision. It guides whom to involve, what to observe, and which conclusions the evidence can support.",
+      "title": "Research Questions",
+      "type": "concept"
+    },
+    "research-synthesis": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "four-ds-of-design-ethnography"
+        ]
+      },
+      "guiding_question": "What have we learned that changes the decision, and how can someone check it?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/research-synthesis.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "methods": [
+          "affinity-diagramming"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Turn session records into findings another person can inspect and use. A proposed change needs a different label from the observation that inspired it.",
+      "title": "Research Synthesis and Reporting",
+      "type": "method"
+    },
+    "review-before-commitment": {
+      "aliases": [],
+      "applies_when": [
+        "The service can show a specific consequence while the person can still change course.",
+        "Undoing the action later cannot reverse every consequence, such as someone having seen a private post."
+      ],
+      "backlinks": {},
+      "guiding_question": "What could someone learn at this point that would change their decision?",
+      "human_reviewed": false,
+      "limitations": [
+        "For a reversible private edit, immediate feedback and undo may cost less.",
+        "A generic prompt can become routine, especially when it adds no information."
+      ],
+      "path": "patterns/review-before-commitment.md",
+      "questions": [
+        "How can writers catch a change in who will see a post before publishing it?",
+        "How can someone return to editing without losing the draft or attachments?",
+        "What should happen if a writer submits a post but never receives confirmation?"
+      ],
+      "relationships": {
+        "concepts": [
+          "choice-architecture",
+          "framing-effect"
+        ],
+        "disciplines": [
+          "interaction-design"
+        ],
+        "related_tensions": [
+          "speed-or-deliberation"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Give people a chance to check and change a consequential action before it takes effect. A hypothetical publishing flow illustrates how to handle a change of audience.",
+      "title": "Review Before Commitment",
+      "type": "pattern"
+    },
+    "scenario-writing": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "four-ds-of-design-ethnography",
+          "usability-testing"
+        ]
+      },
+      "guiding_question": "What must someone be able to accomplish when this situation arises?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/scenario-writing.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "mental-models"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Place a person with an established goal in a concrete situation. A scenario makes it possible to compare design alternatives against the same circumstances.",
+      "title": "Scenario Writing",
+      "type": "method"
+    },
+    "speculative-design": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "red-team-blue-team"
+        ]
+      },
+      "guiding_question": "What could people do with this capability once their interests differ from ours?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/speculative-design.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "choice-architecture",
+          "cognitive-bias"
+        ],
+        "disciplines": [
+          "interaction-design"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Tell a plausible story about a future use of a proposal. Thomas’s “Black Mirror rule” focuses on harm that could follow even when the feature behaves as specified.",
+      "title": "Speculative Design",
+      "type": "method"
+    },
+    "speed-or-deliberation": {
+      "aliases": [],
+      "applies_when": [
+        "An extra step could reveal a costly mistake but would also interrupt people who understand the consequences.",
+        "A team is comparing a persistent cue with a separate moment of review."
+      ],
+      "backlinks": {
+        "related_tensions": [
+          "review-before-commitment"
+        ]
+      },
+      "guiding_question": "When should a designer interrupt an otherwise straightforward action?",
+      "human_reviewed": false,
+      "limitations": [
+        "A drop in submissions could mean that a warning prevented mistakes or that it discouraged people who meant to publish.",
+        "A pause that helps newcomers may lose its effect with repeated use."
+      ],
+      "path": "tensions/speed-or-deliberation.md",
+      "questions": [
+        "Should saving a private draft and publishing it to a group take the same number of steps?",
+        "How can we check whether a confirmation step still helps people who see it every day?",
+        "How can we tell whether a warning prevents harm or discourages intended posts?"
+      ],
+      "relationships": {
+        "concepts": [
+          "choice-architecture",
+          "cognitive-fluency",
+          "framing-effect"
+        ],
+        "disciplines": [
+          "interaction-design"
+        ],
+        "sources": [
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Weigh the chance to catch a consequential mistake against the effort and interruptions people experience on every attempt.",
+      "title": "Speed or Deliberation?",
+      "type": "tension"
+    },
+    "stakeholder-interviews": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "goal-alignment"
+        ]
+      },
+      "guiding_question": "Who can enable or prevent the change, and what will it mean for their work?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/stakeholder-interviews.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Interview the people who fund, approve, support or carry out the work. Differences in what they stand to gain can explain why an apparently simple change stalls.",
+      "title": "Stakeholder Interviews",
+      "type": "method"
+    },
+    "support-request-analysis": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Which goal was interrupted before the customer proposed a solution?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/support-request-analysis.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "methods": [
+          "affinity-diagramming"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Use incoming support requests to recover the task behind a requested fix. Hall points to support staff and customer language as sources of evidence. The procedure below applies her analysis guidance to those records.",
+      "title": "Support Request Analysis",
+      "type": "method"
+    },
+    "swot-analysis": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Which need are we equipped to serve, and what could undermine that advantage?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/swot-analysis.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Compare internal capabilities with external conditions to identify a strategic choice. Hall attributes SWOT to Albert S. Humphrey (p. 96). This entry follows her application to design. The historical attribution has not been independently checked.",
+      "title": "SWOT Analysis",
+      "type": "method"
+    },
+    "task-analysis": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "What must be true at each step for someone to finish the real task?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/task-analysis.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "mental-models"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Break a goal into the actions and decisions required to reach it. Look on both sides of the interface for steps that change the information or tools someone needs.",
+      "title": "Task Analysis",
+      "type": "method"
+    },
+    "task-boundaries": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Where do people themselves consider the task complete?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "insights/task-boundaries.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "mental-models",
+          "research-questions"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "A team can record a successful purchase while the buyer still has work to do. Define completion from the perspective of everyone who must use the result.",
+      "title": "A Transaction Can End Before the Task Does",
+      "type": "insight"
+    },
+    "usability-testing": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "readability-audit"
+        ]
+      },
+      "guiding_question": "Can the intended audience complete a specific task without help?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/usability-testing.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "mental-models",
+          "research-bias"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "methods": [
+          "participant-recruitment",
+          "scenario-writing"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Watch someone attempt a realistic task with a design. Where do they hesitate, make a mistake, recover, or give up? A session can reveal a barrier worth fixing. Completing the task tells you little about whether someone would choose the product in the first place.",
+      "title": "Usability Testing",
+      "type": "method"
+    },
+    "user-interviews": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "contextual-inquiry",
+          "four-ds-of-design-ethnography"
+        ]
+      },
+      "guiding_question": "How did this person reach a decision on a recent occasion?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/user-interviews.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions",
+          "research-bias",
+          "mental-models"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "methods": [
+          "participant-recruitment"
+        ],
+        "sources": [
+          "just-enough-research-2013",
+          "design-for-cognitive-bias-2020"
+        ],
+        "works": [
+          "just-enough-research",
+          "design-for-cognitive-bias"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Ask someone to reconstruct a real experience. Listen for events, priorities and language that would be hard to anticipate in a fixed questionnaire.",
+      "title": "User Interviews",
+      "type": "method"
+    },
+    "user-research": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "disciplines": [
+          "ab-testing",
+          "affinity-diagramming",
+          "brand-audit",
+          "cognitive-bias",
+          "cognitive-fluency",
+          "competitive-audit",
+          "contextual-inquiry",
+          "david-dylan-thomas",
+          "design-for-cognitive-bias",
+          "erika-hall",
+          "four-ds-of-design-ethnography",
+          "framing-effect",
+          "heuristic-evaluation",
+          "independent-retrospective",
+          "just-enough-research",
+          "literature-review",
+          "mental-model-diagramming",
+          "mental-models",
+          "notational-bias",
+          "optimization-or-exploration",
+          "participant-recruitment",
+          "persona-creation",
+          "power-mapping",
+          "readability-audit",
+          "requirements-synthesis",
+          "research-bias",
+          "research-planning",
+          "research-questions",
+          "research-synthesis",
+          "scenario-writing",
+          "stakeholder-interviews",
+          "support-request-analysis",
+          "swot-analysis",
+          "task-analysis",
+          "usability-testing",
+          "user-interviews",
+          "web-analytics",
+          "workflow-mapping"
+        ]
+      },
+      "guiding_question": "What would we need to observe to decide whether a price label helps a shopper make an informed choice?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "disciplines/user-research.md",
+      "questions": [],
+      "relationships": {
+        "sources": [
+          "just-enough-research-2013",
+          "design-for-cognitive-bias-2020"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "User research helps designers learn how people pursue a goal, what they expect, and where a design gets in their way. The question at hand determines whether to observe an existing routine, discuss a recent experience, or put a proposed solution to the test.",
+      "title": "User Research",
+      "type": "discipline"
+    },
+    "web-analytics": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {
+        "methods": [
+          "optimization-or-exploration"
+        ]
+      },
+      "guiding_question": "Which part of a journey merits a closer look?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/web-analytics.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Use recorded activity to locate a change in behavior worth explaining. First specify the action that matters, who can take it and what success means for the service.",
+      "title": "Web Analytics",
+      "type": "method"
+    },
+    "workflow-mapping": {
+      "aliases": [],
+      "applies_when": [],
+      "backlinks": {},
+      "guiding_question": "Who has to do what before the service can keep its promise?",
+      "human_reviewed": false,
+      "limitations": [],
+      "path": "methods/workflow-mapping.md",
+      "questions": [],
+      "relationships": {
+        "concepts": [
+          "research-questions"
+        ],
+        "disciplines": [
+          "user-research"
+        ],
+        "sources": [
+          "just-enough-research-2013"
+        ],
+        "works": [
+          "just-enough-research"
+        ]
+      },
+      "review_status": "draft",
+      "summary": "Draw the path of work across roles. Compare the current process with the proposed one to find changes in responsibility, staffing and approval.",
+      "title": "Workflow Mapping",
+      "type": "method"
+    }
+  },
+  "format_version": 1
+}

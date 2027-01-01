@@ -50,6 +50,21 @@ concepts: [grids]
 - **Discipline indexes.** The book appears under layout and visual design. To include the concept in both indexes, set `disciplines: [layout, visual-design]` on `grids.md` as well. Each entry declares its own disciplines.
 - **Concept backlinks.** Readers exploring grids can find the book because its `concepts` list includes `grids`.
 
+#### Following a relationship
+
+Open [*Just Enough Research* in the directory](../library/README.md#just-enough-research). Its backlinks include **Usability Testing** under **Methods** because the method lists the book in `works`. The directory groups incoming links by the type of entry that declared them. If there are none, readers can follow the entry’s own references where available.
+
+The [structured index](../library/index.json) uses `format_version: 1` and keys `entries` by ID. Each record includes its path relative to `library/`, [discovery metadata](taxonomy.md#discovery-metadata), `guiding_question`, review information and any source details. The two directions retain the original field name. For this example, `usability-testing.relationships.works` includes `just-enough-research`, and `just-enough-research.backlinks.works` includes `usability-testing`. Only the declared relationship belongs in front matter.
+
+#### Regenerating the index
+
+1. Edit the Markdown entries. End each one with a link to its stable ID, as in `[See related entries](../README.md#usability-testing)`. Use `../../README.md` from a work’s format directory. The Helper leaves these files untouched.
+2. In a checkout, add new shared entries to Git before indexing. The Helper reads the working copies of tracked entries, including edits and deletions. In an unpacked distribution it reads the [entry directories](taxonomy.md#01-entry-types) directly.
+3. From the root, run `python3 scripts/library.py index` with Python 3.9 or later. Commit `library/README.md` and `library/index.json` with the changes that produced them. Both files are generated in full.
+4. Run `python3 scripts/library.py index --check` to verify the same inputs and detect missing or stale output without writing. The test suite runs this check too.
+
+Duplicate IDs, invalid fields, missing or mistyped relationship targets and broken local inline links or anchors stop generation before either file changes. Missing discovery metadata produces a report for drafts and blocks generation for reviewed entries. A successful check leaves [human review](review-policy.md) to the reviewer.
+
 ### 04. Links in the text
 
 Link the words that tell readers what they’ll find. Use paths relative to the file you’re editing. From `library/works/books/graphic-design-the-new-basics.md`, write `[layout grids](../../concepts/grids.md)` to take readers to the concept. A passing mention in the text does not add an entry to an index.

@@ -54,3 +54,5 @@ The approaches agree that people have limited attention. The dispute concerns wh
 ### 05. Current position
 
 For the hypothetical board, save drafts without interruption. When a private message becomes public, show the audience and preserve a return to editing. Prefer the persistent label alone if it supports equally accurate predictions and the extra step repeatedly blocks intended posts.
+
+[See related entries](../README.md#speed-or-deliberation)

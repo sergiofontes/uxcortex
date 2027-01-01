@@ -44,3 +44,5 @@ A [review before commitment](../patterns/review-before-commitment.md) lets someo
 2. **Vary the grouping.** Use the [book exercise](../works/books/design-for-cognitive-bias.md#05-design-application) to compare two arrangements with the same labels.
 3. **Follow each route.** Record what readers expect before acting and whether the confirmation matches. Check the order when navigating by keyboard.
 4. **Reconsider.** If both versions create confusion, separate enrollment from file delivery and test the two tasks independently.
+
+[See related entries](../README.md#interaction-design)

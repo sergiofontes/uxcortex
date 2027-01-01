@@ -33,3 +33,5 @@ A hypothetical brief asking how to increase app installs omits people who need a
 1. **Identify the premise.** Ask which decisions have already been made and who made them.
 2. **[Reframe the question](../methods/question-reframing.md).** Preserve the outcome and genuine constraints while removing a proposed solution.
 3. **Compare responses.** Check which alternatives and affected groups appear under each wording. Revisit the premise if the broader version loses a necessary condition.
+
+[See related entries](../README.md#framing-effect)

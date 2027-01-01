@@ -42,3 +42,5 @@ Build a matrix with one row per alternative and touchpoint. Pick a consequential
 ### 05. Variations and limits
 
 Repeat after a major market change or redesign. A benchmark can show different task outcomes. Neither the benchmark nor a public interface establishes why a competitor chose a feature (pp. 96, 101, 114).
+
+[See related entries](../README.md#competitive-audit)

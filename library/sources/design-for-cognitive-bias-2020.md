@@ -44,3 +44,5 @@ Citations use printed pages. Add eight to locate them in the PDF. The foreword h
 The empirical results in the notes come through Thomas. The studies, talks, websites and other publications listed on pp. 94–103 were not independently consulted. For the power map, use the credit to Aditi Joshi in fig. 4.4 on p. 82. The index spells the surname “Josh” (p. 104).
 
 The final citations on pp. 91–92 drift from the reference list on p. 102. For example, the discussion of Sheila Levrant de Bretteville points to 04-15, while the listing about her is 04-16. Use the passage and the reference description together.
+
+[See related entries](../README.md#design-for-cognitive-bias-2020)

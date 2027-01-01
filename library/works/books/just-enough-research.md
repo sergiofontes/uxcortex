@@ -219,3 +219,5 @@ This also qualifies Hall’s advice to begin with cheaper, general tests (p. 106
 3. **Test the interpretation.** Ask “How much would you pay for one of these?” Record the first amount, the cue used, any correction, and any help. Ask what led to the answer after the participant commits. Compare unaided answers and the reasons behind errors across versions.
 
 If people still select $80 because they misunderstand the labels, test wording separately. If both versions are clear, the study gives little reason to change the weight. If spoken output creates ambiguity, investigate label order in a working interface. A small round can uncover a failure worth fixing. Estimating its frequency or claiming a conversion gain would require separate evidence.
+
+[See related entries](../../README.md#just-enough-research)
